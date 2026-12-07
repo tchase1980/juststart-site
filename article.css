@@ -64,3 +64,17 @@ body.read { background: var(--paper); color: var(--read-ink); }
 }
 
 
+
+/* Share buttons */
+.share { display: grid; gap: 10px; }
+.share-label { font-family: var(--display); text-transform: uppercase; letter-spacing: .12em; font-size: 13px; color: var(--read-muted); }
+.story-hero .share-label { color: rgba(242,239,227,.65); }
+.share-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.share-btn { display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--paper-edge); background: #fff; color: var(--read-ink); font: inherit; font-weight: 600; font-size: 14px; text-decoration: none; cursor: pointer; transition: border-color .15s ease, transform .15s ease; }
+.share-btn svg { width: 17px; height: 17px; fill: currentColor; flex: none; }
+.share-btn:hover { border-color: var(--read-ink); transform: translateY(-1px); }
+.share-btn.whatsapp { background: #25d366; border-color: #25d366; color: #fff; }
+.story-hero .share-btn { background: transparent; border-color: rgba(242,239,227,.35); color: var(--cream); }
+.story-hero .share-btn.whatsapp { background: #25d366; border-color: #25d366; color: #fff; }
+.share-end { background: #fff; border: 1px solid var(--paper-edge); border-radius: 14px; padding: 20px 22px; }
+@media (max-width: 520px) { .share-btn span { display: none; } .share-btn.whatsapp span, .share-btn.native span { display: inline; } .share-btn { padding: 10px 12px; } }

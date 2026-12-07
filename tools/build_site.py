@@ -4,6 +4,7 @@
 - Injects partials/header.html and partials/footer.html into every page between
   <!-- SITE:HEADER --> ... <!-- /SITE:HEADER --> and <!-- SITE:FOOTER --> ... <!-- /SITE:FOOTER -->
 - Builds article cards from articles.json into index.html (latest 5) and articles.html (all)
+- Adds share buttons (partials/share.html) to article pages at <!-- SITE:SHARE --> markers
 - Rebuilds sitemap.xml
 
 articles.json entries need: date, slug, title, guest, category (Football, Founders,
@@ -41,6 +42,7 @@ def main():
     latest_html = "\n".join(card(a, lead=(i == 0)) for i, a in enumerate(latest))
     all_html = "\n".join(card(a) for a in arts)
     header, footer = read("partials/header.html"), read("partials/footer.html")
+    share, share_js = read("partials/share.html").strip(), read("partials/share-script.html").strip()
     files = [p for p in PAGES if os.path.exists(p)] + ["episodes/" + f for f in sorted(os.listdir("episodes")) if f.endswith(".html")]
     for p in files:
         s = read(p)
@@ -52,6 +54,9 @@ def main():
             h = h.replace("{{cur:%s}}" % k, ' aria-current="page"' if cur else "")
         s = between(s, "SITE:HEADER", h.strip())
         s = between(s, "SITE:FOOTER", footer.replace("{{root}}", root).strip())
+        if p.startswith("episodes/"):
+            s = between(s, "SITE:SHARE", share)
+            s = between(s, "SITE:SHARESCRIPT", share_js)
         if p == "index.html": s = between(s, "ARTICLES:LATEST", latest_html)
         if p == "articles.html": s = between(s, "ARTICLES:ALL", all_html)
         write(p, s)
