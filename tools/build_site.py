@@ -16,7 +16,7 @@ import datetime, html, json, os, re
 
 BASE = "https://juststartpodcast.com"
 CATS = ["Football", "Founders", "Mental fitness", "Fatherhood"]
-PAGES = ["index.html", "episode-guide.html", "articles.html", "about.html", "partner.html", "thanks.html"]
+PAGES = ["index.html", "episode-guide.html", "articles.html", "about.html", "partners.html", "partner.html", "thanks.html"]
 
 def read(p): return open(p, encoding="utf-8").read()
 def write(p, s): open(p, "w", encoding="utf-8").write(s)
@@ -60,11 +60,10 @@ def stats_html(full=False):
     vids = sum(a.get("videos", 0) for a in st["accounts"])
     vids_s = f"{(vids // 50) * 50:,}+" if vids >= 100 else str(vids)
     d = datetime.date.fromisoformat(st["updated"]).strftime("%-d %b %Y")
-    cells = [f'<div class="stat"><b>{fmt_big(views)}</b><span>Views across Tim and Eleanor\'s channels</span></div>',
-             f'<div class="stat"><b>{vids_s}</b><span>Videos published</span></div>',
+    cells = [f'<div class="stat stat-wide"><b>{fmt_big(views)}</b><span>Views across Tim and Eleanor\'s channels</span></div>',
              '<div class="stat"><b>6</b><span>Long-form conversations</span></div>']
     cells.append('<div class="stat"><b>Daily</b><span>New articles on juststartpodcast.com</span></div>' if full
-                 else '<div class="stat"><b>Alloy</b><span>Collectors, our launch partner</span></div>')
+                 else '<div class="stat"><b><a href="partners.html">Alloy</a></b><span>Collectors, our launch partner</span></div>')
     note = f'<p class="stat-note">TikTok, Instagram and YouTube. Updated daily, last on {d}.</p>'
     return "\n".join(cells), note
 
@@ -87,7 +86,7 @@ def main():
         root = "../" if p.startswith("episodes/") else ""
         page = p.replace(".html", "")
         h = header.replace("{{root}}", root)
-        for k in ["episode-guide", "articles", "about", "partner"]:
+        for k in ["episode-guide", "articles", "about", "partners", "partner"]:
             cur = page == k or (k == "articles" and p.startswith("episodes/"))
             h = h.replace("{{cur:%s}}" % k, ' aria-current="page"' if cur else "")
         s = between(s, "SITE:HEADER", h.strip())
