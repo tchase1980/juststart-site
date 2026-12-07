@@ -43,7 +43,7 @@ The host is Tim Chase (speaker who asks the questions).
    - No em dashes, no hype words ("insane", "shocking"), no clickbait the transcript doesn't support, no invented scene-setting.
    - Never mention a child's club, school, age or name, even if it comes up in the conversation.
 6. **Log it.** Append an entry to `articles.json` with: `date`, `slug`, `title` (the h1), `guest`, `category` (one of Football, Founders, Mental fitness, Fatherhood), `summary` (one sentence, under 30 words), `read_minutes`, `project_id`, `clip_id`, and `topics` (every story the article covers, including side stories, so later runs skip clips that article already tells).
-7. **Build.** Run `python3 tools/build_site.py`. It adds the shared header and footer to the new page, puts the article on the homepage and the Articles page, and rebuilds the sitemap. Never edit the homepage article list, header or footer by hand: they are generated.
-8. **Check and publish.** Make sure the new page's HTML is complete and every link in it points to a file that exists. Then commit with the message `Article: <title>` and push to `main`.
+7. **Build.** Run `python3 tools/build_site.py`. It makes the article's share image (`images/share/<slug>.png`, the preview shown on WhatsApp, LinkedIn and Facebook), adds the shared header, share buttons and footer to the new page, puts the article on the homepage and the Articles page, and rebuilds the sitemap. Never edit the homepage article list, header or footer by hand: they are generated.
+8. **Check and publish.** Open `images/share/<slug>.png` to check the headline fits and reads well. Make sure the new page's HTML is complete and every link in it points to a file that exists. Then commit with the message `Article: <title>` and push to `main`.
 
 If OpusClip or GitHub is unavailable, or every remaining clip is a repeat, publish nothing that day and say why in the run summary.

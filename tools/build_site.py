@@ -4,6 +4,7 @@
 - Injects partials/header.html and partials/footer.html into every page between
   <!-- SITE:HEADER --> ... <!-- /SITE:HEADER --> and <!-- SITE:FOOTER --> ... <!-- /SITE:FOOTER -->
 - Builds article cards from articles.json into index.html (latest 5) and articles.html (all)
+- Makes missing share images (tools/make_share_images.py) and points each article's preview tags at them
 - Adds share buttons (partials/share.html) to article pages at <!-- SITE:SHARE --> markers
 - Rebuilds sitemap.xml
 
@@ -35,7 +36,24 @@ def card(a, root="", lead=False):
             f'<div><h3>{html.escape(a["title"])}</h3><p>{html.escape(a.get("summary",""))}</p></div>'
             f'<span class="foot">{news}<span>{d}</span><span>· {a.get("read_minutes", 6)} min read</span></span></a>')
 
+def share_tags(s, slug):
+    img = f"{BASE}/images/share/{slug}.png"
+    if not os.path.exists(f"images/share/{slug}.png"): return s
+    s = re.sub(r'<meta property="og:image" content="[^"]*">', f'<meta property="og:image" content="{img}">', s)
+    s = re.sub(r'\n<meta property="og:image:(width|height|alt)" content="[^"]*">', '', s)
+    s = s.replace(f'<meta property="og:image" content="{img}">', f'<meta property="og:image" content="{img}">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">', 1)
+    s = re.sub(r'<meta name="twitter:card" content="[^"]*">', '<meta name="twitter:card" content="summary_large_image">', s)
+    s = re.sub(r'<meta name="twitter:image" content="[^"]*">\n?', '', s)
+    s = s.replace('<meta name="twitter:card" content="summary_large_image">', f'<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:image" content="{img}">', 1)
+    s = s.replace('"image": "https://juststartpodcast.com/logo.jpg",', f'"image": "{img}",', 1)
+    return s
+
 def main():
+    try:
+        import subprocess, sys
+        subprocess.run([sys.executable, "tools/make_share_images.py"], check=True)
+    except Exception as e:
+        print("Share images not made (articles keep the logo preview):", e)
     data = json.load(open("articles.json", encoding="utf-8"))
     arts = sorted(data["articles"], key=lambda a: (a.get("updated") or a["date"]), reverse=True)
     latest = arts[:5]
@@ -55,6 +73,7 @@ def main():
         s = between(s, "SITE:HEADER", h.strip())
         s = between(s, "SITE:FOOTER", footer.replace("{{root}}", root).strip())
         if p.startswith("episodes/"):
+            s = share_tags(s, os.path.basename(p)[:-5])
             s = between(s, "SITE:SHARE", share)
             s = between(s, "SITE:SHARESCRIPT", share_js)
         if p == "index.html": s = between(s, "ARTICLES:LATEST", latest_html)
