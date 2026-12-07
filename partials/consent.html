@@ -1,0 +1,18 @@
+<div class="consent" id="consent" hidden>
+  <p>We use analytics cookies to see which articles and episodes people read, so we can make more of what you like. <a href="{{root}}privacy.html">Privacy</a></p>
+  <div><button type="button" class="btn cream" data-c="yes">Accept</button><button type="button" class="btn ghost" data-c="no">Decline</button></div>
+</div>
+<script>
+(function () {
+  var box = document.getElementById('consent'), v = null;
+  try { v = localStorage.getItem('js-consent'); } catch (e) {}
+  if (!box || v) return;
+  box.hidden = false;
+  box.addEventListener('click', function (e) {
+    var c = e.target.getAttribute && e.target.getAttribute('data-c'); if (!c) return;
+    try { localStorage.setItem('js-consent', c); } catch (e) {}
+    if (c === 'yes' && window.gtag) gtag('consent', 'update', {analytics_storage: 'granted'});
+    box.hidden = true;
+  });
+})();
+</script>

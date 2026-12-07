@@ -16,7 +16,7 @@ import datetime, html, json, os, re
 
 BASE = "https://juststartpodcast.com"
 CATS = ["Football", "Founders", "Mental fitness", "Fatherhood"]
-PAGES = ["index.html", "episode-guide.html", "articles.html", "about.html", "partners.html", "partner.html", "thanks.html"]
+PAGES = ["index.html", "episode-guide.html", "articles.html", "about.html", "partners.html", "partner.html", "privacy.html", "thanks.html"]
 
 def read(p): return open(p, encoding="utf-8").read()
 def write(p, s): open(p, "w", encoding="utf-8").write(s)
@@ -80,6 +80,9 @@ def main():
     all_html = "\n".join(card(a) for a in arts)
     header, footer = read("partials/header.html"), read("partials/footer.html")
     share, share_js = read("partials/share.html").strip(), read("partials/share-script.html").strip()
+    ga = json.load(open("site.json")).get("ga_measurement_id", "").strip() if os.path.exists("site.json") else ""
+    ga_head = read("partials/analytics.html").replace("{{GA_ID}}", ga).strip() if ga else ""
+    consent = read("partials/consent.html").strip() if ga else ""
     files = [p for p in PAGES if os.path.exists(p)] + ["episodes/" + f for f in sorted(os.listdir("episodes")) if f.endswith(".html")]
     for p in files:
         s = read(p)
@@ -90,6 +93,11 @@ def main():
             cur = page == k or (k == "articles" and p.startswith("episodes/"))
             h = h.replace("{{cur:%s}}" % k, ' aria-current="page"' if cur else "")
         s = between(s, "SITE:HEADER", h.strip())
+        s = re.sub(r"\n?<!-- SITE:ANALYTICS -->.*?<!-- /SITE:ANALYTICS -->", "", s, flags=re.S)
+        s = re.sub(r"\n?<!-- SITE:CONSENT -->.*?<!-- /SITE:CONSENT -->", "", s, flags=re.S)
+        if ga:
+            s = s.replace("</head>", "<!-- SITE:ANALYTICS -->\n" + ga_head + "\n<!-- /SITE:ANALYTICS -->\n</head>", 1)
+            s = s.replace("</body>", "<!-- SITE:CONSENT -->\n" + consent.replace("{{root}}", root) + "\n<!-- /SITE:CONSENT -->\n</body>", 1)
         s = between(s, "SITE:FOOTER", footer.replace("{{root}}", root).strip())
         if p.startswith("episodes/"):
             s = share_tags(s, os.path.basename(p)[:-5])
