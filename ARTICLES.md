@@ -1,7 +1,7 @@
 # Daily Just Start article: how it works
 
 One SEO article is published every day, built from an OpusClip clip of a Just Start Podcast episode.
-The site is static HTML. Netlify publishes whatever is on `main` within about a minute of a push.
+The site is static HTML. GitHub Pages publishes whatever is on `main` within a few minutes of a push (free, no deploy limits). Forms go through Web3Forms to tchlchase@gmail.com. Short bio links are folders with a redirect index.html (`tiktok/`, `eleanor/` …), listed in `_redirects` for reference.
 Live site: https://juststartpodcast.com
 
 ## Source projects (OpusClip)

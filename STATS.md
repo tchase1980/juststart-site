@@ -10,6 +10,6 @@ Daily flow:
    like `{"@timchasestriver": [126, 961045], ...}`.
 2. "Just Start reach: publish" (cloud) runs
    `python3 tools/update_stats.py '<json>'`, then `python3 tools/build_site.py`,
-   commits and pushes to main. Netlify deploys.
+   commits and pushes to main. GitHub Pages publishes it.
 
 To add an account, add a row to `stats.json` and add its URL to the collect task.

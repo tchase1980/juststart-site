@@ -141,9 +141,13 @@ gtag('config', 'G-BXKBD9HYJM');
       <h2 class="h-lg">Let's talk</h2>
       <p>Tell us about your brand and what you'd like to achieve, and we'll come back to you with ideas and a media pack. Want to be a guest? Use the same form.</p>
     </div>
-    <form class="form" name="partner" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="company">
-      <input type="hidden" name="form-name" value="partner">
-      <p class="hp"><label for="p-company-hp">Leave this empty</label><input id="p-company-hp" name="company" tabindex="-1" autocomplete="off"></p>
+    <form class="form" name="partner" method="POST" action="https://api.web3forms.com/submit">
+      <input type="hidden" name="access_key" value="88dd030e-3113-467a-be71-1dce62f30233">
+        <input type="hidden" name="subject" value="New Just Start enquiry (Partner with us)">
+        <input type="hidden" name="from_name" value="juststartpodcast.com">
+        <input type="hidden" name="redirect" value="https://juststartpodcast.com/thanks.html">
+        <input type="hidden" name="form" value="partner">
+      <p class="hp"><label for="p-company-hp">Leave this empty</label><input type="checkbox" id="p-company-hp" name="botcheck" tabindex="-1" autocomplete="off"></p>
       <div class="row">
         <label for="p-name">Your name<input id="p-name" name="name" required autocomplete="name"></label>
         <label for="p-email">Email<input id="p-email" name="email" type="email" required autocomplete="email"></label>
