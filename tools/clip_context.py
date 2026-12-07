@@ -3,7 +3,7 @@
 
 Usage:
   python3 tools/clip_context.py TRANSCRIPT.json                 -> whole episode, plain text
-  python3 tools/clip_context.py TRANSCRIPT.json "clip words"   -> ~3 minutes either side of the clip
+  python3 tools/clip_context.py TRANSCRIPT.json "clip words" [MINUTES]  -> MINUTES either side of the clip (default 5)
 Speaker labels are OpusClip's (speaker_0, speaker_1...). Silences are removed.
 """
 import json, re, sys
@@ -49,7 +49,8 @@ def main():
         scores = [(len(target & set(norm(" ".join(t for _, _, t in paras[i:i + 6])).split())), i) for i in range(len(paras))]
         best = max(scores)[1]
     centre = paras[best][0]
-    near = [p for p in paras if centre - 180000 <= p[0] <= centre + 180000]
+    span = int(float(sys.argv[3]) * 60000) if len(sys.argv) > 3 else 300000
+    near = [p for p in paras if centre - span <= p[0] <= centre + span]
     print(f"Clip found near {centre // 60000:02d}:{centre // 1000 % 60:02d}\n")
     print(fmt(near))
 

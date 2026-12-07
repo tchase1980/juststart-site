@@ -1,0 +1,70 @@
+/* Article pages: a calm, editorial reading layout. Loaded after styles.css. */
+:root {
+  --paper: #f5f2e9;
+  --paper-edge: #e6e0cf;
+  --read-ink: #1b2a47;
+  --read-muted: #5a6478;
+  --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+}
+
+body.read { background: var(--paper); color: var(--read-ink); }
+
+/* Hero band */
+.story-hero { background: var(--navy); color: var(--cream); }
+.story-hero-inner { max-width: 760px; margin: 0 auto; padding: 44px 20px 40px; display: grid; gap: 18px; }
+.crumbs { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-family: var(--display); text-transform: uppercase; letter-spacing: .12em; font-size: 13px; color: var(--amber); }
+.crumbs a { text-decoration: none; color: rgba(242,239,227,.7); }
+.crumbs a:hover { color: var(--cream); }
+.story-hero h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(34px, 5.2vw, 54px); line-height: 1.08; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+.story-hero .dek { font-family: var(--serif); font-size: 21px; line-height: 1.5; color: rgba(242,239,227,.86); margin: 0; max-width: 62ch; }
+.byline { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding-top: 6px; border-top: 1px solid rgba(242,239,227,.15); font-size: 15px; color: rgba(242,239,227,.72); }
+.byline img { width: 40px; height: 40px; border-radius: 50%; }
+.byline strong { color: var(--cream); font-weight: 600; }
+.byline .dot::before { content: "·"; margin-right: 12px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn.light { background: transparent; border-color: rgba(242,239,227,.45); color: var(--cream); }
+
+/* Reading column */
+.story { max-width: 760px; margin: 0 auto; padding: 40px 20px 24px; }
+.prose { font-family: var(--serif); font-size: 20px; line-height: 1.7; display: grid; gap: 22px; }
+.prose p { margin: 0; max-width: 68ch; }
+.prose h2 { font-family: var(--serif); font-weight: 600; font-size: 30px; line-height: 1.2; margin: 26px 0 0; text-wrap: balance; }
+.prose a { color: var(--read-ink); text-decoration-color: var(--flame-flat); text-underline-offset: 3px; }
+.prose a:hover { color: var(--flame-flat); }
+.prose blockquote { margin: 6px 0; padding: 4px 0 4px 24px; border-left: 4px solid var(--flame-flat); font-family: var(--serif); font-style: italic; font-size: 26px; line-height: 1.4; color: var(--read-ink); }
+.prose blockquote cite { display: block; margin-top: 8px; font-family: var(--body); font-style: normal; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: var(--read-muted); }
+
+.takeaways { background: #fff; border: 1px solid var(--paper-edge); border-radius: 12px; padding: 22px 26px; display: grid; gap: 10px; }
+.takeaways h2 { font-family: var(--display); font-weight: 600; text-transform: uppercase; letter-spacing: .1em; font-size: 15px; margin: 0; color: var(--flame-flat); }
+.takeaways ul { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-family: var(--body); font-size: 17px; line-height: 1.5; }
+
+.faq { display: grid; gap: 10px; }
+.faq details { background: #fff; border: 1px solid var(--paper-edge); border-radius: 10px; padding: 14px 18px; }
+.faq summary { cursor: pointer; font-family: var(--body); font-weight: 600; font-size: 18px; }
+.faq details p { margin-top: 10px; font-size: 18px; }
+
+/* End of article */
+.story-end { max-width: 760px; margin: 0 auto; padding: 8px 20px 64px; display: grid; gap: 16px; }
+.cta-card { background: var(--navy); color: var(--cream); border-radius: 14px; padding: 26px; display: grid; gap: 12px; }
+.cta-card h2 { font-family: var(--serif); font-weight: 600; font-size: 26px; margin: 0; }
+.cta-card p { margin: 0; color: rgba(242,239,227,.82); }
+.related { display: grid; gap: 10px; }
+.related h2 { font-family: var(--display); text-transform: uppercase; letter-spacing: .1em; font-size: 15px; margin: 0; color: var(--read-muted); }
+.related a { display: grid; gap: 4px; background: #fff; border: 1px solid var(--paper-edge); border-radius: 12px; padding: 16px 20px; text-decoration: none; }
+.related a:hover { border-color: var(--read-ink); }
+.related a span { font-family: var(--display); text-transform: uppercase; letter-spacing: .1em; font-size: 12px; color: var(--flame-flat); }
+.related a strong { font-family: var(--serif); font-size: 21px; font-weight: 600; line-height: 1.3; }
+
+body.read footer { border-top-color: var(--paper-edge); }
+body.read footer div { color: var(--read-muted); }
+
+@media (max-width: 520px) {
+  .prose { font-size: 18px; }
+  .prose h2 { font-size: 25px; }
+  .prose blockquote { font-size: 22px; }
+  .story-hero .dek { font-size: 19px; }
+}
+
+/* Fixes: inherit-safe header colour and no sticky asides inside articles */
+body.read .masthead { color: var(--cream); }
+.prose aside.takeaways { position: static; }

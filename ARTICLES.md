@@ -25,22 +25,25 @@ The host is Tim Chase (speaker who asks the questions).
 1. **Pick the clip.** Read `articles.json`. Call `opusclip_list_clips` for every source project. Choose the highest-scoring clip whose `clip_id` is not in `articles.json` and whose topic is not already covered by an existing article (compare against each entry's `topics`). Skip clips under 25 seconds and clips that only repeat a covered story. Rotate guests: don't use the same guest more than 2 days in a row if another guest has an unused clip scoring 85+.
 2. **Get the material.** `opusclip_describe_clip` gives the clip transcript. Then call `opusclip_get_transcript` for the project (the result is large and is saved to a file) and run
    `python3 tools/clip_context.py <saved file> "<first 15 or so words of the clip transcript>"`
-   to read about 3 minutes either side of the clip. Use only what the guest actually says. Never invent quotes, events, dates or opinions.
+   to read 5 minutes either side of the clip (add a third argument, e.g. `10`, to widen it). Read enough of the surrounding conversation to tell the full story, not just the clip. Use only what the guest actually says. Never invent quotes, events, dates or opinions.
 3. **Check facts.** For any background you state about the guest (clubs, dates, companies), confirm it with a web search. If you can't confirm it, leave it out. Never mention or describe children or other private family members beyond what the guest says about their own relationship, and never name a child's club or school.
-4. **Write the article** as `episodes/<guest-first-last>-<topic>.html`, lowercase, hyphens, ASCII only. Copy the structure of `episodes/jeremie-aliadiere-arsene-wenger.html` exactly (head tags, JSON-LD, header, layout, footer). Change:
-   - `<title>`: headline with the guest's full name first, ending ` | Just Start Podcast` (under 70 characters before the bar where possible)
-   - meta description: 140–160 characters, guest name and main topic included
-   - canonical URL, og tags, `article:published_time` and JSON-LD `datePublished` (today's date)
-   - the date in `.meta`
-5. **Writing style.**
-   - 500–800 words. British English. Short paragraphs, plain words, active voice.
-   - `h1`: the guest's strongest line in quotes, or a clear headline with their name.
-   - A one-paragraph standfirst that says who they are and what they reveal.
-   - 4–6 `h2` sections. One should answer a question people search, for example "Who is ...?" or "Why did ...?".
-   - 2–4 short `blockquote` quotes from the transcript, lightly tidied (remove ums, false starts and repeated words) without changing meaning.
-   - Link to one or two related articles already on the site, and end with the "Watch and listen" section linking to TikTok @juststartpodcastc.
-   - No em dashes, no hype words ("insane", "shocking"), no clickbait that the transcript doesn't support.
+4. **Write the article** as `episodes/<guest-first-last>-<topic>.html`, lowercase, hyphens, ASCII only. Copy the structure of `episodes/jeremie-aliadiere-arsene-wenger.html` exactly: it loads `styles.css` then `article.css`, uses `<body class="read">`, and has these parts in this order:
+   - navy hero: breadcrumb (Just Start / topic / guest), `h1`, a 2–3 sentence dek, byline (By Tim Chase · date · N min read, at about 200 words a minute), "Watch the clip on TikTok" button
+   - "Key takeaways" box with 3–4 bullets
+   - the article body (see style below), then a "Frequently asked questions" section with 3 questions in `<details>` blocks
+   - end section: the "Watch the moment" card and a "More from <guest>" or "More from Just Start" related link to 1–2 existing articles
+   - JSON-LD `@graph` with an `Article` (headline, description, image, datePublished, dateModified, author, publisher with logo, mainEntityOfPage, about) and a `FAQPage` whose answers match the FAQ text exactly
+   Change: `<title>` (guest's full name first, ending ` | Just Start Podcast`), meta description (140–160 characters, guest name and topic), keywords, canonical URL, og tags, `article:published_time`, all dates and the read time.
+5. **Writing style.** The site should read like a quality sports and business magazine, not a blog.
+   - 1,000–1,400 words of body text. Only go long when the transcript supports it: depth comes from the surrounding conversation (stories, examples, details the guest gives), never from padding or repetition.
+   - British English. Varied sentence length, plain words, active voice, a calm and confident tone.
+   - `h1`: the guest's strongest line in quotes, with their name first. The dek sets up the story and the tension.
+   - 6–8 `h2` sections that tell the story in order, starting with "Who is <guest>?" and ending with a short section on what it means beyond football or for founders.
+   - 5–8 `blockquote` quotes from the transcript, each followed by `<cite><guest name></cite>`, lightly tidied (remove ums, false starts and repeated words) without changing meaning. Mix in shorter quoted phrases within paragraphs.
+   - No em dashes, no hype words ("insane", "shocking"), no clickbait the transcript doesn't support, no invented scene-setting.
+   - Never mention a child's club, school, age or name, even if it comes up in the conversation.
 6. **Add it to the feed.** In `index.html`, insert a new `<article class="post clip" data-type="clip">` block directly after `<!-- NEW POSTS GO HERE -->`, in the same format as the post below it (date, linked title, one-sentence summary, 3 topic chips, "Read the article" and "Watch on TikTok" buttons).
+   Log every topic the article covers in `articles.json`, including side stories, so later runs skip clips that article already tells.
 7. **Update the log and sitemap.** Append an entry to `articles.json` (date, slug, title, guest, project_id, clip_id, 3–5 topics). Run `python3 tools/build_sitemap.py`.
 8. **Check and publish.** Make sure the new page's HTML is complete and every link in it points to a file that exists. Then commit with the message `Article: <title>` and push to `main`.
 
