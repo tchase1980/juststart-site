@@ -1,0 +1,13 @@
+# Short tracked links for social bios. Each sends visitors to the homepage
+# with UTM tags so Google Analytics shows where they came from.
+/tiktok      /?utm_source=tiktok&utm_medium=social&utm_campaign=bio&utm_content=juststartpodcastc      302
+/tim-tiktok  /?utm_source=tiktok&utm_medium=social&utm_campaign=bio&utm_content=timchasestriver       302
+/founder     /?utm_source=tiktok&utm_medium=social&utm_campaign=bio&utm_content=foundermotivation     302
+/clips       /?utm_source=tiktok&utm_medium=social&utm_campaign=bio&utm_content=timchaseclips         302
+/striveaid   /?utm_source=tiktok&utm_medium=social&utm_campaign=bio&utm_content=striveaid             302
+/instagram   /?utm_source=instagram&utm_medium=social&utm_campaign=bio&utm_content=timchasetc         302
+/eleanor     /?utm_source=instagram&utm_medium=social&utm_campaign=bio&utm_content=itseleanorhall     302
+/linkedin    /?utm_source=linkedin&utm_medium=social&utm_campaign=bio&utm_content=timchase            302
+/youtube     /?utm_source=youtube&utm_medium=social&utm_campaign=description                         302
+/spotify     /?utm_source=spotify&utm_medium=podcast&utm_campaign=show-notes                         302
+/partner-ig  /partners.html?utm_source=instagram&utm_medium=social&utm_campaign=partners             302

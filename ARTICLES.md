@@ -47,3 +47,7 @@ The host is Tim Chase (speaker who asks the questions).
 8. **Check and publish.** Open `images/share/<slug>.png` to check the headline fits and reads well. Make sure the new page's HTML is complete and every link in it points to a file that exists. Then commit with the message `Article: <title>` and push to `main`.
 
 If OpusClip or GitHub is unavailable, or every remaining clip is a repeat, publish nothing that day and say why in the run summary.
+
+
+## Links in posts
+Whenever an article link goes into a social post, caption or newsletter, tag it as described in TRACKING.md (`utm_campaign=daily-article`). Links inside the site stay untagged.

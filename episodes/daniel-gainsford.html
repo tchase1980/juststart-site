@@ -233,13 +233,14 @@ gtag('config', 'G-BXKBD9HYJM');
   var url = canon ? canon.href : location.href.split("#")[0];
   var title = (document.querySelector("h1") || document).textContent.trim();
   var text = title + " | Just Start Podcast";
-  var u = encodeURIComponent(url), t = encodeURIComponent(text);
+  var t = encodeURIComponent(text);
+  var tag = function (src) { return url + (url.indexOf("?") < 0 ? "?" : "&") + "utm_source=" + src + "&utm_medium=share&utm_campaign=article-share"; };
   var links = {
-    whatsapp: "https://wa.me/?text=" + encodeURIComponent(text + " " + url),
-    linkedin: "https://www.linkedin.com/sharing/share-offsite/?url=" + u,
-    x: "https://twitter.com/intent/tweet?url=" + u + "&text=" + t,
-    facebook: "https://www.facebook.com/sharer/sharer.php?u=" + u,
-    email: "mailto:?subject=" + t + "&body=" + encodeURIComponent("I thought you'd enjoy this: " + url)
+    whatsapp: "https://wa.me/?text=" + encodeURIComponent(text + " " + tag("whatsapp")),
+    linkedin: "https://www.linkedin.com/sharing/share-offsite/?url=" + encodeURIComponent(tag("linkedin")),
+    x: "https://twitter.com/intent/tweet?url=" + encodeURIComponent(tag("x")) + "&text=" + t,
+    facebook: "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(tag("facebook")),
+    email: "mailto:?subject=" + t + "&body=" + encodeURIComponent("I thought you'd enjoy this: " + tag("email"))
   };
   document.querySelectorAll("[data-share]").forEach(function (box) {
     box.querySelectorAll("[data-net]").forEach(function (a) { a.href = links[a.dataset.net]; });
