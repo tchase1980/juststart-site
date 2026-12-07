@@ -73,6 +73,10 @@ def main():
         subprocess.run([sys.executable, "tools/make_share_images.py"], check=True)
     except Exception as e:
         print("Share images not made (articles keep the logo preview):", e)
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("bn", "tools/build_newsletter.py"); bn = importlib.util.module_from_spec(spec); spec.loader.exec_module(bn)
+    issues = bn.main()
+    nl_form = read("partials/newsletter-form.html").strip()
     data = json.load(open("articles.json", encoding="utf-8"))
     arts = sorted(data["articles"], key=lambda a: (a.get("updated") or a["date"]), reverse=True)
     latest = arts[:5]
@@ -83,10 +87,11 @@ def main():
     ga = json.load(open("site.json")).get("ga_measurement_id", "").strip() if os.path.exists("site.json") else ""
     ga_head = read("partials/analytics.html").replace("{{GA_ID}}", ga).strip() if ga else ""
     consent = read("partials/consent.html").strip() if ga else ""
-    files = [p for p in PAGES if os.path.exists(p)] + ["episodes/" + f for f in sorted(os.listdir("episodes")) if f.endswith(".html")]
+    files = [p for p in PAGES if os.path.exists(p)] + ["episodes/" + f for f in sorted(os.listdir("episodes")) if f.endswith(".html")] \
+        + ["newsletter/" + f for f in sorted(os.listdir("newsletter")) if f.endswith(".html")]
     for p in files:
         s = read(p)
-        root = "../" if p.startswith("episodes/") else ""
+        root = "../" if p.startswith(("episodes/", "newsletter/")) else ""
         page = p.replace(".html", "")
         h = header.replace("{{root}}", root)
         for k in ["episode-guide", "articles", "about", "partners", "partner"]:
@@ -104,6 +109,7 @@ def main():
             s = between(s, "SITE:SHARE", share)
             s = between(s, "SITE:SHARESCRIPT", share_js)
         if p == "index.html": s = between(s, "ARTICLES:LATEST", latest_html)
+        if p == "index.html": s = between(s, "NEWSLETTER:FORM", nl_form.replace("{{id}}", "home"))
         if p == "articles.html": s = between(s, "ARTICLES:ALL", all_html)
         if p in ("index.html", "partner.html") and stats_html():
             cells, note = stats_html(full=(p == "partner.html"))
@@ -111,7 +117,8 @@ def main():
             s = between(s, "STATS:NOTE", note)
         write(p, s)
     today = datetime.date.today().isoformat()
-    urls = [BASE + "/"] + [f"{BASE}/{p[:-5]}" for p in PAGES[1:-1] if os.path.exists(p)] + [f"{BASE}/episodes/{a['slug']}" for a in arts]
+    urls = [BASE + "/"] + [f"{BASE}/{p[:-5]}" for p in PAGES[1:-1] if os.path.exists(p)] + [f"{BASE}/episodes/{a['slug']}" for a in arts] \
+        + [f"{BASE}/newsletter/"] + [f"{BASE}/newsletter/{i['date']}" for i in issues]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + "".join(f"  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls) + "</urlset>\n")
     print(f"Built {len(files)} pages, {len(arts)} article cards, {len(urls)} sitemap URLs")

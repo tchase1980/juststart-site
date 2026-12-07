@@ -221,3 +221,16 @@ img { max-width: 100%; display: block; }
 .consent p { margin: 0; } .consent a { color: var(--amber); }
 .consent div { display: flex; gap: 10px; }
 .consent .btn.ghost { background: transparent; color: var(--paper); border: 1px solid rgba(242,239,227,.4); }
+.nl-form { display: flex; flex-wrap: wrap; gap: 10px; }
+.nl-form input[type=email] { flex: 1 1 240px; min-height: 48px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(0,0,0,.15); font: inherit; font-size: 16px; }
+.story-hero .nl-form { margin-top: 8px; }
+.prose h3.nl-item { font-family: var(--serif); font-weight: 600; font-size: 24px; line-height: 1.25; margin: 10px 0 -8px; }
+.prose .nl-take { font-family: var(--body); font-size: 17px; line-height: 1.55; background: #fff; border-left: 4px solid var(--flame-flat); padding: 10px 16px; }
+.prose .nl-src { font-family: var(--body); font-size: 14px; color: var(--read-muted); margin-top: -10px; }
+.nl-signup { margin: 40px 0 10px; background: var(--navy); color: var(--cream); border-radius: 12px; padding: 28px; display: grid; gap: 12px; }
+.nl-signup h2 { font-family: var(--serif); font-size: 28px; margin: 0; }
+.nl-signup p { margin: 0; color: rgba(242,239,227,.8); }
+.nl-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.nl-list a { display: grid; gap: 4px; padding: 16px 18px; background: #fff; border: 1px solid var(--paper-edge); border-radius: 10px; text-decoration: none; }
+.nl-list span { font-family: var(--body); font-size: 14px; color: var(--read-muted); }
+.nl-list strong { font-family: var(--serif); font-size: 21px; }

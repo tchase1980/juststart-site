@@ -190,21 +190,23 @@ gtag('config', 'G-BXKBD9HYJM');
   <div class="wrap">
     <div class="signup-band">
       <div class="prose-block">
-        <span class="eyebrow" style="color:var(--amber)">The Just Start email</span>
-        <h2 class="h-lg">The best conversation of the week, in your inbox</h2>
-        <p style="color:rgba(242,239,227,.8)">One email when a new episode drops, with the story worth reading. No spam.</p>
+        <span class="eyebrow" style="color:var(--amber)">The Fan Line · every Friday</span>
+        <h2 class="h-lg">The fan engagement that works, and the abuse athletes still face</h2>
+        <p style="color:rgba(242,239,227,.8)">A free weekly email from Tim and Eleanor: the best fan campaigns, an honest look at online abuse in sport, and one lesson to use. <a href="newsletter/" style="color:var(--amber)">Read past issues</a>.</p>
       </div>
-      <form name="newsletter" method="POST" action="https://api.web3forms.com/submit">
-        <input type="hidden" name="access_key" value="88dd030e-3113-467a-be71-1dce62f30233">
-        <input type="hidden" name="subject" value="New Just Start newsletter sign-up">
-        <input type="hidden" name="from_name" value="juststartpodcast.com">
-        <input type="hidden" name="redirect" value="https://juststartpodcast.com/thanks.html">
-        <input type="hidden" name="form" value="newsletter">
-        <p class="hp"><label for="company">Leave this empty</label><input type="checkbox" id="company" name="botcheck" tabindex="-1" autocomplete="off"></p>
-        <label class="hp" for="email">Email address</label>
-        <input id="email" name="email" type="email" required autocomplete="email" placeholder="Your email address">
-        <button class="btn flame" type="submit">Sign me up</button>
-      </form>
+      <!-- NEWSLETTER:FORM -->
+<form class="nl-form" name="newsletter" method="POST" action="https://api.web3forms.com/submit">
+  <input type="hidden" name="access_key" value="88dd030e-3113-467a-be71-1dce62f30233">
+  <input type="hidden" name="subject" value="New Fan Line newsletter sign-up">
+  <input type="hidden" name="from_name" value="juststartpodcast.com">
+  <input type="hidden" name="redirect" value="https://juststartpodcast.com/thanks.html">
+  <input type="hidden" name="form" value="newsletter">
+  <p class="hp"><label>Leave this empty<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></p>
+  <label class="hp" for="nl-email-home">Email address</label>
+  <input id="nl-email-home" name="email" type="email" required autocomplete="email" placeholder="Your email address">
+  <button class="btn flame" type="submit">Sign me up</button>
+</form>
+<!-- /NEWSLETTER:FORM -->
     </div>
   </div>
 </section>
@@ -227,6 +229,7 @@ gtag('config', 'G-BXKBD9HYJM');
         <li><a href="episode-guide.html">Episodes</a></li>
         <li><a href="articles.html">Articles</a></li>
         <li><a href="about.html">About the show</a></li>
+        <li><a href="newsletter/">The Fan Line newsletter</a></li>
         <li><a href="partners.html">Our partners</a></li>
         <li><a href="partner.html">Partner with us</a></li>
       </ul>
