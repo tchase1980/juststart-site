@@ -48,6 +48,26 @@ def share_tags(s, slug):
     s = s.replace('"image": "https://juststartpodcast.com/logo.jpg",', f'"image": "{img}",', 1)
     return s
 
+def fmt_big(n):
+    if n >= 1_000_000: return f"{int(n/100_000)/10:g}M+"
+    if n >= 10_000: return f"{int(n/1000):,},000+"
+    return f"{n:,}"
+
+def stats_html(full=False):
+    if not os.path.exists("stats.json"): return None
+    st = json.load(open("stats.json", encoding="utf-8"))
+    views = sum(a.get("views", 0) for a in st["accounts"])
+    vids = sum(a.get("videos", 0) for a in st["accounts"])
+    vids_s = f"{(vids // 50) * 50:,}+" if vids >= 100 else str(vids)
+    d = datetime.date.fromisoformat(st["updated"]).strftime("%-d %b %Y")
+    cells = [f'<div class="stat"><b>{fmt_big(views)}</b><span>Views across Tim and Eleanor\'s channels</span></div>',
+             f'<div class="stat"><b>{vids_s}</b><span>Videos published</span></div>',
+             '<div class="stat"><b>6</b><span>Long-form conversations</span></div>']
+    cells.append('<div class="stat"><b>Daily</b><span>New articles on juststartpodcast.com</span></div>' if full
+                 else '<div class="stat"><b>Alloy</b><span>Collectors, our launch partner</span></div>')
+    note = f'<p class="stat-note">TikTok, Instagram and YouTube. Updated daily, last on {d}.</p>'
+    return "\n".join(cells), note
+
 def main():
     try:
         import subprocess, sys
@@ -78,6 +98,10 @@ def main():
             s = between(s, "SITE:SHARESCRIPT", share_js)
         if p == "index.html": s = between(s, "ARTICLES:LATEST", latest_html)
         if p == "articles.html": s = between(s, "ARTICLES:ALL", all_html)
+        if p in ("index.html", "partner.html") and stats_html():
+            cells, note = stats_html(full=(p == "partner.html"))
+            s = between(s, "STATS:REACH", cells)
+            s = between(s, "STATS:NOTE", note)
         write(p, s)
     today = datetime.date.today().isoformat()
     urls = [BASE + "/"] + [f"{BASE}/{p[:-5]}" for p in PAGES[1:-1] if os.path.exists(p)] + [f"{BASE}/episodes/{a['slug']}" for a in arts]

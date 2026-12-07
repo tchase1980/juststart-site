@@ -204,3 +204,4 @@ img { max-width: 100%; display: block; }
   .topics-grid, .stat-row, .site-footer .wrap { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.stat-note { margin: 18px 0 0; font-size: 13px; color: rgba(242,239,227,.6); grid-column: 1 / -1; }
