@@ -116,7 +116,9 @@ img { max-width: 100%; display: block; }
 
 /* ---------- Episodes ---------- */
 .episodes { display: grid; gap: 18px; }
-.episode { display: grid; grid-template-columns: 120px minmax(0,1fr); gap: 24px; background: #fff; border: 1px solid var(--paper-edge); border-radius: 18px; padding: 24px; }
+.episode { display: grid; grid-template-columns: 300px minmax(0,1fr); gap: 24px; background: #fff; border: 1px solid var(--paper-edge); border-radius: 18px; padding: 24px; }
+.ep-thumb { display: block; border-radius: 12px; overflow: hidden; background: var(--navy); aspect-ratio: 16 / 9; align-self: start; }
+.ep-thumb img { width: 100%; height: 100%; object-fit: cover; }
 .ep-num { display: grid; place-items: center; align-content: center; gap: 2px; border-radius: 12px; background: var(--navy); color: var(--cream); aspect-ratio: 1; }
 .ep-num small { font-family: var(--display); text-transform: uppercase; letter-spacing: .14em; font-size: 12px; color: var(--amber); }
 .ep-num b { font-family: var(--serif); font-size: 40px; line-height: 1; }
@@ -191,7 +193,9 @@ img { max-width: 100%; display: block; }
   .card.lead { grid-column: auto; }
   .offer-grid, .form .row { grid-template-columns: 1fr; }
   .episode { grid-template-columns: 1fr; }
-  .ep-num { width: 84px; }
+  .ep-thumb { display: block; border-radius: 12px; overflow: hidden; background: var(--navy); aspect-ratio: 16 / 9; align-self: start; }
+.ep-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.ep-num { width: 84px; }
   .section { padding: 52px 0; }
   .signup-band { padding: 28px; }
   .feature-card .art { display: none; }
