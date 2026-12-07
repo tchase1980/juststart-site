@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://juststartpodcast.com/</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://juststartpodcast.com/episodes/daniel-gainsford</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://juststartpodcast.com/episodes/jeremie-aliadiere-arsene-wenger</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://juststartpodcast.com/episode-guide</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://juststartpodcast.com/articles</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://juststartpodcast.com/about</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://juststartpodcast.com/partner</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://juststartpodcast.com/episodes/jeremie-aliadiere-dad-son</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://juststartpodcast.com/episodes/jeremie-aliadiere-arsene-wenger</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://juststartpodcast.com/episodes/daniel-gainsford</loc><lastmod>2026-12-07</lastmod></url>
 </urlset>

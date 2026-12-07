@@ -2,9 +2,55 @@
   "_note": "Log of published articles. The daily task reads this to avoid repeating clips or topics, and appends one entry per article.",
   "articles": [
     {
+      "date": "2025-11-15",
+      "slug": "jeremie-aliadiere-dad-son",
+      "title": "Jérémie Aliadière: “What I want with my son, which I never had with my dad”",
+      "guest": "Jérémie Aliadière",
+      "project_id": "P3091609OaIp",
+      "clip_id": "zJxVNjs2AC",
+      "topics": [
+        "old-school football dad",
+        "father and son relationship",
+        "shouted at in the car after games",
+        "hard work non-negotiable",
+        "children telling parents how they feel",
+        "let kids play / over-coaching",
+        "street football",
+        "Clairefontaine technique and dribbling",
+        "would not want son to go through same path"
+      ],
+      "category": "Fatherhood",
+      "summary": "The former Arsenal striker on the car journeys home after bad games, and the open relationship he wants with his own son.",
+      "read_minutes": 7,
+      "updated": "2026-12-07"
+    },
+    {
+      "date": "2026-12-07",
+      "slug": "jeremie-aliadiere-arsene-wenger",
+      "title": "Jérémie Aliadière: “He needed me to become English”",
+      "guest": "Jérémie Aliadière",
+      "project_id": "P3091609OaIp",
+      "clip_id": "Z9zuVlOFhq",
+      "topics": [
+        "Arsène Wenger kept his distance / become English",
+        "thrown in the deep end",
+        "living alone in London, ready meals, no host family",
+        "no sacrifice, plan B is plan A",
+        "cold shoulder from academy players",
+        "the pitch does the talking",
+        "first-team dressing room at 17 / Dennis Bergkamp",
+        "shy, playing it safe in training",
+        "Martin Keown telling off / Keown and Lehmann rows",
+        "learning by watching senior players / Thierry Henry help"
+      ],
+      "category": "Football",
+      "summary": "Arriving at Arsenal alone at 16, the cold shoulder he overcame, and why Arsène Wenger deliberately threw him in the deep end.",
+      "read_minutes": 7
+    },
+    {
       "date": "2025-04-09",
       "slug": "daniel-gainsford",
-      "title": "Daniel Gainsford: why men need prehab for their minds",
+      "title": "Daniel Gainsford: why men need “prehab” for their minds",
       "guest": "Daniel Gainsford",
       "project_id": "P3091617KPhp",
       "clip_id": null,
@@ -21,46 +67,11 @@
         "morning routine, microstresses, emotion journaling",
         "Lapland retreats",
         "life is a journey not a destination"
-      ]
-    },
-    {
-      "date": "2025-11-15",
-      "slug": "jeremie-aliadiere-dad-son",
-      "title": "Jérémie Aliadière: What I want with my son, which I never had with my dad",
-      "guest": "Jérémie Aliadière",
-      "project_id": "P3091609OaIp",
-      "clip_id": "zJxVNjs2AC",
-      "topics": [
-        "old-school football dad",
-        "father and son relationship",
-        "shouted at in the car after games",
-        "hard work non-negotiable",
-        "children telling parents how they feel",
-        "let kids play / over-coaching",
-        "street football",
-        "Clairefontaine technique and dribbling",
-        "would not want son to go through same path"
-      ]
-    },
-    {
-      "date": "2026-12-07",
-      "slug": "jeremie-aliadiere-arsene-wenger",
-      "title": "Jérémie Aliadière: He needed me to become English",
-      "guest": "Jérémie Aliadière",
-      "project_id": "P3091609OaIp",
-      "clip_id": "Z9zuVlOFhq",
-      "topics": [
-        "Arsène Wenger kept his distance / become English",
-        "thrown in the deep end",
-        "living alone in London, ready meals, no host family",
-        "no sacrifice, plan B is plan A",
-        "cold shoulder from academy players",
-        "the pitch does the talking",
-        "first-team dressing room at 17 / Dennis Bergkamp",
-        "shy, playing it safe in training",
-        "Martin Keown telling off / Keown and Lehmann rows",
-        "learning by watching senior players / Thierry Henry help"
-      ]
+      ],
+      "category": "Mental fitness",
+      "summary": "The founder of The Way of the Viking on loss, starting before he felt ready, and building a place where men actually talk.",
+      "read_minutes": 7,
+      "updated": "2026-12-07"
     }
   ]
 }

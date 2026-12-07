@@ -25,7 +25,7 @@ A match is only good enough when a reader would immediately see why the clip is 
 
 ## 4. Act on a match
 
-1. **Website.** If an article already covers it, add a short "In the news" paragraph at the top of that article's body (2–3 sentences naming the story and why the conversation is relevant, with a link to the reputable source), update `dateModified`, and move its feed post to the top of `index.html` with the date and a "In the news" topic chip. If no article covers it, write one now following ARTICLES.md, opening with that news context.
+1. **Website.** If an article already covers it, add a short "In the news" paragraph at the top of that article's body (2–3 sentences naming the story and why the conversation is relevant, with a link to the reputable source) and update `dateModified`. In its `articles.json` entry set `updated` to today and `in_the_news` to a short headline (under 8 words), then run `python3 tools/build_site.py`: that moves it to the top of the homepage with an "In the news" label. If no article covers it, write one now following ARTICLES.md, opening with that news context.
 2. **Social posts in OpusClip.** Opus returns an `approval_url` for each and posts nothing until Tim approves:
    - LinkedIn (Tim's personal profile) and Instagram Reel, using the account IDs in WINNERS.md: a news-led caption, the clip, and the article link.
    - TikTok @juststartpodcastc (account `6aaa7b1996d07d13229a97b4`) only if `opusclip_list_scheduled_posts` shows this clip hasn't been posted there in the last 30 days.

@@ -17,7 +17,7 @@ Only use these podcast projects. Ignore every other OpusClip project (Striver, T
 | P3091617Cx3a | EP4 | Sam Thomas |
 | P3091617Bt0O | EP5 | Talia Lazarus |
 
-If a new project titled "Just Start Podcast ..." appears in `opusclip_list_projects`, include it too and add a row here.
+If a new project titled "Just Start Podcast ..." appears in `opusclip_list_projects`, include it too and add a row here. Also add the episode to `episode-guide.html` and the guest to the homepage guest row.
 The host is Tim Chase (speaker who asks the questions).
 
 ## Steps for each run
@@ -27,7 +27,7 @@ The host is Tim Chase (speaker who asks the questions).
    `python3 tools/clip_context.py <saved file> "<first 15 or so words of the clip transcript>"`
    to read 5 minutes either side of the clip (add a third argument, e.g. `10`, to widen it). Read enough of the surrounding conversation to tell the full story, not just the clip. Use only what the guest actually says. Never invent quotes, events, dates or opinions.
 3. **Check facts.** For any background you state about the guest (clubs, dates, companies), confirm it with a web search. If you can't confirm it, leave it out. Never mention or describe children or other private family members beyond what the guest says about their own relationship, and never name a child's club or school.
-4. **Write the article** as `episodes/<guest-first-last>-<topic>.html`, lowercase, hyphens, ASCII only. Copy the structure of `episodes/jeremie-aliadiere-arsene-wenger.html` exactly: it loads `styles.css` then `article.css`, uses `<body class="read">`, and has these parts in this order:
+4. **Write the article** as `episodes/<guest-first-last>-<topic>.html`, lowercase, hyphens, ASCII only. Copy the structure of `episodes/jeremie-aliadiere-arsene-wenger.html` exactly, keeping its `<!-- SITE:HEADER -->` and `<!-- SITE:FOOTER -->` markers (the build fills them in). It loads `styles.css` then `article.css`, uses `<body class="read">`, and has these parts in this order:
    - navy hero: breadcrumb (Just Start / topic / guest), `h1`, a 2–3 sentence dek, byline (By Tim Chase · date · N min read, at about 200 words a minute), "Watch the clip on TikTok" button
    - "Key takeaways" box with 3–4 bullets
    - the article body (see style below), then a "Frequently asked questions" section with 3 questions in `<details>` blocks
@@ -42,9 +42,8 @@ The host is Tim Chase (speaker who asks the questions).
    - 5–8 `blockquote` quotes from the transcript, each followed by `<cite><guest name></cite>`, lightly tidied (remove ums, false starts and repeated words) without changing meaning. Mix in shorter quoted phrases within paragraphs.
    - No em dashes, no hype words ("insane", "shocking"), no clickbait the transcript doesn't support, no invented scene-setting.
    - Never mention a child's club, school, age or name, even if it comes up in the conversation.
-6. **Add it to the feed.** In `index.html`, insert a new `<article class="post clip" data-type="clip">` block directly after `<!-- NEW POSTS GO HERE -->`, in the same format as the post below it (date, linked title, one-sentence summary, 3 topic chips, "Read the article" and "Watch on TikTok" buttons).
-   Log every topic the article covers in `articles.json`, including side stories, so later runs skip clips that article already tells.
-7. **Update the log and sitemap.** Append an entry to `articles.json` (date, slug, title, guest, project_id, clip_id, 3–5 topics). Run `python3 tools/build_sitemap.py`.
+6. **Log it.** Append an entry to `articles.json` with: `date`, `slug`, `title` (the h1), `guest`, `category` (one of Football, Founders, Mental fitness, Fatherhood), `summary` (one sentence, under 30 words), `read_minutes`, `project_id`, `clip_id`, and `topics` (every story the article covers, including side stories, so later runs skip clips that article already tells).
+7. **Build.** Run `python3 tools/build_site.py`. It adds the shared header and footer to the new page, puts the article on the homepage and the Articles page, and rebuilds the sitemap. Never edit the homepage article list, header or footer by hand: they are generated.
 8. **Check and publish.** Make sure the new page's HTML is complete and every link in it points to a file that exists. Then commit with the message `Article: <title>` and push to `main`.
 
 If OpusClip or GitHub is unavailable, or every remaining clip is a repeat, publish nothing that day and say why in the run summary.
