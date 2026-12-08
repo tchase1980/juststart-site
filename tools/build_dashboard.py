@@ -85,6 +85,8 @@ def build():
 
     PERIODS = [("Week", 7), ("Month", 30), ("Year", 365)]
     prevp = {n: snapshot_before(snaps, today, n) for _, n in PERIODS}
+    avail = [(nm, n) for nm, n in PERIODS if prevp[n] is not None]          # periods with history
+    has7 = prev[7] is not None
 
     def gained(cur_v, old_v):
         return None if cur_v is None or old_v is None else cur_v - old_v
@@ -102,38 +104,50 @@ def build():
         return f'<td class="n">{fmt(v)}</td>'
 
     def row_cells(getter, key):
-        """Followers, followers 7d, views total + week/month/year, likes total + week."""
-        f = getter(cur, key, "followers"); v = getter(cur, key, "views"); l = getter(cur, key, "likes")
-        out = cell(f) + cell(gained(f, getter(prev[7], key, "followers")), True) + cell(v)
-        out += "".join(cell(gained(v, getter(prevp[n], key, "views")), True) for _, n in PERIODS)
-        out += cell(l) + cell(gained(l, getter(prev[7], key, "likes")), True)
+        f = getter(cur, key, "followers"); v = getter(cur, key, "views"); l = getter(cur, key, "likes"); po = getter(cur, key, "posts")
+        out = cell(v) + "".join(cell(gained(v, getter(prevp[n], key, "views")), True) for _, n in avail)
+        out += cell(f) + (cell(gained(f, getter(prev[7], key, "followers")), True) if has7 else "")
+        out += cell(po) + cell(l) + (cell(gained(l, getter(prev[7], key, "likes")), True) if has7 else "")
         return out
 
-    head = ('<thead><tr><th rowspan="2">Account</th><th class="n grp" colspan="2">Followers</th><th class="n grp" colspan="4">Views</th><th class="n grp" colspan="2">Likes</th></tr>'
-            '<tr><th class="n">Now</th><th class="n">Week</th><th class="n">Total</th><th class="n">Week</th><th class="n">Month</th><th class="n">Year</th><th class="n">Total</th><th class="n">Week</th></tr></thead>')
+    simple = not avail and not has7
+    vcols = 1 + len(avail); fcols = 2 if has7 else 1; lcols = 2 if has7 else 1
+    head = ('<thead><tr><th>Account</th><th class="n">Views</th><th class="n">Followers</th><th class="n">Posts</th><th class="n">Likes</th></tr></thead>') if simple else ('<thead><tr><th rowspan="2">Account</th>'
+            f'<th class="n grp" colspan="{vcols}">Views</th><th class="n grp" colspan="{fcols}">Followers</th><th class="n grp" rowspan="2">Posts</th><th class="n grp" colspan="{lcols}">Likes</th></tr><tr>'
+            + '<th class="n">Total</th>' + "".join(f'<th class="n">{nm}</th>' for nm, _ in avail)
+            + '<th class="n">Now</th>' + ('<th class="n">Week</th>' if has7 else '')
+            + '<th class="n">Total</th>' + ('<th class="n">Week</th>' if has7 else '') + '</tr></thead>')
 
     allv = gtot(cur, None, "views")
-    hero_cells = [("Total views", fmt(allv))] + [(f"Views this {nm.lower()}", ("+" + fmt(gained(allv, gtot(prevp[n], None, "views")))) if gained(allv, gtot(prevp[n], None, "views")) is not None else "–") for nm, n in PERIODS]
-    hero = '<div class="hero">' + "".join(f'<div><span>{esc(k)}</span><b>{v}</b></div>' for k, v in hero_cells) + '</div><p class="sub" style="margin:6px 0 18px">All channels combined: Striver, Tim, Eleanor and Just Start.</p>'
+    big = [("Total views", fmt(allv)), ("Total followers", fmt(gtot(cur, None, "followers"))), ("Total posts", fmt(gtot(cur, None, "posts")))]
+    if gtot(cur, None, "likes"): big.append(("Total likes", fmt(gtot(cur, None, "likes"))))
+    hero = '<div class="hero">' + "".join(f'<div><span>{esc(k)}</span><b>{v}</b></div>' for k, v in big) + '</div>'
+    gains = [(f"Views in the last {nm.lower()}", gained(allv, gtot(prevp[n], None, "views"))) for nm, n in avail]
+    gains = [(k, v) for k, v in gains if v and v > 0]
+    if gains:
+        hero += '<div class="hero hero2">' + "".join(f'<div><span>{esc(k)}</span><b>+{fmt(v)}</b></div>' for k, v in gains) + '</div>'
     cards, sections = [], []
-    for g in [None] + GROUPS:
+    for g in GROUPS:
         accts = cur["accounts"] if g is None else [a for a in cur["accounts"] if a["group"] == g]
         if not accts: continue
         label = "All accounts" if g is None else GROUP_LABEL[g]
         color = "#5a6478" if g is None else COLORS[g]
         fol, vw = gtot(cur, g, "followers"), gtot(cur, g, "views")
-        per = "".join(f'<span>{nm} {delta(vw, gtot(prevp[n], g, "views"))}</span>' for nm, n in PERIODS)
+        per = "".join(f'<span>{nm} {delta(vw, gtot(prevp[n], g, "views"))}</span>' for nm, n in avail)
+        per = f'<div class="chg"><span class="muted">Views gained</span>{per}</div>' if per else ""
+        posts = gtot(cur, g, "posts")
         cards.append(f'''<div class="card" style="border-top-color:{color}"><span class="k">{esc(label)}</span>
-<b>{fmt(vw)}</b><span class="sub">total views · {fmt(fol)} followers ({delta(fol, gtot(prev[7], g, "followers"))} this week)</span>
-<div class="chg"><span class="muted">Views gained</span>{per}</div></div>''')
+<b>{fmt(vw)}</b><span class="sub">views · {fmt(fol)} followers · {fmt(posts)} posts</span>
+{per}</div>''')
     for g in GROUPS:
         accts = [a for a in cur["accounts"] if a["group"] == g]
         if not accts: continue
         rows = []
         for a in sorted(accts, key=lambda a: -((a.get("views") or 0) + (a.get("followers") or 0))):
+            if not any(a.get(k) is not None for k in ("followers", "views", "likes", "posts", "downloads")): continue
             note = ""
             if a["platform"] == "Spotify":
-                note = f' <span class="muted">· {fmt(a.get("downloads"))} downloads</span>' if a.get("downloads") is not None else ' <span class="muted">· downloads waiting for Spotify sign-in</span>'
+                note = f' <span class="muted">· {fmt(a.get("downloads"))} downloads</span>' if a.get("downloads") is not None else ' '
             rows.append(f'<tr><td><span class="pf">{esc(a["platform"])}</span> <a href="{esc(a["url"])}" rel="noopener">{esc(a["handle"])}</a>{note}</td>{row_cells(get, a["key"])}</tr>')
         tot_get = lambda s, key, field: gtot(s, g, field)
         rows.append(f'<tr class="tot"><td>Total</td>{row_cells(tot_get, None)}</tr>')
@@ -144,7 +158,7 @@ def build():
 
     page = f'''<!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow"><title>Socials dashboard · {today:%-d %b %Y}</title>
+<meta name="robots" content="noindex, nofollow"><title>Just Start and Striver audience reach · {today:%-d %b %Y}</title>
 <link rel="icon" href="../favicon.png" type="image/png">
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,600&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -152,7 +166,7 @@ def build():
 *{{box-sizing:border-box}} body{{margin:0;background:var(--paper);color:var(--navy);font:16px/1.5 Barlow,system-ui,sans-serif}}
 .wrap{{max-width:1100px;margin:0 auto;padding:28px 18px 60px}}
 h1{{font-family:Newsreader,Georgia,serif;font-size:34px;margin:0}} h2{{font-family:Newsreader,Georgia,serif;font-size:24px;margin:34px 0 10px}}
-.lead{{color:var(--muted);margin:6px 0 22px}}
+.lead{{color:var(--muted);margin:6px 0 22px;max-width:70ch}} .eyebrow{{margin:0 0 6px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;font-size:13px;color:#e8345e}} h2.sec{{font-size:28px;margin:40px 0 12px;color:var(--navy)}} .hero2{{margin-top:12px}} .cards{{margin-top:0}} .hero2 div{{background:#24365a}}
 .cards{{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}}
 .card{{background:#fff;border-radius:10px;border-top:5px solid;padding:16px 18px;display:grid;gap:4px}}
 .card .k{{font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:13px;color:var(--muted)}} .card b{{font-size:34px;line-height:1.1}}
@@ -164,16 +178,19 @@ h1{{font-family:Newsreader,Georgia,serif;font-size:34px;margin:0}} h2{{font-fami
 th,td{{padding:10px 12px;border-bottom:1px solid #eee8d8;text-align:left;vertical-align:top}} th{{font-size:13px;color:var(--muted);font-weight:600}}
 td.n,th.n{{text-align:right;white-space:nowrap}} td.x{{color:var(--muted);font-size:14px}} a{{color:var(--navy)}}
 .pf{{display:inline-block;font-size:12px;font-weight:600;background:var(--paper);border-radius:999px;padding:1px 8px;margin-right:4px}}
-.hero{{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:#e6e0cf;border-radius:10px;overflow:hidden}} .hero div{{background:var(--navy);color:#f5f2e9;padding:16px 18px;display:grid;gap:2px}} .hero span{{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:#f7b24b;font-weight:600}} .hero b{{font-size:32px}} .muted{{color:var(--muted)}} tr.tot td{{font-weight:600;background:#faf8f2}} th.grp{{text-align:center;border-bottom:1px solid #eee8d8}} td.na{{color:#b6b0a0}} .foot{{margin-top:30px;font-size:13px;color:var(--muted)}}
+.hero{{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:#e6e0cf;border-radius:10px;overflow:hidden}} .hero div{{background:var(--navy);color:#f5f2e9;padding:16px 18px;display:grid;gap:2px}} .hero span{{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:#f7b24b;font-weight:600}} .hero b{{font-size:44px;line-height:1.05}} .hero div{{padding:22px 22px}} .muted{{color:var(--muted)}} tr.tot td{{font-weight:600;background:#faf8f2}} th.grp{{text-align:center;border-bottom:1px solid #eee8d8}} td.na{{color:#b6b0a0}} .foot{{margin-top:30px;font-size:13px;color:var(--muted)}}
 </style></head>
 <body><div class="wrap">
-<h1>Socials dashboard</h1>
-<p class="lead">Views, likes, followers and growth for Striver, Tim, Eleanor and Just Start. Updated {today:%A %-d %B %Y}.</p>
+<p class="eyebrow">Audience reach · updated {today:%-d %B %Y}</p>
+<h1>The Just Start and Striver audience</h1>
+<p class="lead">Combined reach across the Just Start Podcast, hosts Tim Chase and Eleanor Hall, and Striver, the football fan app, on TikTok, Instagram, YouTube and LinkedIn.</p>
 {hero}
+<h2 class="sec">By brand</h2>
 <div class="cards">{"".join(cards)}</div>
-<div class="panel"><strong>Total followers over time</strong>{chart(snaps)}</div>
+{('<div class="panel"><strong>Followers over time</strong>' + chart(snaps) + '</div>') if len(snaps) > 1 else ''}
+<h2 class="sec">By channel</h2>
 {"".join(sections)}
-<p class="foot">Numbers are read each morning from each platform's public profile (TikTok likes and views, Instagram reel views and YouTube channel views where shown). Week, Month and Year show views (or likes, followers) gained over the last 7, 30 and 365 days, worked out from each day's totals, so they fill in as history builds up: Week from 15 December 2026, Month from 7 January 2027, Year from 8 December 2027. "–" means there's no figure for that yet. LinkedIn doesn't show views or likes publicly, and Instagram and YouTube likes aren't shown on profiles. {len(snaps)} day(s) of history.</p>
+<p class="foot">Figures are taken each morning from each platform's public profile (TikTok likes and views, Instagram reel views and YouTube channel views where shown). Totals are all-time. Week, Month and Year columns show views gained over the last 7, 30 and 365 days and appear once there is enough history. Likes are shown where platforms publish them (TikTok). For partnership enquiries: <a href="https://juststartpodcast.com/partner.html#contact">juststartpodcast.com/partner</a>.</p>
 </div></body></html>'''
     open("dashboard/index.html", "w", encoding="utf-8").write(page)
     return cur
