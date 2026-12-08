@@ -18,14 +18,15 @@ This is different from NEWS.md (news watch), which promotes existing clips. The 
 - No defamation: don't call anyone racist, guilty or abusive unless a court has found it. Attribute every claim ("Kick It Out said…", "police said…").
 - Politically neutral. No opinions about politicians.
 - Paraphrase everything. At most one short quote (under 15 words) per source, in quotation marks, attributed.
+- If a story involves Striver directly (Tim's company), say so in the article. Never promote Striver in news reports.
 - Never suggest a Just Start guest commented on the story. They spoke earlier: "In a Just Start conversation recorded earlier, X said…".
 
 ## 3. Write it (450 to 750 words, published fast)
 Create `news/<slug>.html`. Copy the structure, head, styles and markers of `episodes/jeremie-aliadiere-arsene-wenger.html`, with these changes:
 - `slug`: short, keyword-led, e.g. `premier-league-players-racist-abuse-police-investigate`. No dates in the slug.
 - `<title>` and `h1`: clear news headline, keywords first, under 70 characters. No clickbait.
-- Crumbs: `In the news` and the date. Byline: "By the Just Start newsdesk". Remove the clip/video embed, the "Key takeaways" box and the FAQ unless genuinely useful.
-- JSON-LD: `"@type": "NewsArticle"` with `headline`, `datePublished` and `dateModified` (full ISO time, Europe/London), `author` `{ "@type": "Organization", "name": "Just Start Podcast" }`, `publisher` as in the template, `mainEntityOfPage`.
+- Crumbs: `In the news` and the date. Byline: "By the Just Start newsdesk · Edited by Tim Chase" (link the newsdesk to `../editorial-standards.html` and the editor to `../about.html#hosts`). Use Eleanor Hall instead only when Tim asks for it on a given story. JSON-LD `author` is that editor as a `Person` (see the reference news page). Remove the clip/video embed, the "Key takeaways" box and the FAQ unless genuinely useful.
+- JSON-LD: `"@type": "NewsArticle"` with `headline`, `datePublished` and `dateModified` (full ISO time, Europe/London), `author` the editor as a `Person` (Tim Chase by default, with `jobTitle` "Editor, Just Start newsdesk", `url` https://juststartpodcast.com/about#hosts and his LinkedIn/Instagram in `sameAs`), `publisher` as in the template, `mainEntityOfPage`.
 - Body: (1) what happened, who, when, in 2 short paragraphs; (2) what the club, league, police or organisations have said; (3) context: recent figures or similar cases, with sources; (4) "Why it matters": 1 short paragraph from the Just Start perspective (players, fans, founders and brands building communities), factual and measured; (5) "From the Just Start archive": 1 to 3 genuinely related links from `articles.json` (episodes or earlier news) and, if relevant, the newsletter page `../newsletter/`; (6) "Sources": a list of every source link.
 - Keep the `<!-- SITE:SHARE -->` markers so share buttons are added.
 
@@ -33,7 +34,7 @@ SEO (copy from `news/kettering-town-racism-investigation-redditch-united.html`, 
 - Headline and `<title>`: lead with the names people search (club, player, organisation) plus the issue, e.g. "Kettering Town racism probe: …". Meta description 140–160 characters, a factual summary with the key names.
 - Head: `<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">`, `article:published_time`, `article:modified_time`, `article:section` News, 2–4 `article:tag`, `og:locale` en_GB, `og:image:alt`.
 - JSON-LD `@graph` with a `NewsArticle` (also `articleSection`, `inLanguage` en-GB, `wordCount`, `keywords`, `isBasedOn` with the main source URLs, `about`, publisher with `publishingPrinciples` and `correctionsPolicy` pointing to `/editorial-standards`) and a `BreadcrumbList`. Validate that the JSON parses.
-- Byline links to `../editorial-standards.html`. Crumb "In the news" links to `../articles.html`.
+- Byline links the newsdesk to `../editorial-standards.html` and the editor to `../about.html#hosts`. Crumb "In the news" links to `../articles.html`.
 - In `articles.json` also set `published` (full ISO time) so the Google News sitemap carries the exact time.
 - Internal links: link earlier newsdesk articles on the same club, organisation or theme so related stories build a cluster. When a story updates an earlier one, link both ways and set `updated` on the older entry.
 - Corrections: if an article is corrected, add a dated "Correction:" line at the end and update `dateModified`.
