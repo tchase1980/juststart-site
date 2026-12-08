@@ -1,0 +1,137 @@
+{
+ "note": "Daily snapshots for the private socials dashboard. Updated by the 'Daily socials dashboard' scheduled task.",
+ "snapshots": [
+  {
+   "date": "2026-12-08",
+   "accounts": [
+    {
+     "key": "tt-striver.football",
+     "group": "Striver",
+     "platform": "TikTok",
+     "handle": "@striver.football",
+     "url": "https://www.tiktok.com/@striver.football",
+     "followers": 2926,
+     "likes": 21400,
+     "posts": 258
+    },
+    {
+     "key": "ig-striver_app",
+     "group": "Striver",
+     "platform": "Instagram",
+     "handle": "@striver_app",
+     "url": "https://www.instagram.com/striver_app/",
+     "followers": 7345,
+     "posts": 1630
+    },
+    {
+     "key": "li-striver",
+     "group": "Striver",
+     "platform": "LinkedIn",
+     "handle": "Striver (page)",
+     "url": "https://www.linkedin.com/company/strivermadeforfans/",
+     "followers": 498
+    },
+    {
+     "key": "tt-striveaid.official",
+     "group": "Striver",
+     "platform": "TikTok",
+     "handle": "@striveaid.official",
+     "url": "https://www.tiktok.com/@striveaid.official",
+     "followers": 28,
+     "likes": 2272,
+     "posts": 45,
+     "views": 34132
+    },
+    {
+     "key": "tt-timchasestriver",
+     "group": "Tim",
+     "platform": "TikTok",
+     "handle": "@timchasestriver",
+     "url": "https://www.tiktok.com/@timchasestriver",
+     "followers": 1098,
+     "likes": 12600,
+     "posts": 126,
+     "views": 961049
+    },
+    {
+     "key": "tt-foundermotivation",
+     "group": "Tim",
+     "platform": "TikTok",
+     "handle": "@foundermotivation",
+     "url": "https://www.tiktok.com/@foundermotivation",
+     "followers": 17,
+     "likes": 525,
+     "posts": 102,
+     "views": 48163
+    },
+    {
+     "key": "tt-timchaseclips",
+     "group": "Tim",
+     "platform": "TikTok",
+     "handle": "@timchaseclips",
+     "url": "https://www.tiktok.com/@timchaseclips",
+     "followers": 18,
+     "likes": 499,
+     "posts": 61,
+     "views": 27151
+    },
+    {
+     "key": "ig-timchasetc",
+     "group": "Tim",
+     "platform": "Instagram",
+     "handle": "@timchasetc",
+     "url": "https://www.instagram.com/timchasetc/",
+     "followers": 1233,
+     "posts": 275,
+     "views": 174041
+    },
+    {
+     "key": "li-timchase",
+     "group": "Tim",
+     "platform": "LinkedIn",
+     "handle": "Tim Chase",
+     "url": "https://www.linkedin.com/in/timchase/",
+     "followers": 5335
+    },
+    {
+     "key": "yt-tcchase",
+     "group": "Tim",
+     "platform": "YouTube",
+     "handle": "@TCChase",
+     "url": "https://www.youtube.com/@TCChase",
+     "followers": 31,
+     "posts": 172,
+     "views": 77592
+    },
+    {
+     "key": "ig-itseleanorhall",
+     "group": "Eleanor",
+     "platform": "Instagram",
+     "handle": "@itseleanorhall",
+     "url": "https://www.instagram.com/itseleanorhall/",
+     "followers": 123,
+     "posts": 19,
+     "views": 8424
+    },
+    {
+     "key": "tt-juststartpodcastc",
+     "group": "Just Start",
+     "platform": "TikTok",
+     "handle": "@juststartpodcastc",
+     "url": "https://www.tiktok.com/@juststartpodcastc",
+     "followers": 16,
+     "likes": 654,
+     "posts": 97,
+     "views": 62278
+    },
+    {
+     "key": "sp-juststart",
+     "group": "Just Start",
+     "platform": "Spotify",
+     "handle": "Podcast downloads",
+     "url": "https://open.spotify.com/show/6KuK6Qsa3idxbPaNCnTeIT"
+    }
+   ]
+  }
+ ]
+}

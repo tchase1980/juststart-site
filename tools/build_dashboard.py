@@ -1,0 +1,148 @@
+"""Build the private socials dashboard (dashboard/index.html) from dashboard/history.json.
+
+history.json: {"snapshots": [{"date": "YYYY-MM-DD", "accounts": [{key, group, platform, handle, url,
+followers?, views?, likes?, posts?, downloads?}, ...]}, ...]}
+
+Add today's numbers with tools/update_dashboard.py, then run this (build_site.py runs it too).
+The page is unlisted (noindex, not in the sitemap, disallowed in robots.txt).
+"""
+import datetime, html, json
+
+GROUPS = ["Striver", "Tim", "Eleanor", "Just Start"]
+GROUP_LABEL = {"Striver": "Striver", "Tim": "Tim Chase", "Eleanor": "Eleanor Hall", "Just Start": "Just Start Podcast"}
+COLORS = {"Striver": "#2f9e6e", "Tim": "#1b2a47", "Eleanor": "#e8345e", "Just Start": "#f29f1d"}
+
+def esc(s): return html.escape(str(s), quote=True)
+
+def fmt(n):
+    if n is None: return "–"
+    if abs(n) >= 1_000_000: return f"{n/1_000_000:.2f}M"
+    if abs(n) >= 10_000: return f"{n/1000:.1f}K"
+    return f"{n:,}"
+
+def delta(cur, old):
+    if cur is None or old is None: return '<span class="d na">–</span>'
+    d = cur - old
+    cls = "up" if d > 0 else ("down" if d < 0 else "flat")
+    sign = "+" if d > 0 else ""
+    pct = f" ({sign}{d/old*100:.1f}%)" if old else ""
+    return f'<span class="d {cls}">{sign}{fmt(d)}{pct}</span>'
+
+def snapshot_before(snaps, date, days):
+    """Latest snapshot at least `days` days before `date` (None if there isn't one)."""
+    target = date - datetime.timedelta(days=days)
+    best = None
+    for s in snaps:
+        d = datetime.date.fromisoformat(s["date"])
+        if d <= target: best = s
+    return best
+
+def get(s, key, field):
+    if not s: return None
+    for a in s["accounts"]:
+        if a["key"] == key: return a.get(field)
+    return None
+
+def group_total(s, group, field="followers"):
+    if not s: return None
+    vals = [a.get(field) for a in s["accounts"] if a["group"] == group and a.get(field) is not None]
+    return sum(vals) if vals else None
+
+def chart(snaps):
+    """Total followers per group over time, as an inline SVG line chart."""
+    pts = {g: [(datetime.date.fromisoformat(s["date"]), group_total(s, g)) for s in snaps] for g in GROUPS}
+    pts = {g: [(d, v) for d, v in p if v is not None] for g, p in pts.items()}
+    dates = sorted({d for p in pts.values() for d, _ in p})
+    if len(dates) < 2:
+        return '<p class="muted">The trend chart appears once there are two days of data.</p>'
+    W, H, L, R, T, B = 760, 260, 56, 120, 16, 28
+    d0, d1 = dates[0], dates[-1]
+    span = max((d1 - d0).days, 1)
+    vmax = max(v for p in pts.values() for _, v in p) * 1.08
+    x = lambda d: L + (W - L - R) * (d - d0).days / span
+    y = lambda v: T + (H - T - B) * (1 - v / vmax)
+    out = [f'<svg viewBox="0 0 {W} {H}" class="chart" role="img" aria-label="Total followers by group over time">']
+    for i in range(5):
+        v = vmax * i / 4
+        out.append(f'<line x1="{L}" x2="{W-R}" y1="{y(v):.1f}" y2="{y(v):.1f}" class="grid"/><text x="{L-8}" y="{y(v)+4:.1f}" class="ax" text-anchor="end">{fmt(int(v))}</text>')
+    out.append(f'<text x="{L}" y="{H-6}" class="ax">{d0:%-d %b}</text><text x="{W-R}" y="{H-6}" class="ax" text-anchor="end">{d1:%-d %b}</text>')
+    for g, p in pts.items():
+        if not p: continue
+        path = " ".join(f"{'M' if i == 0 else 'L'}{x(d):.1f},{y(v):.1f}" for i, (d, v) in enumerate(p))
+        out.append(f'<path d="{path}" fill="none" stroke="{COLORS[g]}" stroke-width="2.5"/>')
+        d, v = p[-1]
+        out.append(f'<circle cx="{x(d):.1f}" cy="{y(v):.1f}" r="3.5" fill="{COLORS[g]}"><title>{esc(GROUP_LABEL[g])}: {v:,}</title></circle>')
+        out.append(f'<text x="{x(d)+8:.1f}" y="{y(v)+4:.1f}" class="lbl" fill="{COLORS[g]}">{esc(GROUP_LABEL[g])}</text>')
+    out.append("</svg>")
+    return "".join(out)
+
+def build():
+    data = json.load(open("dashboard/history.json", encoding="utf-8"))
+    snaps = sorted(data["snapshots"], key=lambda s: s["date"])
+    cur = snaps[-1]
+    today = datetime.date.fromisoformat(cur["date"])
+    prev = {n: snapshot_before(snaps, today, n) for n in (1, 7, 30)}
+
+    cards, sections = [], []
+    for g in GROUPS:
+        accts = [a for a in cur["accounts"] if a["group"] == g]
+        if not accts: continue
+        tot = group_total(cur, g)
+        cards.append(f'''<div class="card" style="border-top-color:{COLORS[g]}"><span class="k">{esc(GROUP_LABEL[g])}</span>
+<b>{fmt(tot)}</b><span class="sub">followers across {len([a for a in accts if a.get("followers") is not None])} accounts</span>
+<div class="chg"><span>1 day {delta(tot, group_total(prev[1], g))}</span><span>7 days {delta(tot, group_total(prev[7], g))}</span><span>30 days {delta(tot, group_total(prev[30], g))}</span></div></div>''')
+        rows = []
+        for a in sorted(accts, key=lambda a: -(a.get("followers") or 0)):
+            k = a["key"]
+            extra = []
+            if a.get("views") is not None: extra.append(f'{fmt(a["views"])} views {delta(a["views"], get(prev[7], k, "views"))}')
+            if a.get("likes") is not None: extra.append(f'{fmt(a["likes"])} likes')
+            if a.get("posts") is not None: extra.append(f'{fmt(a["posts"])} posts')
+            if "downloads" in a or a["platform"] == "Spotify":
+                extra.append(f'{fmt(a.get("downloads"))} downloads' if a.get("downloads") is not None else '<span class="muted">Downloads: waiting for Spotify for Creators sign-in</span>')
+            f = a.get("followers")
+            rows.append(f'''<tr><td><span class="pf">{esc(a["platform"])}</span> <a href="{esc(a["url"])}" rel="noopener">{esc(a["handle"])}</a></td>
+<td class="n">{fmt(f)}</td><td class="n">{delta(f, get(prev[1], k, "followers"))}</td><td class="n">{delta(f, get(prev[7], k, "followers"))}</td><td class="n">{delta(f, get(prev[30], k, "followers"))}</td>
+<td class="x">{" · ".join(extra)}</td></tr>''')
+        sections.append(f'''<section><h2 style="color:{COLORS[g]}">{esc(GROUP_LABEL[g])}</h2>
+<div class="tw"><table><thead><tr><th>Account</th><th class="n">Followers</th><th class="n">1 day</th><th class="n">7 days</th><th class="n">30 days</th><th>Views (7-day change), likes, posts</th></tr></thead>
+<tbody>{"".join(rows)}</tbody></table></div></section>''')
+
+    page = f'''<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Socials dashboard · {today:%-d %b %Y}</title>
+<link rel="icon" href="../favicon.png" type="image/png">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,600&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{{--navy:#1b2a47;--paper:#f5f2e9;--muted:#5a6478;--up:#1f8a4c;--down:#c8323c}}
+*{{box-sizing:border-box}} body{{margin:0;background:var(--paper);color:var(--navy);font:16px/1.5 Barlow,system-ui,sans-serif}}
+.wrap{{max-width:1100px;margin:0 auto;padding:28px 18px 60px}}
+h1{{font-family:Newsreader,Georgia,serif;font-size:34px;margin:0}} h2{{font-family:Newsreader,Georgia,serif;font-size:24px;margin:34px 0 10px}}
+.lead{{color:var(--muted);margin:6px 0 22px}}
+.cards{{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}}
+.card{{background:#fff;border-radius:10px;border-top:5px solid;padding:16px 18px;display:grid;gap:4px}}
+.card .k{{font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:13px;color:var(--muted)}} .card b{{font-size:34px;line-height:1.1}}
+.sub{{color:var(--muted);font-size:14px}} .chg{{display:grid;gap:2px;font-size:14px;margin-top:6px}}
+.d{{font-weight:600}} .up{{color:var(--up)}} .down{{color:var(--down)}} .flat,.na{{color:var(--muted)}}
+.panel{{background:#fff;border-radius:10px;padding:16px;margin-top:18px}}
+.chart{{width:100%;height:auto}} .grid{{stroke:#e6e0cf}} .ax{{font-size:11px;fill:var(--muted)}} .lbl{{font-size:12px;font-weight:600}}
+.tw{{overflow-x:auto;background:#fff;border-radius:10px}} table{{width:100%;border-collapse:collapse;font-size:15px}}
+th,td{{padding:10px 12px;border-bottom:1px solid #eee8d8;text-align:left;vertical-align:top}} th{{font-size:13px;color:var(--muted);font-weight:600}}
+td.n,th.n{{text-align:right;white-space:nowrap}} td.x{{color:var(--muted);font-size:14px}} a{{color:var(--navy)}}
+.pf{{display:inline-block;font-size:12px;font-weight:600;background:var(--paper);border-radius:999px;padding:1px 8px;margin-right:4px}}
+.muted{{color:var(--muted)}} .foot{{margin-top:30px;font-size:13px;color:var(--muted)}}
+</style></head>
+<body><div class="wrap">
+<h1>Socials dashboard</h1>
+<p class="lead">Followers and growth for Striver, Tim, Eleanor and Just Start. Updated {today:%A %-d %B %Y}.</p>
+<div class="cards">{"".join(cards)}</div>
+<div class="panel"><strong>Total followers over time</strong>{chart(snaps)}</div>
+{"".join(sections)}
+<p class="foot">Numbers are read each morning from each platform's public profile (TikTok likes and views, Instagram reel views and YouTube channel views where shown). Growth compares with the nearest earlier day on record; "–" means there's no earlier figure yet. {len(snaps)} day(s) of history.</p>
+</div></body></html>'''
+    open("dashboard/index.html", "w", encoding="utf-8").write(page)
+    return cur
+
+if __name__ == "__main__":
+    build()
+    print("Dashboard built")

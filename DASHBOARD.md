@@ -1,0 +1,22 @@
+# Socials dashboard (private, unlisted)
+
+https://juststartpodcast.com/dashboard/ — followers and growth (1, 7 and 30 days) for Striver, Tim, Eleanor and Just Start.
+Unlisted: noindex, not in the sitemap, disallowed in robots.txt. Anyone with the link can still open it.
+
+Data: `dashboard/history.json` (one snapshot per day). Page: built by `tools/build_dashboard.py` (run by `tools/build_site.py`).
+
+Daily flow (every morning, Tim's laptop is on from about 9:30):
+1. "Daily socials: collect" (Tim's computer, Chrome, 9:36) reads every account and fires "Daily socials: publish" with
+   a JSON message: {"reach": {...handle: [videos, views]...}, "dashboard": {...account key: {followers, likes, posts, views, downloads}...}}.
+2. "Daily socials: publish" (cloud) runs `python3 tools/update_stats.py '<reach>'`, `python3 tools/update_dashboard.py '<dashboard>'`,
+   `python3 tools/build_site.py`, commits "Daily socials update" and pushes. Its summary (sent to Tim's phone about 10am) gives the
+   headline numbers and changes and the dashboard link.
+
+Account keys and where to read them (all in history.json):
+- TikTok (`tt-<handle>`): fetch https://www.tiktok.com/@<handle> in a TikTok tab and read "followerCount", "heartCount" (likes),
+  "videoCount" from the page HTML; views = sum of the grid's view counts after scrolling to the end.
+- Instagram (`ig-<handle>`): open the profile, read "<n> posts" and "<n> followers" from the header; views = sum of view counts on /reels/.
+- LinkedIn: Tim's profile (`li-timchase`) "<n> followers"; Striver page (`li-striver`) at https://www.linkedin.com/company/108337330/admin/dashboard/ "<n> followers".
+- YouTube (`yt-tcchase`): channel About panel: subscribers (followers), videos (posts), views.
+- Spotify (`sp-juststart`): Spotify for Creators analytics, total plays/streams (downloads), if Tim is signed in at creators.spotify.com.
+To add an account, add it to the latest snapshot in history.json with a new key, and to the collect task.

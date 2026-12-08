@@ -76,6 +76,8 @@ def main():
     import importlib.util
     spec = importlib.util.spec_from_file_location("bn", "tools/build_newsletter.py"); bn = importlib.util.module_from_spec(spec); spec.loader.exec_module(bn)
     issues = bn.main()
+    spec2 = importlib.util.spec_from_file_location("bd", "tools/build_dashboard.py"); bd = importlib.util.module_from_spec(spec2); spec2.loader.exec_module(bd)
+    if os.path.exists("dashboard/history.json"): bd.build()
     nl_form = read("partials/newsletter-form.html").strip()
     data = json.load(open("articles.json", encoding="utf-8"))
     arts = sorted(data["articles"], key=lambda a: (a.get("updated") or a["date"]), reverse=True)

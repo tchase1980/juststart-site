@@ -1,0 +1,33 @@
+"""Add today's numbers to dashboard/history.json.
+
+Usage: python3 tools/update_dashboard.py '<json>'
+<json> maps account keys (as in history.json, e.g. "tt-timchasestriver") to the fields read today:
+  {"tt-timchasestriver": {"followers": 1101, "likes": 12650, "posts": 127, "views": 962000}, ...}
+Accounts not given keep yesterday's numbers. A follower count below 70% of the last one, or a views total
+below 80%, is treated as a bad read and ignored. Prints a short summary for the morning message.
+"""
+import copy, datetime, json, sys
+
+new = json.loads(sys.argv[1])
+data = json.load(open("dashboard/history.json", encoding="utf-8"))
+snaps = data["snapshots"]
+today = datetime.date.today().isoformat()
+last = snaps[-1]
+snap = copy.deepcopy(last)
+snap["date"] = today
+skipped = []
+for a in snap["accounts"]:
+    got = new.get(a["key"])
+    if not got: continue
+    for field, val in got.items():
+        if val is None: continue
+        old = a.get(field)
+        floor = 0.8 if field == "views" else 0.7
+        if old and field in ("followers", "views") and val < floor * old:
+            skipped.append(f'{a["key"]}.{field}: {val} vs {old}'); continue
+        a[field] = val
+if last["date"] == today: snaps[-1] = snap
+else: snaps.append(snap)
+json.dump(data, open("dashboard/history.json", "w", encoding="utf-8"), indent=1)
+if skipped: print("Ignored (looked like bad reads):", "; ".join(skipped))
+print("Saved snapshot for", today, "with", len(snap["accounts"]), "accounts")
