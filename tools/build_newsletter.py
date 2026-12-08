@@ -159,6 +159,8 @@ def archive(issues):
   </div>
 </header>
 <main class="story" id="main">
+  <p class="nl-confirmed" id="nl-confirmed" hidden>You're subscribed. The next issue lands on Friday.</p>
+  <script>if (/confirmed=1/.test(location.search)) document.getElementById('nl-confirmed').hidden = false;</script>
   <article class="prose">
     <h2>Past issues</h2>
     <ul class="nl-list">""")

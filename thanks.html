@@ -47,8 +47,9 @@ gtag('config', 'G-BXKBD9HYJM');
 <section class="section">
   <div class="wrap" style="max-width:720px; display:grid; gap:18px;">
     <span class="eyebrow">Thank you</span>
-    <h1 class="h-xl">We've got your message</h1>
-    <p class="lede">If you signed up for the email, you'll hear from us when the next episode drops. If you sent an enquiry, we'll reply by email soon.</p>
+    <h1 class="h-xl" id="thanks-title">We've got your message</h1>
+    <p class="lede" id="thanks-text">Thanks for getting in touch. We'll reply by email soon.</p>
+    <script>if (/signup=newsletter/.test(location.search)) { document.getElementById('thanks-title').textContent = 'One last step: check your inbox'; document.getElementById('thanks-text').textContent = "We've sent you an email to confirm your subscription to The Fan Line. Click the button in it and you'll get the next issue on Friday."; }</script>
     <div class="btn-row"><a class="btn flame" href="articles.html">Read the latest stories</a><a class="btn ghost" href="index.html">Back to home</a></div>
   </div>
 </section>

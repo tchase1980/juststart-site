@@ -59,20 +59,16 @@ gtag('config', 'G-BXKBD9HYJM');
     <div class="crumbs"><span>Every Friday</span></div>
     <h1>The Fan Line</h1>
     <p class="dek">A free weekly email from Tim Chase and Eleanor Hall. The fan engagement campaigns that actually worked, an honest look at the online abuse athletes face, and one lesson you can use in your own business.</p>
-    <form class="nl-form" name="newsletter" method="POST" action="https://api.web3forms.com/submit">
-  <input type="hidden" name="access_key" value="88dd030e-3113-467a-be71-1dce62f30233">
-  <input type="hidden" name="subject" value="New Fan Line newsletter sign-up">
-  <input type="hidden" name="from_name" value="juststartpodcast.com">
-  <input type="hidden" name="redirect" value="https://juststartpodcast.com/thanks.html">
-  <input type="hidden" name="form" value="newsletter">
-  <p class="hp"><label>Leave this empty<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></p>
+    <form class="nl-form" name="newsletter" method="POST" action="https://app.kit.com/forms/10301092/subscriptions">
   <label class="hp" for="nl-email-nl">Email address</label>
-  <input id="nl-email-nl" name="email" type="email" required autocomplete="email" placeholder="Your email address">
+  <input id="nl-email-nl" name="email_address" type="email" required autocomplete="email" placeholder="Your email address">
   <button class="btn flame" type="submit">Sign me up</button>
 </form>
   </div>
 </header>
 <main class="story" id="main">
+  <p class="nl-confirmed" id="nl-confirmed" hidden>You're subscribed. The next issue lands on Friday.</p>
+  <script>if (/confirmed=1/.test(location.search)) document.getElementById('nl-confirmed').hidden = false;</script>
   <article class="prose">
     <h2>Past issues</h2>
     <ul class="nl-list">

@@ -234,3 +234,4 @@ img { max-width: 100%; display: block; }
 .nl-list a { display: grid; gap: 4px; padding: 16px 18px; background: #fff; border: 1px solid var(--paper-edge); border-radius: 10px; text-decoration: none; }
 .nl-list span { font-family: var(--body); font-size: 14px; color: var(--read-muted); }
 .nl-list strong { font-family: var(--serif); font-size: 21px; }
+.nl-confirmed { background: #e6f4ea; border: 1px solid #9cd3ad; color: #14532d; border-radius: 10px; padding: 14px 18px; font-family: var(--body); margin: 0 0 24px; }
