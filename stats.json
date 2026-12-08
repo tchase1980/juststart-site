@@ -1,14 +1,62 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "note": "Total views across Tim Chase's and Eleanor Hall's channels. Updated daily by the 'Just Start reach' scheduled task.",
   "accounts": [
-    {"owner": "Tim", "platform": "TikTok", "handle": "@timchasestriver", "videos": 126, "views": 961045},
-    {"owner": "Tim", "platform": "TikTok", "handle": "@juststartpodcastc", "videos": 97, "views": 62248},
-    {"owner": "Tim", "platform": "TikTok", "handle": "@foundermotivation", "videos": 102, "views": 48146},
-    {"owner": "Tim", "platform": "TikTok", "handle": "@striveaid.official", "videos": 46, "views": 33980},
-    {"owner": "Tim", "platform": "TikTok", "handle": "@timchaseclips", "videos": 61, "views": 27128},
-    {"owner": "Tim", "platform": "YouTube", "handle": "@TCChase", "videos": 172, "views": 76980},
-    {"owner": "Tim", "platform": "Instagram", "handle": "@timchasetc", "videos": 32, "views": 174041},
-    {"owner": "Eleanor", "platform": "Instagram", "handle": "@itseleanorhall", "videos": 14, "views": 8414}
+    {
+      "owner": "Tim",
+      "platform": "TikTok",
+      "handle": "@timchasestriver",
+      "videos": 126,
+      "views": 961049
+    },
+    {
+      "owner": "Tim",
+      "platform": "TikTok",
+      "handle": "@juststartpodcastc",
+      "videos": 97,
+      "views": 62278
+    },
+    {
+      "owner": "Tim",
+      "platform": "TikTok",
+      "handle": "@foundermotivation",
+      "videos": 102,
+      "views": 48163
+    },
+    {
+      "owner": "Tim",
+      "platform": "TikTok",
+      "handle": "@striveaid.official",
+      "videos": 46,
+      "views": 34132
+    },
+    {
+      "owner": "Tim",
+      "platform": "TikTok",
+      "handle": "@timchaseclips",
+      "videos": 61,
+      "views": 27151
+    },
+    {
+      "owner": "Tim",
+      "platform": "YouTube",
+      "handle": "@TCChase",
+      "videos": 172,
+      "views": 77592
+    },
+    {
+      "owner": "Tim",
+      "platform": "Instagram",
+      "handle": "@timchasetc",
+      "videos": 32,
+      "views": 174041
+    },
+    {
+      "owner": "Eleanor",
+      "platform": "Instagram",
+      "handle": "@itseleanorhall",
+      "videos": 14,
+      "views": 8424
+    }
   ]
 }
