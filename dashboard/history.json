@@ -12,7 +12,8 @@
      "url": "https://www.tiktok.com/@striver.football",
      "followers": 2926,
      "likes": 21400,
-     "posts": 258
+     "posts": 258,
+     "views": 421583
     },
     {
      "key": "ig-striver_app",
@@ -21,7 +22,8 @@
      "handle": "@striver_app",
      "url": "https://www.instagram.com/striver_app/",
      "followers": 7345,
-     "posts": 1630
+     "posts": 1630,
+     "views": 710970
     },
     {
      "key": "li-striver",
@@ -30,6 +32,16 @@
      "handle": "Striver (page)",
      "url": "https://www.linkedin.com/company/strivermadeforfans/",
      "followers": 498
+    },
+    {
+     "key": "yt-strivertv",
+     "group": "Striver",
+     "platform": "YouTube",
+     "handle": "@strivertv",
+     "url": "https://www.youtube.com/@strivertv",
+     "followers": 570,
+     "posts": 105,
+     "views": 143602
     },
     {
      "key": "tt-striveaid.official",

@@ -1,6 +1,6 @@
 # Socials dashboard (private, unlisted)
 
-https://juststartpodcast.com/dashboard/ — followers and growth (1, 7 and 30 days) for Striver, Tim, Eleanor and Just Start.
+https://juststartpodcast.com/dashboard/ — total views and views gained this week, month and year (per account, per group and for all channels combined), plus likes, followers and growth for Striver, Tim, Eleanor and Just Start.
 Unlisted: noindex, not in the sitemap, disallowed in robots.txt. Anyone with the link can still open it.
 
 Data: `dashboard/history.json` (one snapshot per day). Page: built by `tools/build_dashboard.py` (run by `tools/build_site.py`).
@@ -17,6 +17,6 @@ Account keys and where to read them (all in history.json):
   "videoCount" from the page HTML; views = sum of the grid's view counts after scrolling to the end.
 - Instagram (`ig-<handle>`): open the profile, read "<n> posts" and "<n> followers" from the header; views = sum of view counts on /reels/.
 - LinkedIn: Tim's profile (`li-timchase`) "<n> followers"; Striver page (`li-striver`) at https://www.linkedin.com/company/108337330/admin/dashboard/ "<n> followers".
-- YouTube (`yt-tcchase`): channel About panel: subscribers (followers), videos (posts), views.
+- YouTube (`yt-tcchase`, `yt-strivertv`): fetch https://www.youtube.com/@<handle>/about and read "<n> subscribers", "<n> videos", "<n> views" from the HTML.
 - Spotify (`sp-juststart`): Spotify for Creators analytics, total plays/streams (downloads), if Tim is signed in at creators.spotify.com.
 To add an account, add it to the latest snapshot in history.json with a new key, and to the collect task.
