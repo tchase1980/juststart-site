@@ -1,31 +1,34 @@
-# Weekly TikTok winner: how it works
+# Daily TikTok winner: how it works
 
-Every Monday, find the best-performing Just Start clip on TikTok from the past week and promote it:
-a website article, an Instagram Reel, a LinkedIn post, and Instagram Story text for Tim.
+Every morning, find the best-performing Just Start clip on TikTok that hasn't been promoted yet and promote it:
+a new website article, an Instagram Reel, a LinkedIn post, and Instagram Story text for Tim.
+This is the site's one article a day (it replaced the old daily article task in December 2026).
 Read ARTICLES.md as well: the article part follows it.
 
 ## 1. Read TikTok views (needs Tim's Chrome)
 
 - Open https://www.tiktok.com/@juststartpodcastc in a new Claude in Chrome tab, sorted by Latest.
-- With the page's own links, collect each video's URL (`/video/<id>`) and its view count for the videos posted in the last 30 days. A short `javascript_tool` script that reads the grid's `a[href*="/video/"]` links and the view-count text inside each one is the quickest way. Scroll to load more if needed.
+- With the page's own links, collect each video's URL (`/video/<id>`) and its view count for all videos on the profile (scroll until no more load). A short `javascript_tool` script that reads the grid's `a[href*="/video/"]` links and the view-count text inside each one is the quickest way. Scroll to load more if needed.
 - If Chrome isn't connected or TikTok won't load, stop and report that, so Tim can run it later.
 
 ## 2. Pick the winner
 
 - Typical views = the median of the last 30 videos.
-- Candidates = videos posted 3 to 10 days ago that are not already in `winners.json`.
-- Winner = the candidate with the most views, if it has at least 2x typical views.
-  If none reaches 2x, take the best candidate only if it reaches 1.5x. Otherwise there is no winner this week: report the top 3 with their views and stop.
+- Candidates = videos posted at least 2 days ago (so the view count has settled) that are not already in `winners.json`.
+- Winner = the candidate with the most views. Prefer one whose clip has no article yet in `articles.json`;
+  if the top candidate already has an article, move down the list to the best-performing clip without one,
+  so every day brings a new article. Note the winner's views against typical views in the summary.
+- If no candidate can be matched to a podcast clip in step 3, try the next one. Only stop (and report the top 3) if none can be matched.
 
 ## 3. Match it to the OpusClip clip
 
-- Call `opusclip_list_scheduled_posts` with a date window covering the last 14 days and find the post whose `post_url` contains the winner's video ID. That gives `project_id` and `clip_id`.
+- Call `opusclip_list_scheduled_posts` with a date window wide enough to cover the video's posting date and find the post whose `post_url` contains the winner's video ID. That gives `project_id` and `clip_id`.
 - Only promote clips from the podcast projects listed in ARTICLES.md.
 
 ## 4. Website article
 
-- If `articles.json` already has this `clip_id`, reuse that article: set `"winner": true` on its entry.
-- Otherwise write a new article following ARTICLES.md steps 2 to 8, adding `"winner": true` to its `articles.json` entry. Publish it before step 5 so the link works.
+- Write a new article following ARTICLES.md steps 2 to 8 (1,000 to 1,400 words, same template and quality bar), adding `"winner": true` to its `articles.json` entry. Publish it before step 5 so the link works.
+- Only if every remaining candidate already has an article: reuse the best one's article, set `"winner": true`, and say so in the summary.
 
 ## 5. Queue the social posts in OpusClip
 

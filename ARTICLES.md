@@ -1,6 +1,9 @@
 # Daily Just Start article: how it works
 
 One SEO article is published every day, built from an OpusClip clip of a Just Start Podcast episode.
+Since December 2026 the clip is chosen by TikTok performance: the daily TikTok winner procedure in WINNERS.md picks the clip,
+then follows steps 2 to 8 below to write and publish the article. (Step 1's "highest-scoring clip" rule is only a fallback if TikTok can't be read.)
+Newsletter sign-ups go to Kit (see NEWSLETTER.md).
 The site is static HTML. GitHub Pages publishes whatever is on `main` within a few minutes of a push (free, no deploy limits). Forms go through Web3Forms to tchlchase@gmail.com. Short bio links are folders with a redirect index.html (`tiktok/`, `eleanor/` …), listed in `_redirects` for reference.
 Live site: https://juststartpodcast.com
 
