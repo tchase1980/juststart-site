@@ -98,6 +98,27 @@
       "category": "Football",
       "summary": "How a semi-pro footballer turned salesman became a FIFA agent, and why he signs only a few players he truly believes in.",
       "read_minutes": 6
+    },
+    {
+      "date": "2026-12-08",
+      "slug": "kettering-town-racism-investigation-redditch-united",
+      "section": "news",
+      "title": "Kettering Town racism probe: club says claim cannot be proven",
+      "guest": "Kettering Town",
+      "category": "News",
+      "summary": "Kettering Town say their investigation into alleged racist abuse of a Redditch United player could not prove racial motivation; the FA considers the case closed.",
+      "read_minutes": 3,
+      "topics": [
+        "Kettering Town",
+        "Redditch United",
+        "Fabian Forde",
+        "FA",
+        "racist abuse allegation",
+        "non-league football",
+        "club investigation",
+        "supporter culture"
+      ],
+      "source_url": "https://www.bbc.com/sport/football/articles/cqzjr2ey4rkxo"
     }
   ]
 }
