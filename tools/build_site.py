@@ -31,7 +31,7 @@ def slugify(c): return c.lower().replace(" ", "-")
 def card(a, root="", lead=False):
     news = f'<span class="news">In the news: {html.escape(a["in_the_news"])}</span>' if a.get("in_the_news") else ""
     d = datetime.date.fromisoformat(a.get("updated") or a["date"]).strftime("%-d %b %Y")
-    return (f'<a class="card{" lead" if lead else ""}" href="{root}episodes/{a["slug"]}.html" data-cat="{slugify(a.get("category","Football"))}">'
+    return (f'<a class="card{" lead" if lead else ""}" href="{root}{a.get("section","episodes")}/{a["slug"]}.html" data-cat="{slugify(a.get("category","Football"))}">'
             f'<span class="cat">{html.escape(a.get("category",""))} · {html.escape(a.get("guest",""))}</span>'
             f'<div><h3>{html.escape(a["title"])}</h3><p>{html.escape(a.get("summary",""))}</p></div>'
             f'<span class="foot">{news}<span>{d}</span><span>· {a.get("read_minutes", 6)} min read</span></span></a>')
@@ -88,14 +88,15 @@ def main():
     ga_head = read("partials/analytics.html").replace("{{GA_ID}}", ga).strip() if ga else ""
     consent = read("partials/consent.html").strip() if ga else ""
     files = [p for p in PAGES if os.path.exists(p)] + ["episodes/" + f for f in sorted(os.listdir("episodes")) if f.endswith(".html")] \
+        + ["news/" + f for f in sorted(os.listdir("news")) if f.endswith(".html")] \
         + ["newsletter/" + f for f in sorted(os.listdir("newsletter")) if f.endswith(".html")]
     for p in files:
         s = read(p)
-        root = "../" if p.startswith(("episodes/", "newsletter/")) else ""
+        root = "../" if p.startswith(("episodes/", "newsletter/", "news/")) else ""
         page = p.replace(".html", "")
         h = header.replace("{{root}}", root)
         for k in ["episode-guide", "articles", "about", "partners", "partner"]:
-            cur = page == k or (k == "articles" and p.startswith("episodes/"))
+            cur = page == k or (k == "articles" and p.startswith(("episodes/", "news/")))
             h = h.replace("{{cur:%s}}" % k, ' aria-current="page"' if cur else "")
         s = between(s, "SITE:HEADER", h.strip())
         s = re.sub(r"\n?<!-- SITE:ANALYTICS -->.*?<!-- /SITE:ANALYTICS -->", "", s, flags=re.S)
@@ -104,7 +105,7 @@ def main():
             s = s.replace("</head>", "<!-- SITE:ANALYTICS -->\n" + ga_head + "\n<!-- /SITE:ANALYTICS -->\n</head>", 1)
             s = s.replace("</body>", "<!-- SITE:CONSENT -->\n" + consent.replace("{{root}}", root) + "\n<!-- /SITE:CONSENT -->\n</body>", 1)
         s = between(s, "SITE:FOOTER", footer.replace("{{root}}", root).strip())
-        if p.startswith("episodes/"):
+        if p.startswith(("episodes/", "news/")):
             s = share_tags(s, os.path.basename(p)[:-5])
             s = between(s, "SITE:SHARE", share)
             s = between(s, "SITE:SHARESCRIPT", share_js)
@@ -117,7 +118,7 @@ def main():
             s = between(s, "STATS:NOTE", note)
         write(p, s)
     today = datetime.date.today().isoformat()
-    urls = [BASE + "/"] + [f"{BASE}/{p[:-5]}" for p in PAGES[1:-1] if os.path.exists(p)] + [f"{BASE}/episodes/{a['slug']}" for a in arts] \
+    urls = [BASE + "/"] + [f"{BASE}/{p[:-5]}" for p in PAGES[1:-1] if os.path.exists(p)] + [f"{BASE}/{a.get('section','episodes')}/{a['slug']}" for a in arts] \
         + [f"{BASE}/newsletter/"] + [f"{BASE}/newsletter/{i['date']}" for i in issues]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + "".join(f"  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls) + "</urlset>\n")
