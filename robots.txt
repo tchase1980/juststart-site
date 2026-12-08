@@ -3,3 +3,4 @@ Allow: /
 Disallow: /dashboard/
 
 Sitemap: https://juststartpodcast.com/sitemap.xml
+Sitemap: https://juststartpodcast.com/news-sitemap.xml

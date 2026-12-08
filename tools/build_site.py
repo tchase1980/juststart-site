@@ -6,7 +6,7 @@
 - Builds article cards from articles.json into index.html (latest 5) and articles.html (all)
 - Makes missing share images (tools/make_share_images.py) and points each article's preview tags at them
 - Adds share buttons (partials/share.html) to article pages at <!-- SITE:SHARE --> markers
-- Rebuilds sitemap.xml
+- Rebuilds sitemap.xml (lastmod = article date) and news-sitemap.xml (Google News, last 2 days)
 
 articles.json entries need: date, slug, title, guest, category (Football, Founders,
 Mental fitness or Fatherhood), summary (one sentence), read_minutes.
@@ -16,7 +16,7 @@ import datetime, html, json, os, re
 
 BASE = "https://juststartpodcast.com"
 CATS = ["Football", "Founders", "Mental fitness", "Fatherhood"]
-PAGES = ["index.html", "episode-guide.html", "articles.html", "about.html", "partners.html", "partner.html", "privacy.html", "thanks.html"]
+PAGES = ["index.html", "episode-guide.html", "articles.html", "about.html", "partners.html", "partner.html", "privacy.html", "editorial-standards.html", "thanks.html"]
 
 def read(p): return open(p, encoding="utf-8").read()
 def write(p, s): open(p, "w", encoding="utf-8").write(s)
@@ -122,8 +122,16 @@ def main():
     today = datetime.date.today().isoformat()
     urls = [BASE + "/"] + [f"{BASE}/{p[:-5]}" for p in PAGES[1:-1] if os.path.exists(p)] + [f"{BASE}/{a.get('section','episodes')}/{a['slug']}" for a in arts] \
         + [f"{BASE}/newsletter/"] + [f"{BASE}/newsletter/{i['date']}" for i in issues]
+    art_mod = {f"{BASE}/{a.get('section','episodes')}/{a['slug']}": (a.get("updated") or a["date"]) for a in arts}
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-          + "".join(f"  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls) + "</urlset>\n")
+          + "".join(f"  <url><loc>{u}</loc><lastmod>{art_mod.get(u, today)}</lastmod></url>\n" for u in urls) + "</urlset>\n")
+    # Google News sitemap: news articles from the last 2 days (Google only reads those)
+    cutoff = (datetime.date.today() - datetime.timedelta(days=2)).isoformat()
+    news = [a for a in arts if a.get("section") == "news" and a["date"] >= cutoff]
+    write("news-sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n'
+          + "".join(f"  <url><loc>{BASE}/news/{a['slug']}</loc><news:news><news:publication><news:name>Just Start Podcast</news:name><news:language>en</news:language></news:publication>"
+                    f"<news:publication_date>{a.get('published') or a['date']}</news:publication_date><news:title>{html.escape(a['title'])}</news:title></news:news></url>\n" for a in news)
+          + "</urlset>\n")
     print(f"Built {len(files)} pages, {len(arts)} article cards, {len(urls)} sitemap URLs")
 
 if __name__ == "__main__":

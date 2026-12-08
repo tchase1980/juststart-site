@@ -29,10 +29,19 @@ Create `news/<slug>.html`. Copy the structure, head, styles and markers of `epis
 - Body: (1) what happened, who, when, in 2 short paragraphs; (2) what the club, league, police or organisations have said; (3) context: recent figures or similar cases, with sources; (4) "Why it matters": 1 short paragraph from the Just Start perspective (players, fans, founders and brands building communities), factual and measured; (5) "From the Just Start archive": 1 to 3 genuinely related links from `articles.json` (episodes or earlier news) and, if relevant, the newsletter page `../newsletter/`; (6) "Sources": a list of every source link.
 - Keep the `<!-- SITE:SHARE -->` markers so share buttons are added.
 
+SEO (copy from `news/kettering-town-racism-investigation-redditch-united.html`, the reference news page):
+- Headline and `<title>`: lead with the names people search (club, player, organisation) plus the issue, e.g. "Kettering Town racism probe: …". Meta description 140–160 characters, a factual summary with the key names.
+- Head: `<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">`, `article:published_time`, `article:modified_time`, `article:section` News, 2–4 `article:tag`, `og:locale` en_GB, `og:image:alt`.
+- JSON-LD `@graph` with a `NewsArticle` (also `articleSection`, `inLanguage` en-GB, `wordCount`, `keywords`, `isBasedOn` with the main source URLs, `about`, publisher with `publishingPrinciples` and `correctionsPolicy` pointing to `/editorial-standards`) and a `BreadcrumbList`. Validate that the JSON parses.
+- Byline links to `../editorial-standards.html`. Crumb "In the news" links to `../articles.html`.
+- In `articles.json` also set `published` (full ISO time) so the Google News sitemap carries the exact time.
+- Internal links: link earlier newsdesk articles on the same club, organisation or theme so related stories build a cluster. When a story updates an earlier one, link both ways and set `updated` on the older entry.
+- Corrections: if an article is corrected, add a dated "Correction:" line at the end and update `dateModified`.
+
 Append to `articles.json` → `articles`: `date` (today), `slug`, `section: "news"`, `title`, `guest` (the main subject, e.g. club or player name, or "News"), `category: "News"`, `summary` (under 30 words), `read_minutes`, `topics` (people, clubs, organisations, themes), `source_url` (main source).
 
 ## 4. Publish
-Run `python3 tools/build_site.py` (adds it to the homepage top slot, the Articles page under News, the sitemap, and makes its share image). Check the new page renders (open the HTML file, check headings and links). Commit "News: <headline>" and push to main. GitHub Pages publishes within a few minutes.
+Run `python3 tools/build_site.py` (adds it to the homepage top slot, the Articles page under News, the sitemap and the Google News sitemap `news-sitemap.xml`, and makes its share image). Check the new page renders (open the HTML file, check headings and links). Commit "News: <headline>" and push to main. GitHub Pages publishes within a few minutes.
 
 ## 5. Report
 Finish with: the headline and URL `https://juststartpodcast.com/news/<slug>`, the main source, and a one-line LinkedIn post suggestion with the link tagged `?utm_source=linkedin&utm_medium=social&utm_campaign=newsdesk`. Don't queue social posts yourself. If nothing qualified, finish with one line: "Newsdesk: no qualifying story this run."
