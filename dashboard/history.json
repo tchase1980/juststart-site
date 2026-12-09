@@ -154,10 +154,10 @@
      "platform": "TikTok",
      "handle": "@striver.football",
      "url": "https://www.tiktok.com/@striver.football",
-     "followers": 2925,
+     "followers": 2924,
      "likes": 21400,
      "posts": 258,
-     "views": 421809
+     "views": 421826
     },
     {
      "key": "ig-striver_app",
@@ -165,7 +165,7 @@
      "platform": "Instagram",
      "handle": "@striver_app",
      "url": "https://www.instagram.com/striver_app/",
-     "followers": 7347,
+     "followers": 7346,
      "posts": 1632,
      "views": 8744313,
      "views_since": "2026-12-09"
@@ -197,7 +197,7 @@
      "followers": 30,
      "likes": 2273,
      "posts": 45,
-     "views": 34297
+     "views": 34303
     },
     {
      "key": "tt-timchasestriver",
@@ -205,10 +205,10 @@
      "platform": "TikTok",
      "handle": "@timchasestriver",
      "url": "https://www.tiktok.com/@timchasestriver",
-     "followers": 1101,
+     "followers": 1102,
      "likes": 13100,
      "posts": 126,
-     "views": 970879
+     "views": 971279
     },
     {
      "key": "tt-foundermotivation",
@@ -217,9 +217,9 @@
      "handle": "@foundermotivation",
      "url": "https://www.tiktok.com/@foundermotivation",
      "followers": 18,
-     "likes": 526,
-     "posts": 103,
-     "views": 48507
+     "likes": 528,
+     "posts": 104,
+     "views": 48677
     },
     {
      "key": "tt-timchaseclips",
@@ -228,9 +228,9 @@
      "handle": "@timchaseclips",
      "url": "https://www.tiktok.com/@timchaseclips",
      "followers": 18,
-     "likes": 502,
-     "posts": 62,
-     "views": 27498
+     "likes": 503,
+     "posts": 63,
+     "views": 27615
     },
     {
      "key": "ig-timchasetc",
@@ -276,7 +276,11 @@
      "group": "Eleanor",
      "platform": "TikTok",
      "handle": "@itseleanorhall",
-     "url": "https://www.tiktok.com/@itseleanorhall"
+     "url": "https://www.tiktok.com/@itseleanorhall",
+     "followers": 29,
+     "likes": 185,
+     "posts": 20,
+     "views": 6913
     },
     {
      "key": "tt-juststartpodcastc",
@@ -287,7 +291,7 @@
      "followers": 18,
      "likes": 659,
      "posts": 99,
-     "views": 63355
+     "views": 63357
     },
     {
      "key": "sp-juststart",
