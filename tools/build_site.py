@@ -7,6 +7,7 @@
 - Makes missing share images (tools/make_share_images.py) and points each article's preview tags at them
 - Adds share buttons (partials/share.html) to article pages at <!-- SITE:SHARE --> markers
 - Makes guest pages (guests/) and the two-way "More from" links at the end of each article (tools/build_guests.py)
+- Adds the clip video, stills and video structured data to articles (tools/build_media.py)
 - Rebuilds sitemap.xml (lastmod = article date) and news-sitemap.xml (Google News, last 2 days)
 
 articles.json entries need: date, slug, title, guest, category (Football, Founders,
@@ -92,6 +93,7 @@ def main():
     consent = read("partials/consent.html").strip() if ga else ""
     spec3 = importlib.util.spec_from_file_location("bg", "tools/build_guests.py"); bg = importlib.util.module_from_spec(spec3); spec3.loader.exec_module(bg)
     guests = bg.load()
+    spec4 = importlib.util.spec_from_file_location("bm", "tools/build_media.py"); bm = importlib.util.module_from_spec(spec4); spec4.loader.exec_module(bm)
     guest_files = bg.build_pages(arts, card)
     by_slug = {a["slug"]: a for a in arts}
     files = [p for p in PAGES if os.path.exists(p)] + ["episodes/" + f for f in sorted(os.listdir("episodes")) if f.endswith(".html")] \
@@ -117,7 +119,7 @@ def main():
             s = between(s, "SITE:SHARE", share)
             s = between(s, "SITE:SHARESCRIPT", share_js)
             art = by_slug.get(os.path.basename(p)[:-5])
-            if art and p.startswith("episodes/"): s = bg.apply_related(s, art, arts, guests)
+            if art and p.startswith("episodes/"): s = bm.apply(bg.apply_related(s, art, arts, guests), art)
         if p == "index.html": s = between(s, "ARTICLES:LATEST", latest_html)
         if p == "index.html": s = between(s, "NEWSLETTER:FORM", nl_form.replace("{{id}}", "home"))
         if p == "articles.html": s = between(s, "ARTICLES:ALL", all_html)
