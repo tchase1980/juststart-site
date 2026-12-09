@@ -1,0 +1,28 @@
+name: Clip media
+# Downloads article clips listed in media/queue.json, makes a web-sized video,
+# a poster and two stills with ffmpeg, commits them under media/<slug>/ and empties the queue.
+on:
+  push:
+    branches: [main]
+    paths: [media/queue.json]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: clip-media
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: python3 tools/fetch_media.py
+      - name: Commit
+        run: |
+          git config user.name "juststart-media-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add media
+          if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
+          git commit -m "Clip media: $(cat /tmp/media-done.txt)"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push origin main && break; sleep 5; done
