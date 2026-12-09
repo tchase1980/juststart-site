@@ -17,6 +17,7 @@ and "Session campaign") shows where visitors came from.
 | LinkedIn (Tim) | juststartpodcast.com/linkedin |
 | YouTube descriptions | juststartpodcast.com/youtube |
 | Spotify show notes | juststartpodcast.com/spotify |
+| Trailers and on-screen links (goes straight to the Spotify show, not the website) | juststartpodcast.com/listen |
 
 ## Article links in posts (automations must use these)
 Add to the article URL, with the right source and campaign:
