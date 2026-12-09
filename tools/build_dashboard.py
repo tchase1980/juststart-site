@@ -20,6 +20,10 @@ def fmt(n):
     if abs(n) >= 10_000: return f"{n/1000:.1f}K"
     return f"{n:,}"
 
+def gdelta(cur, gain):
+    if cur is None or gain is None: return '<span class="d na">–</span>'
+    return delta(cur, cur - gain)
+
 def delta(cur, old):
     if cur is None or old is None: return '<span class="d na">–</span>'
     d = cur - old
@@ -48,31 +52,73 @@ def group_total(s, group, field="followers"):
     vals = [a.get(field) for a in s["accounts"] if a["group"] == group and a.get(field) is not None]
     return sum(vals) if vals else None
 
-def chart(snaps):
-    """Total followers per group over time, as an inline SVG line chart."""
-    pts = {g: [(datetime.date.fromisoformat(s["date"]), group_total(s, g)) for s in snaps] for g in GROUPS}
+def _acc(s, key):
+    for a in s["accounts"]:
+        if a["key"] == key: return a
+    return None
+
+def step_gain(prev_s, cur_s, group=None, key=None):
+    """Views gained between two consecutive snapshots, counting only like-for-like reads.
+    An account whose views were re-based that day (views_since == the snapshot date: the earlier
+    read was incomplete or the counting method changed) adds nothing for that step."""
+    tot, any_ = 0, False
+    for a in cur_s["accounts"]:
+        if (key and a["key"] != key) or (group and a["group"] != group): continue
+        b = _acc(prev_s, a["key"])
+        if not b or a.get("views") is None or b.get("views") is None: continue
+        any_ = True
+        if a.get("views_since") == cur_s["date"]:
+            if key: return None          # a single account: no like-for-like figure for this step
+            continue
+        tot += a["views"] - b["views"]
+    return tot if any_ else None
+
+def views_gain(snaps, old_s, group=None, key=None):
+    if old_s is None: return None
+    i = next(i for i, s in enumerate(snaps) if s["date"] == old_s["date"])
+    steps = [step_gain(snaps[j - 1], snaps[j], group, key) for j in range(i + 1, len(snaps))]
+    steps = [x for x in steps if x is not None]
+    return sum(steps) if steps else None
+
+def chart(snaps, field="views"):
+    """Total views (or another field) per group over time, as an inline SVG line chart."""
+    if field == "views":   # cumulative like-for-like views gained since the first day, so growth is visible at any size
+        pts = {}
+        for g in GROUPS:
+            run, p = 0, []
+            for i, s in enumerate(snaps):
+                if i: run += step_gain(snaps[i - 1], s, group=g) or 0
+                p.append((datetime.date.fromisoformat(s["date"]), run))
+            pts[g] = p
+    else:
+        pts = {g: [(datetime.date.fromisoformat(s["date"]), group_total(s, g, field)) for s in snaps] for g in GROUPS}
     pts = {g: [(d, v) for d, v in p if v is not None] for g, p in pts.items()}
     dates = sorted({d for p in pts.values() for d, _ in p})
     if len(dates) < 2:
         return '<p class="muted">The trend chart appears once there are two days of data.</p>'
-    W, H, L, R, T, B = 760, 260, 56, 120, 16, 28
+    W, H, L, R, T, B = 760, 260, 56, 190, 16, 28
     d0, d1 = dates[0], dates[-1]
     span = max((d1 - d0).days, 1)
-    vmax = max(v for p in pts.values() for _, v in p) * 1.08
+    vmax = max(max(v for p in pts.values() for _, v in p) * 1.08, 1)
     x = lambda d: L + (W - L - R) * (d - d0).days / span
     y = lambda v: T + (H - T - B) * (1 - v / vmax)
-    out = [f'<svg viewBox="0 0 {W} {H}" class="chart" role="img" aria-label="Total followers by group over time">']
+    out = [f'<svg viewBox="0 0 {W} {H}" class="chart" role="img" aria-label="Total {field} by group over time">']
     for i in range(5):
         v = vmax * i / 4
         out.append(f'<line x1="{L}" x2="{W-R}" y1="{y(v):.1f}" y2="{y(v):.1f}" class="grid"/><text x="{L-8}" y="{y(v)+4:.1f}" class="ax" text-anchor="end">{fmt(int(v))}</text>')
     out.append(f'<text x="{L}" y="{H-6}" class="ax">{d0:%-d %b}</text><text x="{W-R}" y="{H-6}" class="ax" text-anchor="end">{d1:%-d %b}</text>')
+    ends, last_y = sorted(((y(p[-1][1]), g) for g, p in pts.items() if p), reverse=True), None
+    lab = {}
+    for yy, g in ends:   # keep end labels at least 15px apart
+        if last_y is not None and yy > last_y - 15: yy = last_y - 15
+        lab[g] = last_y = yy
     for g, p in pts.items():
         if not p: continue
         path = " ".join(f"{'M' if i == 0 else 'L'}{x(d):.1f},{y(v):.1f}" for i, (d, v) in enumerate(p))
         out.append(f'<path d="{path}" fill="none" stroke="{COLORS[g]}" stroke-width="2.5"/>')
         d, v = p[-1]
         out.append(f'<circle cx="{x(d):.1f}" cy="{y(v):.1f}" r="3.5" fill="{COLORS[g]}"><title>{esc(GROUP_LABEL[g])}: {v:,}</title></circle>')
-        out.append(f'<text x="{x(d)+8:.1f}" y="{y(v)+4:.1f}" class="lbl" fill="{COLORS[g]}">{esc(GROUP_LABEL[g])}</text>')
+        out.append(f'<text x="{x(d)+8:.1f}" y="{lab[g]+4:.1f}" class="lbl" fill="{COLORS[g]}">{esc(GROUP_LABEL[g])} +{fmt(v)}</text>')
     out.append("</svg>")
     return "".join(out)
 
@@ -87,6 +133,8 @@ def build():
     prevp = {n: snapshot_before(snaps, today, n) for _, n in PERIODS}
     avail = [(nm, n) for nm, n in PERIODS if prevp[n] is not None]          # periods with history
     has7 = prev[7] is not None
+    prevp[1] = prev[1]
+    tavail = ([("Day", 1)] if prev[1] else []) + avail                  # table columns: views gained per period
 
     def gained(cur_v, old_v):
         return None if cur_v is None or old_v is None else cur_v - old_v
@@ -103,29 +151,33 @@ def build():
             return f'<td class="n"><span class="d {cls}">{"+" if v > 0 else ""}{fmt(v)}</span></td>'
         return f'<td class="n">{fmt(v)}</td>'
 
+    def vg(old, key):
+        if key is None or key.startswith("group:"): return views_gain(snaps, old, group=(key or "")[6:] or None)
+        return views_gain(snaps, old, key=key)
+
     def row_cells(getter, key):
         f = getter(cur, key, "followers"); v = getter(cur, key, "views"); l = getter(cur, key, "likes"); po = getter(cur, key, "posts")
-        out = cell(v) + "".join(cell(gained(v, getter(prevp[n], key, "views")), True) for _, n in avail)
+        out = cell(v) + "".join(cell(vg(prevp[n], key), True) for _, n in tavail)
         out += cell(f) + (cell(gained(f, getter(prev[7], key, "followers")), True) if has7 else "")
         out += cell(po) + cell(l) + (cell(gained(l, getter(prev[7], key, "likes")), True) if has7 else "")
         return out
 
-    simple = not avail and not has7
-    vcols = 1 + len(avail); fcols = 2 if has7 else 1; lcols = 2 if has7 else 1
+    simple = not tavail and not has7
+    vcols = 1 + len(tavail); fcols = 2 if has7 else 1; lcols = 2 if has7 else 1
     head = ('<thead><tr><th>Account</th><th class="n">Views</th><th class="n">Followers</th><th class="n">Posts</th><th class="n">Likes</th></tr></thead>') if simple else ('<thead><tr><th rowspan="2">Account</th>'
             f'<th class="n grp" colspan="{vcols}">Views</th><th class="n grp" colspan="{fcols}">Followers</th><th class="n grp" rowspan="2">Posts</th><th class="n grp" colspan="{lcols}">Likes</th></tr><tr>'
-            + '<th class="n">Total</th>' + "".join(f'<th class="n">{nm}</th>' for nm, _ in avail)
+            + '<th class="n">Total</th>' + "".join(f'<th class="n">{nm}</th>' for nm, _ in tavail)
             + '<th class="n">Now</th>' + ('<th class="n">Week</th>' if has7 else '')
             + '<th class="n">Total</th>' + ('<th class="n">Week</th>' if has7 else '') + '</tr></thead>')
 
     allv = gtot(cur, None, "views")
-    big = [("Total views", fmt(allv)), ("Total followers", fmt(gtot(cur, None, "followers"))), ("Total posts", fmt(gtot(cur, None, "posts")))]
-    if gtot(cur, None, "likes"): big.append(("Total likes", fmt(gtot(cur, None, "likes"))))
-    hero = '<div class="hero">' + "".join(f'<div><span>{esc(k)}</span><b>{v}</b></div>' for k, v in big) + '</div>'
-    gains = [(f"Views in the last {nm.lower()}", gained(allv, gtot(prevp[n], None, "views"))) for nm, n in avail]
-    gains = [(k, v) for k, v in gains if v and v > 0]
-    if gains:
-        hero += '<div class="hero hero2">' + "".join(f'<div><span>{esc(k)}</span><b>+{fmt(v)}</b></div>' for k, v in gains) + '</div>'
+    # Views lead: total views, then views gained (since yesterday, week, month, year); followers, posts and likes sit underneath, smaller
+    vgains = [("Since yesterday", views_gain(snaps, prev[1]))] + [(f"Last {nm.lower()}", views_gain(snaps, prevp[n])) for nm, n in avail]
+    vgains = [(k, v) for k, v in vgains if v and v > 0]
+    hero = ('<div class="hero viewhero"><div class="main"><span>Total views</span><b>' + fmt(allv) + '</b></div>'
+            + "".join(f'<div><span>Views gained · {esc(k)}</span><b class="up2">+{fmt(v)}</b></div>' for k, v in vgains) + '</div>')
+    small = [("Followers", gtot(cur, None, "followers")), ("Posts", gtot(cur, None, "posts")), ("Likes", gtot(cur, None, "likes"))]
+    hero += '<div class="minor">' + "".join(f'<div><span>{k}</span><b>{fmt(v)}</b></div>' for k, v in small if v) + '</div>'
     cards, sections = [], []
     for g in GROUPS:
         accts = cur["accounts"] if g is None else [a for a in cur["accounts"] if a["group"] == g]
@@ -133,24 +185,24 @@ def build():
         label = "All accounts" if g is None else GROUP_LABEL[g]
         color = "#5a6478" if g is None else COLORS[g]
         fol, vw = gtot(cur, g, "followers"), gtot(cur, g, "views")
-        per = "".join(f'<span>{nm} {delta(vw, gtot(prevp[n], g, "views"))}</span>' for nm, n in avail)
+        per = "".join(f'<span>{nm} {gdelta(vw, views_gain(snaps, o, group=g))}</span>' for nm, o in ([("Since yesterday", prev[1])] if prev[1] else []) + [(nm, prevp[n]) for nm, n in avail])
         per = f'<div class="chg"><span class="muted">Views gained</span>{per}</div>' if per else ""
         posts = gtot(cur, g, "posts")
         cards.append(f'''<div class="card" style="border-top-color:{color}"><span class="k">{esc(label)}</span>
-<b>{fmt(vw)}</b><span class="sub">views · {fmt(fol)} followers · {fmt(posts)} posts</span>
+<b>{fmt(vw)}</b><span class="sub">views</span><span class="sub small">{fmt(fol)} followers · {fmt(posts)} posts</span>
 {per}</div>''')
     for g in GROUPS:
         accts = [a for a in cur["accounts"] if a["group"] == g]
         if not accts: continue
         rows = []
-        for a in sorted(accts, key=lambda a: -((a.get("views") or 0) + (a.get("followers") or 0))):
+        for a in sorted(accts, key=lambda a: (-(a.get("views") or 0), -(a.get("followers") or 0))):
             if not any(a.get(k) is not None for k in ("followers", "views", "likes", "posts", "downloads")): continue
             note = ""
             if a["platform"] == "Spotify":
                 note = f' <span class="muted">· {fmt(a.get("downloads"))} downloads</span>' if a.get("downloads") is not None else ' '
             rows.append(f'<tr><td><span class="pf">{esc(a["platform"])}</span> <a href="{esc(a["url"])}" rel="noopener">{esc(a["handle"])}</a>{note}</td>{row_cells(get, a["key"])}</tr>')
         tot_get = lambda s, key, field: gtot(s, g, field)
-        rows.append(f'<tr class="tot"><td>Total</td>{row_cells(tot_get, None)}</tr>')
+        rows.append(f'<tr class="tot"><td>Total</td>{row_cells(tot_get, "group:" + g)}</tr>')
         sections.append(f'''<section><h2 style="color:{COLORS[g]}">{esc(GROUP_LABEL[g])}</h2>
 <div class="tw"><table>{head}<tbody>{"".join(rows)}</tbody></table></div></section>''')
     all_get = lambda s, key, field: gtot(s, None, field)
@@ -178,7 +230,8 @@ h1{{font-family:Newsreader,Georgia,serif;font-size:34px;margin:0}} h2{{font-fami
 th,td{{padding:10px 12px;border-bottom:1px solid #eee8d8;text-align:left;vertical-align:top}} th{{font-size:13px;color:var(--muted);font-weight:600}}
 td.n,th.n{{text-align:right;white-space:nowrap}} td.x{{color:var(--muted);font-size:14px}} a{{color:var(--navy)}}
 .pf{{display:inline-block;font-size:12px;font-weight:600;background:var(--paper);border-radius:999px;padding:1px 8px;margin-right:4px}}
-.hero{{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:#e6e0cf;border-radius:10px;overflow:hidden}} .hero div{{background:var(--navy);color:#f5f2e9;padding:16px 18px;display:grid;gap:2px}} .hero span{{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:#f7b24b;font-weight:600}} .hero b{{font-size:44px;line-height:1.05}} .hero div{{padding:22px 22px}} .muted{{color:var(--muted)}} tr.tot td{{font-weight:600;background:#faf8f2}} th.grp{{text-align:center;border-bottom:1px solid #eee8d8}} td.na{{color:#b6b0a0}} .foot{{margin-top:30px;font-size:13px;color:var(--muted)}}
+.hero{{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:#e6e0cf;border-radius:10px;overflow:hidden}} .hero div{{background:var(--navy);color:#f5f2e9;padding:16px 18px;display:grid;gap:2px}} .hero span{{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:#f7b24b;font-weight:600}} .hero b{{font-size:44px;line-height:1.05}} .hero div{{padding:22px 22px}} .muted{{color:var(--muted)}} .viewhero{{grid-template-columns:2fr repeat(auto-fit,minmax(170px,1fr))}} .viewhero .main b{{font-size:64px}} .viewhero .main{{background:#e8345e}} .viewhero .main span{{color:#fff}} .up2{{color:#9be3b5}}
+.minor{{display:flex;flex-wrap:wrap;gap:22px;margin:12px 2px 0;color:var(--muted);font-size:14px}} .minor div{{display:flex;gap:6px;align-items:baseline}} .minor b{{color:var(--navy);font-size:18px}} .sub.small{{font-size:13px}} tr.tot td{{font-weight:600;background:#faf8f2}} th.grp{{text-align:center;border-bottom:1px solid #eee8d8}} td.na{{color:#b6b0a0}} .foot{{margin-top:30px;font-size:13px;color:var(--muted)}}
 </style></head>
 <body><div class="wrap">
 <p class="eyebrow">Audience reach · updated {today:%-d %B %Y}</p>
@@ -187,10 +240,10 @@ td.n,th.n{{text-align:right;white-space:nowrap}} td.x{{color:var(--muted);font-s
 {hero}
 <h2 class="sec">By brand</h2>
 <div class="cards">{"".join(cards)}</div>
-{('<div class="panel"><strong>Followers over time</strong>' + chart(snaps) + '</div>') if len(snaps) > 1 else ''}
+{('<div class="panel"><strong>Views gained since ' + datetime.date.fromisoformat(snaps[0]["date"]).strftime("%-d %b") + '</strong>' + chart(snaps, "views") + '</div>') if len(snaps) > 1 else ''}
 <h2 class="sec">By channel</h2>
 {"".join(sections)}
-<p class="foot">Figures are taken each morning from each platform's public profile (TikTok likes and views, Instagram reel views and YouTube channel views where shown). Totals are all-time. Week, Month and Year columns show views gained over the last 7, 30 and 365 days and appear once there is enough history. Likes are shown where platforms publish them (TikTok). For partnership enquiries: <a href="https://juststartpodcast.com/partner.html#contact">juststartpodcast.com/partner</a>.</p>
+<p class="foot">Views gained only count like-for-like reads: when an account's view count is re-based (an earlier read was incomplete), that day's jump is not counted as growth. Figures are taken each morning from each platform's public profile (TikTok likes and views, Instagram reel views and YouTube channel views where shown). Totals are all-time. Day, Week, Month and Year columns show views gained since yesterday and over the last 7, 30 and 365 days and appear once there is enough history. Likes are shown where platforms publish them (TikTok). For partnership enquiries: <a href="https://juststartpodcast.com/partner.html#contact">juststartpodcast.com/partner</a>.</p>
 </div></body></html>'''
     open("dashboard/index.html", "w", encoding="utf-8").write(page)
     return cur

@@ -20,3 +20,6 @@ Account keys and where to read them (all in history.json):
 - YouTube (`yt-tcchase`, `yt-strivertv`): fetch https://www.youtube.com/@<handle>/about and read "<n> subscribers", "<n> videos", "<n> views" from the HTML.
 - Spotify (`sp-juststart`): Spotify for Creators analytics, total plays/streams (downloads), if Tim is signed in at creators.spotify.com.
 To add an account, add it to the latest snapshot in history.json with a new key, and to the collect task.
+
+Views lead the page (total views, views gained since yesterday/week/month/year, and the "Total views over time" chart); followers, posts and likes sit underneath.
+Views gained are like-for-like: an account marked `"views_since": "<date>"` in a snapshot had its views re-based that day (the earlier read was incomplete), so that day's jump is not counted as growth. `update_dashboard.py` marks this automatically for jumps over 1.5x.

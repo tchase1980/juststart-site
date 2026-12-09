@@ -4,7 +4,8 @@ Usage: python3 tools/update_dashboard.py '<json>'
 <json> maps account keys (as in history.json, e.g. "tt-timchasestriver") to the fields read today:
   {"tt-timchasestriver": {"followers": 1101, "likes": 12650, "posts": 127, "views": 962000}, ...}
 Accounts not given keep yesterday's numbers. A follower count below 70% of the last one, or a views total
-below 80%, is treated as a bad read and ignored. Prints a short summary for the morning message.
+below 80%, is treated as a bad read and ignored. A views total more than 1.5x the last one (and 5,000+ higher)
+is kept but marked "views_since": today, so the dashboard does not count the jump as growth. Prints a short summary for the morning message.
 """
 import copy, datetime, json, sys
 
@@ -15,7 +16,7 @@ today = datetime.date.today().isoformat()
 last = snaps[-1]
 snap = copy.deepcopy(last)
 snap["date"] = today
-skipped = []
+skipped, rebased = [], []
 for a in snap["accounts"]:
     got = new.get(a["key"])
     if not got: continue
@@ -25,9 +26,13 @@ for a in snap["accounts"]:
         floor = 0.8 if field == "views" else 0.7
         if old and field in ("followers", "views") and val < floor * old:
             skipped.append(f'{a["key"]}.{field}: {val} vs {old}'); continue
+        if field == "views" and old and val > 1.5 * old and val - old > 5000:
+            a["views_since"] = today   # jump too big to be one day's growth: the earlier read was incomplete
+            rebased.append(f'{a["key"]}: {old} -> {val}')
         a[field] = val
 if last["date"] == today: snaps[-1] = snap
 else: snaps.append(snap)
 json.dump(data, open("dashboard/history.json", "w", encoding="utf-8"), indent=1)
+if rebased: print("Views re-based (not counted as growth today):", "; ".join(rebased))
 if skipped: print("Ignored (looked like bad reads):", "; ".join(skipped))
 print("Saved snapshot for", today, "with", len(snap["accounts"]), "accounts")
