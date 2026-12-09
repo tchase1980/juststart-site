@@ -27,5 +27,6 @@ Example: `https://juststartpodcast.com/episodes/daniel-gainsford?utm_source=link
 
 - Instagram Story link stickers: `utm_source=instagram&utm_medium=story`.
 - Newsletter: `utm_source=newsletter&utm_medium=email&utm_campaign=<issue-date>`.
+- Links sent to a guest to share: `utm_source=guest&utm_medium=referral&utm_campaign=<winner|daily-article>`.
 - Never add UTM tags to links inside the website itself (internal links, sitemap, canonical tags).
 - Share buttons on articles add `utm_medium=share&utm_source=<network>` automatically.

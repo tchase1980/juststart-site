@@ -1,0 +1,71 @@
+{
+  "_note": "One entry per podcast guest. build_site.py makes guests/<slug>.html for each guest who has at least one article, and links every article to its guest page. 'name' must match the 'guest' field in articles.json exactly. Keep bios factual: only what the guest says on the podcast or what a web search confirms.",
+  "guests": [
+    {
+      "slug": "jeremie-aliadiere",
+      "name": "Jérémie Aliadière",
+      "role": "Former Arsenal striker",
+      "bio": "Jérémie Aliadière left home at 13 for France's national academy at Clairefontaine, signed for Arsenal as a teenager and arrived in London alone at 16. On Just Start he talks about Arsène Wenger's deep-end approach, the Invincibles dressing room, life after football, and the relationship he wants with his own son.",
+      "episode_title": "Jérémie Aliadière: Clairefontaine, Arsenal and the dad he wants to be",
+      "episode_url": "https://www.tiktok.com/@juststartpodcastc",
+      "episode_label": "Watch his clips on TikTok",
+      "guide_anchor": "jeremie-aliadiere",
+      "project_id": "P3091609OaIp"
+    },
+    {
+      "slug": "talia-lazarus",
+      "name": "Talia Lazarus",
+      "role": "Podcaster and presenter",
+      "bio": "Talia Lazarus is a podcaster and presenter. On Just Start she talks about feeling lost after graduating, the hardest decision to quit a job, stepping outside your comfort zone, and why comparison steals joy.",
+      "episode_title": "Fall in love with the journey, not the destination",
+      "episode_url": "https://www.youtube.com/watch?v=H_QHVssuf7U",
+      "episode_label": "Watch the full episode on YouTube",
+      "guide_anchor": "talia-lazarus",
+      "project_id": "P3091617Bt0O"
+    },
+    {
+      "slug": "sam-thomas",
+      "name": "Sam Thomas",
+      "role": "Host of the Different Hats podcast and founder of Firm Balls",
+      "bio": "Sam Thomas is the serial entrepreneur behind Firm Balls five and six-a-side football, County Business Clubs and the Different Hats podcast. On Just Start he talks about what success means beyond money, treating failure as feedback, and why you are more than your job title.",
+      "episode_title": "Reframing success, discussing failures, Only Fools and Horses",
+      "episode_url": "https://www.youtube.com/watch?v=pW86mhSSiu0",
+      "episode_label": "Watch the full episode on YouTube",
+      "guide_anchor": "sam-thomas",
+      "project_id": "P3091617Cx3a"
+    },
+    {
+      "slug": "samu-mura",
+      "name": "Samu Mura",
+      "role": "FIFA agent at Entourage Sports",
+      "bio": "Samu Mura is an official FIFA agent at Entourage Sports. Born in the UK and raised in Sardinia, he moved to London to chase a career in football. On Just Start he explains how agents choose which players to represent and how transfers really get done.",
+      "episode_title": "Inside the transfer market with an official FIFA agent",
+      "episode_url": "https://www.youtube.com/watch?v=ev6_P56oUds",
+      "episode_label": "Watch the full episode on YouTube",
+      "guide_anchor": "samu-mura",
+      "project_id": "P3091617IRZg"
+    },
+    {
+      "slug": "ryan-sparrowhawk",
+      "name": "Ryan Sparrowhawk",
+      "role": "Founder of LevelledUp",
+      "bio": "Ryan Sparrowhawk is the founder of LevelledUp, a gaming channel and trading platform for EA Sports FC. On Just Start he talks about teaching young players to budget instead of spending on packs, how creators move the in-game market, and the failures that shaped him.",
+      "episode_title": "Trading on EA Sports FC, budgeting and favourite failures",
+      "episode_url": "https://www.youtube.com/watch?v=lCD-AwA2C5Y",
+      "episode_label": "Watch the full episode on YouTube",
+      "guide_anchor": "levelledup",
+      "project_id": "P3091617J3A8"
+    },
+    {
+      "slug": "daniel-gainsford",
+      "name": "Daniel Gainsford",
+      "role": "Founder of The Way of the Viking",
+      "bio": "Daniel Gainsford, Tim's friend of more than 30 years, is the founder of The Way of the Viking. On Just Start he talks about loss, starting before you're ready, and building a mental fitness programme where men actually talk.",
+      "episode_title": "What kickstarted Daniel Gainsford's career?",
+      "episode_url": "https://www.youtube.com/watch?v=oRkeFtYPrnU",
+      "episode_label": "Watch the full episode on YouTube",
+      "guide_anchor": "daniel-gainsford",
+      "project_id": "P3091617KPhp"
+    }
+  ]
+}

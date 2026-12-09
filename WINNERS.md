@@ -18,6 +18,12 @@ Read ARTICLES.md as well: the article part follows it.
 - Winner = the candidate with the most views. Prefer one whose clip has no article yet in `articles.json`;
   if the top candidate already has an article, move down the list to the best-performing clip without one,
   so every day brings a new article. Note the winner's views against typical views in the summary.
+- **Mix the guests.** Go down the list, best first, and skip any candidate that breaks these rules (check `articles.json` and `winners.json`):
+  - never the same guest as yesterday's article (episode articles only; news articles don't count);
+  - at most 2 articles for one guest in any 7 days;
+  - never a clip whose story an existing article already tells: compare the clip transcript with each article's `topics` and title. Two articles can feature the same person (Arsène Wenger, say) only if they tell clearly different stories.
+  If every candidate breaks a rule, relax them in this order: first the 7-day limit, then the yesterday rule. Never relax the repeated-story rule.
+  Say in the summary if a higher-viewed clip was skipped, and why. The Instagram and LinkedIn posts follow the winner, so they rotate too.
 - If no candidate can be matched to a podcast clip in step 3, try the next one. Only stop (and report the top 3) if none can be matched.
 
 ## 3. Match it to the OpusClip clip
@@ -44,4 +50,5 @@ Opus returns an `approval_url` for each post. Nothing goes out until Tim approve
   1. The winning clip, its views and typical views.
   2. The article link.
   3. The approval links for the Instagram Reel and LinkedIn post.
-  4. Ready-to-use Instagram Story text: 2 short lines plus "Read the full story" for a link sticker pointing to the article URL + `?utm_source=instagram&utm_medium=story&utm_campaign=winner`.
+  4. A short message Tim can forward to the guest (WhatsApp or DM, 2 to 3 friendly lines in Tim's voice) with the article link + `?utm_source=guest&utm_medium=referral&utm_campaign=winner`, asking them to share it or link to it from their own site or socials. Tim sends it himself; never contact a guest directly.
+  5. Ready-to-use Instagram Story text: 2 short lines plus "Read the full story" for a link sticker pointing to the article URL + `?utm_source=instagram&utm_medium=story&utm_campaign=winner`.

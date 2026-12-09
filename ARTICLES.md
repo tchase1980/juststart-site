@@ -25,7 +25,7 @@ The host is Tim Chase (speaker who asks the questions).
 
 ## Steps for each run
 
-1. **Pick the clip.** Read `articles.json`. Call `opusclip_list_clips` for every source project. Choose the highest-scoring clip whose `clip_id` is not in `articles.json` and whose topic is not already covered by an existing article (compare against each entry's `topics`). Skip clips under 25 seconds and clips that only repeat a covered story. Rotate guests: don't use the same guest more than 2 days in a row if another guest has an unused clip scoring 85+.
+1. **Pick the clip.** Read `articles.json`. Call `opusclip_list_clips` for every source project. Choose the highest-scoring clip whose `clip_id` is not in `articles.json` and whose topic is not already covered by an existing article (compare against each entry's `topics`). Skip clips under 25 seconds and clips that only repeat a covered story. Mix the guests as WINNERS.md step 2 describes: never the same guest two days running, at most 2 articles per guest in any 7 days, and never a story an existing article already tells.
 2. **Get the material.** `opusclip_describe_clip` gives the clip transcript. Then call `opusclip_get_transcript` for the project (the result is large and is saved to a file) and run
    `python3 tools/clip_context.py <saved file> "<first 15 or so words of the clip transcript>"`
    to read 5 minutes either side of the clip (add a third argument, e.g. `10`, to widen it). Read enough of the surrounding conversation to tell the full story, not just the clip. Use only what the guest actually says. Never invent quotes, events, dates or opinions.
@@ -34,7 +34,7 @@ The host is Tim Chase (speaker who asks the questions).
    - navy hero: breadcrumb (Just Start / topic / guest), `h1`, a 2–3 sentence dek, byline (By Tim Chase · date · N min read, at about 200 words a minute), "Watch the clip on TikTok" button
    - "Key takeaways" box with 3–4 bullets
    - the article body (see style below), then a "Frequently asked questions" section with 3 questions in `<details>` blocks
-   - end section: the "Watch the moment" card and a "More from <guest>" or "More from Just Start" related link to 1–2 existing articles
+   - end section: the "Watch the moment" card, then an empty `<!-- SITE:RELATED -->` `<!-- /SITE:RELATED -->` pair. Don't write the related links yourself: the build fills them in (see "Internal links" below).
    - JSON-LD `@graph` with an `Article` (headline, description, image, datePublished, dateModified, author, publisher with logo, mainEntityOfPage, about) and a `FAQPage` whose answers match the FAQ text exactly
    Change: `<title>` (guest's full name first, ending ` | Just Start Podcast`), meta description (140–160 characters, guest name and topic), keywords, canonical URL, og tags, `article:published_time`, all dates and the read time.
 5. **Writing style.** The site should read like a quality sports and business magazine, not a blog.
@@ -46,11 +46,27 @@ The host is Tim Chase (speaker who asks the questions).
    - No em dashes, no hype words ("insane", "shocking"), no clickbait the transcript doesn't support, no invented scene-setting.
    - Never mention a child's club, school, age or name, even if it comes up in the conversation.
 6. **Log it.** Append an entry to `articles.json` with: `date`, `slug`, `title` (the h1), `guest`, `category` (one of Football, Founders, Mental fitness, Fatherhood), `summary` (one sentence, under 30 words), `read_minutes`, `project_id`, `clip_id`, and `topics` (every story the article covers, including side stories, so later runs skip clips that article already tells).
+6b. **Guest.** If the guest isn't in `guests.json` yet, add them (slug, name exactly as in `articles.json`, role, a 2-sentence bio using only what they say on the podcast or what a web search confirms, episode link, `episode-guide.html` anchor, project ID).
 7. **Build.** Run `python3 tools/build_site.py`. It makes the article's share image (`images/share/<slug>.png`, the preview shown on WhatsApp, LinkedIn and Facebook), adds the shared header, share buttons and footer to the new page, puts the article on the homepage and the Articles page, and rebuilds the sitemap. Never edit the homepage article list, header or footer by hand: they are generated.
 8. **Check and publish.** Open `images/share/<slug>.png` to check the headline fits and reads well. Make sure the new page's HTML is complete and every link in it points to a file that exists. Then commit with the message `Article: <title>` and push to `main`.
 
 If OpusClip or GitHub is unavailable, or every remaining clip is a repeat, publish nothing that day and say why in the run summary.
 
+
+## Internal links
+
+Every article must be linked to and from the rest of the site, so no page is left on its own.
+
+- **Automatic (the build does this):** the end of every episode article lists all the guest's other articles, a link to the guest page (`guests/<slug>.html`, which lists every story with that guest plus the full episode), and two articles from other guests. Older articles pick up links to new ones every time the site is built. Guest pages are in the sitemap and the footer.
+- **By hand, in the body text (do this for every new article):**
+  - When a passage touches a story another article tells in full, link it there with a short, descriptive phrase about that story (for example `how Arsenal signed him at 15`), never "click here" or the bare title. 1 to 3 such links per article, only where they help the reader.
+  - Then open the guest's older articles and add one link back to the new article inside a relevant sentence, with a descriptive phrase (the "Who is <guest>?" section is often the natural place). Change nothing else in those articles, and add `"updated"` only if the article itself changed meaningfully.
+  - Use a different anchor phrase for each article, matching the search it should rank for (for example "Arsène Wenger's deep-end approach" for one, "how Arsenal signed him" for the other), so two articles about one guest don't compete for the same search.
+- **Titles:** each article's `<title>` and meta description must target a different search from the guest's other articles.
+
+## Links from other sites
+
+Links from other websites count far more with Google than links within the site. For every new article, the run summary includes a ready-to-forward message for Tim to send the guest, asking them to share the article or link to it (see WINNERS.md step 6). Never contact anyone directly.
 
 ## Links in posts
 Whenever an article link goes into a social post, caption or newsletter, tag it as described in TRACKING.md (`utm_campaign=daily-article`). Links inside the site stay untagged.

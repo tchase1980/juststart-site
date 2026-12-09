@@ -6,6 +6,7 @@
 - Builds article cards from articles.json into index.html (latest 5) and articles.html (all)
 - Makes missing share images (tools/make_share_images.py) and points each article's preview tags at them
 - Adds share buttons (partials/share.html) to article pages at <!-- SITE:SHARE --> markers
+- Makes guest pages (guests/) and the two-way "More from" links at the end of each article (tools/build_guests.py)
 - Rebuilds sitemap.xml (lastmod = article date) and news-sitemap.xml (Google News, last 2 days)
 
 articles.json entries need: date, slug, title, guest, category (Football, Founders,
@@ -89,12 +90,16 @@ def main():
     ga = json.load(open("site.json")).get("ga_measurement_id", "").strip() if os.path.exists("site.json") else ""
     ga_head = read("partials/analytics.html").replace("{{GA_ID}}", ga).strip() if ga else ""
     consent = read("partials/consent.html").strip() if ga else ""
+    spec3 = importlib.util.spec_from_file_location("bg", "tools/build_guests.py"); bg = importlib.util.module_from_spec(spec3); spec3.loader.exec_module(bg)
+    guests = bg.load()
+    guest_files = bg.build_pages(arts, card)
+    by_slug = {a["slug"]: a for a in arts}
     files = [p for p in PAGES if os.path.exists(p)] + ["episodes/" + f for f in sorted(os.listdir("episodes")) if f.endswith(".html")] \
         + ["news/" + f for f in sorted(os.listdir("news")) if f.endswith(".html")] \
-        + ["newsletter/" + f for f in sorted(os.listdir("newsletter")) if f.endswith(".html")]
+        + ["newsletter/" + f for f in sorted(os.listdir("newsletter")) if f.endswith(".html")] + guest_files
     for p in files:
         s = read(p)
-        root = "../" if p.startswith(("episodes/", "newsletter/", "news/")) else ""
+        root = "../" if p.startswith(("episodes/", "newsletter/", "news/", "guests/")) else ""
         page = p.replace(".html", "")
         h = header.replace("{{root}}", root)
         for k in ["episode-guide", "articles", "about", "partners", "partner"]:
@@ -111,6 +116,8 @@ def main():
             s = share_tags(s, os.path.basename(p)[:-5])
             s = between(s, "SITE:SHARE", share)
             s = between(s, "SITE:SHARESCRIPT", share_js)
+            art = by_slug.get(os.path.basename(p)[:-5])
+            if art and p.startswith("episodes/"): s = bg.apply_related(s, art, arts, guests)
         if p == "index.html": s = between(s, "ARTICLES:LATEST", latest_html)
         if p == "index.html": s = between(s, "NEWSLETTER:FORM", nl_form.replace("{{id}}", "home"))
         if p == "articles.html": s = between(s, "ARTICLES:ALL", all_html)
@@ -121,7 +128,7 @@ def main():
         write(p, s)
     today = datetime.date.today().isoformat()
     urls = [BASE + "/"] + [f"{BASE}/{p[:-5]}" for p in PAGES[1:-1] if os.path.exists(p)] + [f"{BASE}/{a.get('section','episodes')}/{a['slug']}" for a in arts] \
-        + [f"{BASE}/newsletter/"] + [f"{BASE}/newsletter/{i['date']}" for i in issues]
+        + [f"{BASE}/{f[:-5].replace('/index', '/')}" for f in guest_files] + [f"{BASE}/newsletter/"] + [f"{BASE}/newsletter/{i['date']}" for i in issues]
     art_mod = {f"{BASE}/{a.get('section','episodes')}/{a['slug']}": (a.get("updated") or a["date"]) for a in arts}
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + "".join(f"  <url><loc>{u}</loc><lastmod>{art_mod.get(u, today)}</lastmod></url>\n" for u in urls) + "</urlset>\n")
