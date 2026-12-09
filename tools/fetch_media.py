@@ -3,7 +3,7 @@
 
 media/queue.json: {"queue": [{"slug": "<article slug>", "url": "<OpusClip export_url>"}, ...]}
 For each entry writes media/<slug>/clip.mp4 (720px wide, H.264, fast start), poster.jpg,
-still-1.jpg and still-2.jpg (4:5 crops at about 35% and 70% of the clip) and meta.json,
+still-1.jpg and still-2.jpg (square crops from the top, clear of burned-in captions, at about 35% and 70% of the clip) and meta.json,
 then removes the entry from the queue. Optional per entry: "stills": [seconds, seconds], "poster": seconds.
 """
 import json, os, subprocess, urllib.request
@@ -26,7 +26,7 @@ for e in q.get("queue", []):
         w, h = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", f"{d}/clip.mp4"], capture_output=True, text=True).stdout.strip().split(",")
         ff("-ss", str(e.get("poster", min(1.5, dur / 4))), "-i", src, "-frames:v", "1", "-vf", "scale=720:-2", "-q:v", "4", f"{d}/poster.jpg")
         for i, t in enumerate(e.get("stills", [dur * 0.35, dur * 0.7]), 1):
-            ff("-ss", f"{t:.2f}", "-i", src, "-frames:v", "1", "-vf", "crop=iw:iw*5/4:0:(ih-iw*5/4)*0.35,scale=720:-2", "-q:v", "4", f"{d}/still-{i}.jpg")
+            ff("-ss", f"{t:.2f}", "-i", src, "-frames:v", "1", "-vf", "scale=720:-2,crop=iw:iw:0:ih*0.03", "-q:v", "4", f"{d}/still-{i}.jpg")
         json.dump({"duration": round(dur, 1), "width": int(w), "height": int(h)}, open(f"{d}/meta.json", "w"))
         done.append(slug)
     except Exception as ex:

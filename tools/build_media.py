@@ -63,6 +63,6 @@ def apply(s, art):
     h2s = [m.start() for m in re.finditer(r"\n    <h2>", s) if m.start() > body_start]
     for (n, path), at in reversed(list(zip(enumerate(stills, 1), [2, 5]))):
         if at < len(h2s):
-            fig = f'<figure class="still"><img src="../{path}" alt="{html.escape(guest)} talking to Tim Chase on the Just Start Podcast" width="720" height="900" loading="lazy"></figure>'
+            fig = f'<figure class="still"><img src="../{path}" alt="{html.escape(guest)} talking to Tim Chase on the Just Start Podcast" width="720" height="720" loading="lazy"></figure>'
             s = s[:h2s[at]] + _wrap(f"STILL{n}", fig) + s[h2s[at]:]
     return _video_ld(s, obj)
