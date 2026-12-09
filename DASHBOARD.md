@@ -19,6 +19,7 @@ Account keys and where to read them (all in history.json):
 - LinkedIn: Tim's profile (`li-timchase`) "<n> followers"; Striver page (`li-striver`) at https://www.linkedin.com/company/108337330/admin/dashboard/ "<n> followers".
 - YouTube (`yt-tcchase`, `yt-strivertv`): fetch https://www.youtube.com/@<handle>/about and read "<n> subscribers", "<n> videos", "<n> views" from the HTML.
 - Spotify (`sp-juststart`): Spotify for Creators analytics, total plays/streams (downloads), if Tim is signed in at creators.spotify.com.
+Eleanor's TikTok is `tt-itseleanorhall` (same handle as her Instagram, so in the "reach" JSON use "TikTok:@itseleanorhall" and "Instagram:@itseleanorhall").
 To add an account, add it to the latest snapshot in history.json with a new key, and to the collect task.
 
 Views lead the page (total views, views gained since yesterday/week/month/year, and the "Total views over time" chart); followers, posts and likes sit underneath.
