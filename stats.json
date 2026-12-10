@@ -1,41 +1,41 @@
 {
-  "updated": "2026-12-09",
+  "updated": "2026-12-10",
   "note": "Total views across Tim Chase's and Eleanor Hall's channels. Updated daily by the 'Just Start reach' scheduled task.",
   "accounts": [
     {
       "owner": "Tim",
       "platform": "TikTok",
       "handle": "@timchasestriver",
-      "videos": 126,
-      "views": 971279
+      "videos": 127,
+      "views": 973864
     },
     {
       "owner": "Tim",
       "platform": "TikTok",
       "handle": "@juststartpodcastc",
-      "videos": 99,
-      "views": 63357
+      "videos": 101,
+      "views": 64283
     },
     {
       "owner": "Tim",
       "platform": "TikTok",
       "handle": "@foundermotivation",
-      "videos": 104,
-      "views": 48677
+      "videos": 106,
+      "views": 48978
     },
     {
       "owner": "Tim",
       "platform": "TikTok",
       "handle": "@striveaid.official",
       "videos": 46,
-      "views": 34303
+      "views": 34555
     },
     {
       "owner": "Tim",
       "platform": "TikTok",
       "handle": "@timchaseclips",
-      "videos": 63,
-      "views": 27615
+      "videos": 65,
+      "views": 27865
     },
     {
       "owner": "Tim",
@@ -62,8 +62,8 @@
       "owner": "Eleanor",
       "platform": "TikTok",
       "handle": "@itseleanorhall",
-      "videos": 20,
-      "views": 6913
+      "videos": 21,
+      "views": 6975
     }
   ]
 }
