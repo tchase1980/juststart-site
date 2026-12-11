@@ -7,7 +7,11 @@ the first Sunday that is at least 6 days after tomorrow. A Sunday run therefore 
 Accounts (from `opusclip_list_social_accounts`):
 - TikTok @juststartpodcastc: `6aaa7b1996d07d13229a97b4`
 - YouTube (Tim Chase channel, Shorts): `6aaaced07b127417ad6b5713`, mediaType `short`, privacy `public`
-Never post to @foundermotivation, @timchaseclips, @timchasestriver, StriveAid, Instagram or LinkedIn from this task (other tasks handle those).
+- Instagram @timchasetc (Reels): `6b169c46a928f653ba4e7651`, subAccountId `17841425331400998`, mediaType `reel`
+- TikTok @timchaseclips: `6aaa78a9a8b96806f6b583c3`
+- TikTok @foundermotivation: `6aaa61da168b51ac2aa6b360`
+Tim asked (11 Dec 2026) to use every channel for podcast clips. Never post to @timchasestriver or StriveAid from this task, and leave LinkedIn
+to the daily winner task (it already posts there every day).
 
 Tim chose automatic posting, approved once a week. The OpusClip connector can't post without the app's confirmation, so every post in the window
 goes in ONE `opusclip_publish_or_schedule_multiple_posts` call (up to 100 posts). Tim confirms the whole week with one tap.
@@ -16,6 +20,9 @@ If OpusClip refuses a multi-clip call (some workspaces allow one clip per call),
 ## Target for each day in the window
 - TikTok @juststartpodcastc: 3 posts a day at 12:00, 17:00 and 20:00 UK time.
 - YouTube Shorts: 2 a day at 13:00 and 19:00 UK time.
+- Daily cross-post: 1 clip a day at 18:30 UK time, posted to Instagram @timchasetc (Reel), @timchaseclips and @foundermotivation together.
+  Use a clip that none of those three accounts has had (Instagram and the two TikToks), and that isn't on @juststartpodcastc that week.
+  The daily winner task also posts a Reel most days, so keep this to one a day.
 - Posts already scheduled count towards the target. Check `opusclip_list_scheduled_posts` for the whole window (startAt/endAt) and only add enough to reach 3 + 2 each day.
   Keep 2 hours between any two posts on one account; move a slot if it clashes.
 - **Aliadière launch week (17–24 Dec 2026):** at least 2 of the 3 TikToks and 1 of the 2 Shorts come from the Aliadière project (P3091609OaIp).
@@ -38,6 +45,9 @@ Use only the podcast projects listed in ARTICLES.md. For each slot, choose the b
 ## Captions
 - TikTok `title`: one hook line taken from what the guest actually says, then one short line of context, then 3–5 relevant hashtags including #juststartpodcast. Under 150 characters before the hashtags.
 - YouTube Short `title`: a hook from the guest's words, ending " #shorts", under 100 characters. `description`: 1–2 sentences on who the guest is, "Full episode and transcript: juststartpodcast.com/guests/<slug>", then 3 hashtags.
+- Instagram Reel caption: the hook, one sentence on who the guest is and the moment, "Full episode on YouTube, link in bio." (in launch week:
+  "Full episode on YouTube now, link in bio."), then 5–7 hashtags including #juststartpodcast.
+- @timchaseclips / @foundermotivation: same format as the @juststartpodcastc caption.
 - Use only what the guest says. Never invent quotes or facts. British English, no hype words.
 
 ## Banger bank reposts (`banger-bank.json`)
