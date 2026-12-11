@@ -1,4 +1,40 @@
 {
   "_note": "Release-day clip packs for guests (CLIPS.md).",
-  "packs": []
+  "packs": [
+    {
+      "guest": "Jérémie Aliadière",
+      "slug": "jeremie-aliadiere",
+      "project_id": "P3091609OaIp",
+      "date": "2026-12-17",
+      "created": "2026-12-11",
+      "note": "Export links are signed and expire about 24 hours after creation (12 Dec 2026); re-run opusclip_export_clip for fresh links.",
+      "clips": [
+        {
+          "clip_id": "Z9zuVlOFhq",
+          "export_url": "https://signed-ext.cdn.opus.pro/media/org_1k2ko1djgWEefj6VxYT88/user_01M2MR0V92AWQ22991RT4FYT88/P3091609OaIp/c.Z9zuVlOFhq/VIDEO_FILE_-0-34155.mp4?v=1789813286544280&hdnts=URLPrefix=aHR0cHM6Ly9zaWduZWQtZXh0LmNkbi5vcHVzLnByby9tZWRpYS9vcmdfMWsya28xZGpnV0VlZmo2VnhZVDg4L3VzZXJfMDFNMk1SMFY5MkFXUTIyOTkxUlQ0RllUODgvUDMwOTE2MDlPYUlwLw~Expires=1797099536~Signature=LIO3YoScWGYLwoYfhW1yfBQd37krtpRmMj_jepZKsMA2nS-7uc2EvC5QJe2r_UWNl1JKX1b79AhObdr7guoSCg",
+          "caption": "\"He needed me to become English.\" Why Arsène Wenger threw me in at the deep end at Arsenal. Full chat with @juststartpodcastc out now: juststartpodcast.com/guests/jeremie-aliadiere?utm_source=guest&utm_medium=referral&utm_campaign=episode #juststartpodcast #arsenal"
+        },
+        {
+          "clip_id": "Yr3oFV0c9H",
+          "export_url": "https://signed-ext.cdn.opus.pro/media/org_1k2ko1djgWEefj6VxYT88/user_01M2MR0V92AWQ22991RT4FYT88/P3091609OaIp/c.Yr3oFV0c9H/VIDEO_FILE_-0-52280.mp4?v=1789813284367277&hdnts=URLPrefix=aHR0cHM6Ly9zaWduZWQtZXh0LmNkbi5vcHVzLnByby9tZWRpYS9vcmdfMWsya28xZGpnV0VlZmo2VnhZVDg4L3VzZXJfMDFNMk1SMFY5MkFXUTIyOTkxUlQ0RllUODgvUDMwOTE2MDlPYUlwLw~Expires=1797099537~Signature=V5Noz-xxnfbrS-HmxQ72ERO932ObOYsv5WmTffTHf4XUQPF2L57vfgAlr3EzmULYt4l06CmEXMrS4Tqedx2AAA",
+          "caption": "\"The person I've been all my career is not really the person I am.\" On the mask I wore as a footballer, with @juststartpodcastc: juststartpodcast.com/guests/jeremie-aliadiere?utm_source=guest&utm_medium=referral&utm_campaign=episode #juststartpodcast #arsenal"
+        },
+        {
+          "clip_id": "TbMzcXaz1M",
+          "export_url": "https://signed-ext.cdn.opus.pro/media/org_1k2ko1djgWEefj6VxYT88/user_01M2MR0V92AWQ22991RT4FYT88/P3091609OaIp/c.TbMzcXaz1M/VIDEO_FILE_-0-40590.mp4?v=1789813273710357&hdnts=URLPrefix=aHR0cHM6Ly9zaWduZWQtZXh0LmNkbi5vcHVzLnByby9tZWRpYS9vcmdfMWsya28xZGpnV0VlZmo2VnhZVDg4L3VzZXJfMDFNMk1SMFY5MkFXUTIyOTkxUlQ0RllUODgvUDMwOTE2MDlPYUlwLw~Expires=1797099537~Signature=V5Noz-xxnfbrS-HmxQ72ERO932ObOYsv5WmTffTHf4XUQPF2L57vfgAlr3EzmULYt4l06CmEXMrS4Tqedx2AAA",
+          "caption": "\"I've never seen someone who's got the desire to win at everything he does.\" Thierry, even at head tennis. Full episode with @juststartpodcastc: juststartpodcast.com/guests/jeremie-aliadiere?utm_source=guest&utm_medium=referral&utm_campaign=episode #juststartpodcast #arsenal"
+        },
+        {
+          "clip_id": "tDf3VqGCVz",
+          "export_url": "https://signed-ext.cdn.opus.pro/media/org_1k2ko1djgWEefj6VxYT88/user_01M2MR0V92AWQ22991RT4FYT88/P3091609OaIp/c.tDf3VqGCVz/VIDEO_FILE_-0-50785.mp4?v=1789813326491023&hdnts=URLPrefix=aHR0cHM6Ly9zaWduZWQtZXh0LmNkbi5vcHVzLnByby9tZWRpYS9vcmdfMWsya28xZGpnV0VlZmo2VnhZVDg4L3VzZXJfMDFNMk1SMFY5MkFXUTIyOTkxUlQ0RllUODgvUDMwOTE2MDlPYUlwLw~Expires=1797099538~Signature=4ytDkheI6QGWNqaCfJwRtsqyXWn5L6enYwq7ezwCtEFVl0L0z5k2CLd_h24nTwA2kg1E_B1w8DHy5lAx3kl0Dw",
+          "caption": "\"If we get a free kick, you take it.\" The day Jens backed me more than I backed myself. Full episode with @juststartpodcastc: juststartpodcast.com/guests/jeremie-aliadiere?utm_source=guest&utm_medium=referral&utm_campaign=episode #juststartpodcast #arsenal"
+        },
+        {
+          "clip_id": "jwGwraiOdU",
+          "export_url": "https://signed-ext.cdn.opus.pro/media/org_1k2ko1djgWEefj6VxYT88/user_01M2MR0V92AWQ22991RT4FYT88/P3091609OaIp/c.jwGwraiOdU/VIDEO_FILE_-0-46790.mp4?v=1789813304679573&hdnts=URLPrefix=aHR0cHM6Ly9zaWduZWQtZXh0LmNkbi5vcHVzLnByby9tZWRpYS9vcmdfMWsya28xZGpnV0VlZmo2VnhZVDg4L3VzZXJfMDFNMk1SMFY5MkFXUTIyOTkxUlQ0RllUODgvUDMwOTE2MDlPYUlwLw~Expires=1797099538~Signature=4ytDkheI6QGWNqaCfJwRtsqyXWn5L6enYwq7ezwCtEFVl0L0z5k2CLd_h24nTwA2kg1E_B1w8DHy5lAx3kl0Dw",
+          "caption": "\"Am I allowed to be in the same dressing room as this guy?\" Walking in next to Dennis Bergkamp. Full episode with @juststartpodcastc: juststartpodcast.com/guests/jeremie-aliadiere?utm_source=guest&utm_medium=referral&utm_campaign=episode #juststartpodcast #arsenal"
+        }
+      ]
+    }
+  ]
 }
