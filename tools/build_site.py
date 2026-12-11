@@ -18,7 +18,7 @@ import datetime, html, json, os, re
 
 BASE = "https://juststartpodcast.com"
 CATS = ["Football", "Founders", "Mental fitness", "Fatherhood"]
-PAGES = ["index.html", "episode-guide.html", "articles.html", "about.html", "partners.html", "partner.html", "privacy.html", "editorial-standards.html", "thanks.html"]
+PAGES = ["index.html", "episode-guide.html", "articles.html", "about.html", "partners.html", "partner.html", "privacy.html", "editorial-standards.html", "media-kit.html", "thanks.html"]
 
 def read(p): return open(p, encoding="utf-8").read()
 def write(p, s): open(p, "w", encoding="utf-8").write(s)
@@ -68,6 +68,18 @@ def stats_html(full=False):
                  else '<div class="stat"><b><a href="partners.html">Alloy</a></b><span>Collectors, our launch partner</span></div>')
     note = f'<p class="stat-note">TikTok, Instagram and YouTube. Updated daily, last on {d}.</p>'
     return "\n".join(cells), note
+
+def platforms_html():
+    """Views per platform (TikTok, Instagram, YouTube...) for the sponsor pages, from stats.json."""
+    if not os.path.exists("stats.json"): return None
+    st = json.load(open("stats.json", encoding="utf-8"))
+    plat = {}
+    for a in st["accounts"]:
+        v = plat.setdefault(a["platform"], [0, 0]); v[0] += a.get("views", 0); v[1] += 1
+    cells = [f'<div class="plat"><span class="plat-name">{html.escape(k)}</span><b>{fmt_big(v)}</b>'
+             f'<span>views · {n} account{"s" if n != 1 else ""}</span></div>'
+             for k, (v, n) in sorted(plat.items(), key=lambda kv: -kv[1][0])]
+    return "\n".join(cells)
 
 def main():
     try:
@@ -123,10 +135,11 @@ def main():
         if p == "index.html": s = between(s, "ARTICLES:LATEST", latest_html)
         if p == "index.html": s = between(s, "NEWSLETTER:FORM", nl_form.replace("{{id}}", "home"))
         if p == "articles.html": s = between(s, "ARTICLES:ALL", all_html)
-        if p in ("index.html", "partner.html") and stats_html():
-            cells, note = stats_html(full=(p == "partner.html"))
+        if p in ("index.html", "partner.html", "media-kit.html") and stats_html():
+            cells, note = stats_html(full=(p != "index.html"))
             s = between(s, "STATS:REACH", cells)
             s = between(s, "STATS:NOTE", note)
+            if p != "index.html": s = between(s, "STATS:PLATFORMS", platforms_html())
         write(p, s)
     today = datetime.date.today().isoformat()
     urls = [BASE + "/"] + [f"{BASE}/{p[:-5]}" for p in PAGES[1:-1] if os.path.exists(p)] + [f"{BASE}/{a.get('section','episodes')}/{a['slug']}" for a in arts] \
