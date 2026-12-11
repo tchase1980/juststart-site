@@ -24,3 +24,8 @@ To add an account, add it to the latest snapshot in history.json with a new key,
 
 Views lead the page (total views, views gained since yesterday/week/month/year, and the "Total views over time" chart); followers, posts and likes sit underneath.
 Views gained are like-for-like: an account marked `"views_since": "<date>"` in a snapshot had its views re-based that day (the earlier read was incomplete), so that day's jump is not counted as growth. `update_dashboard.py` marks this automatically for jumps over 1.5x.
+
+## Growth experiments (unlisted)
+https://juststartpodcast.com/dashboard/experiments — the weekly experiment log from the growth playbook. Edit `dashboard/experiments.json`
+(newest first; status planned, running or done; on done fill `result` and `decision`) and run `python3 tools/build_site.py`. Not linked from the
+public site or from the partner-facing dashboard. Run one experiment at a time where possible so its effect can be seen.

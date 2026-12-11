@@ -6,7 +6,7 @@ followers?, views?, likes?, posts?, downloads?}, ...]}, ...]}
 Add today's numbers with tools/update_dashboard.py, then run this (build_site.py runs it too).
 The page is unlisted (noindex, not in the sitemap, disallowed in robots.txt).
 """
-import datetime, html, json
+import datetime, html, json, os
 
 GROUPS = ["Striver", "Tim", "Eleanor", "Just Start"]
 GROUP_LABEL = {"Striver": "Striver", "Tim": "Tim Chase", "Eleanor": "Eleanor Hall", "Just Start": "Just Start Podcast"}
@@ -251,3 +251,31 @@ td.n,th.n{{text-align:right;white-space:nowrap}} td.x{{color:var(--muted);font-s
 if __name__ == "__main__":
     build()
     print("Dashboard built")
+
+def build_experiments():
+    """Unlisted experiment log: dashboard/experiments.json -> dashboard/experiments.html."""
+    p = "dashboard/experiments.json"
+    if not os.path.exists(p): return
+    exps = json.load(open(p, encoding="utf-8"))["experiments"]
+    tone = {"planned": "#5a6478", "running": "#e8345e", "done": "#1f8a4c"}
+    rows = "".join(
+        f'<tr><td class="n">{esc(e["start"])}</td><td><b>{esc(e["name"])}</b><div class="x">{esc(e["idea"])}</div></td>'
+        f'<td class="x">{esc(e["measure"])}</td><td><span class="st" style="background:{tone.get(e["status"], "#5a6478")}">{esc(e["status"])}</span></td>'
+        f'<td class="x">{esc(e.get("result") or "")}</td><td class="x">{esc(e.get("decision") or "")}</td></tr>' for e in exps)
+    running = sum(e["status"] == "running" for e in exps)
+    page = f'''<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Growth experiments · Just Start</title>
+<link rel="icon" href="../favicon.png" type="image/png">
+<style>
+body{{margin:0;background:#f5f2e9;color:#1b2a47;font:16px/1.5 Barlow,system-ui,sans-serif}} .wrap{{max-width:1100px;margin:0 auto;padding:28px 18px 60px}}
+h1{{font-family:Newsreader,Georgia,serif;font-size:34px;margin:0}} .lead{{color:#5a6478;max-width:70ch}}
+.tw{{overflow-x:auto;background:#fff;border-radius:10px}} table{{width:100%;border-collapse:collapse;font-size:15px}}
+th,td{{padding:10px 12px;border-bottom:1px solid #eee8d8;text-align:left;vertical-align:top}} th{{font-size:13px;color:#5a6478}}
+td.n{{white-space:nowrap}} .x{{color:#5a6478;font-size:14px}} .st{{color:#fff;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:600}} a{{color:#1b2a47}}
+</style></head><body><div class="wrap">
+<h1>Growth experiments</h1>
+<p class="lead">One test at a time, each with one measure. {running} running now. Keep what wins, drop what doesn't. Numbers come from the <a href="./">audience dashboard</a>, TikTok, YouTube Studio and Google Search Console.</p>
+<div class="tw"><table><thead><tr><th>Start</th><th>Experiment</th><th>Measure</th><th>Status</th><th>Result</th><th>Decision</th></tr></thead><tbody>{rows}</tbody></table></div>
+</div></body></html>'''
+    open("dashboard/experiments.html", "w", encoding="utf-8").write(page)

@@ -1,0 +1,8 @@
+{
+  "_note": "One growth experiment at a time, each with a clear measure. Add new ones at the top. status: planned, running, done. On done, fill result and decision (keep, drop or change). Built into dashboard/experiments.html by tools/build_dashboard.py.",
+  "experiments": [
+    {"start": "2026-12-17", "name": "Signature \"start\" question", "idea": "Ask every guest the same question about the moment they started and post the answer as its own clip.", "measure": "TikTok views of the answer clips vs the median of other @juststartpodcastc clips over 3 weeks.", "status": "planned", "result": "", "decision": ""},
+    {"start": "2026-12-17", "name": "Thumbnail test on the Aliadière episode", "idea": "Three thumbnails in YouTube Test & Compare: face with emotion, face with Wenger, text-only hook.", "measure": "Watch-time share per thumbnail (YouTube picks the winner).", "status": "planned", "result": "", "decision": ""},
+    {"start": "2026-12-11", "name": "Full-episode pages with transcripts", "idea": "Each guest page carries the full YouTube episode and transcript, titled \"<guest> podcast interview\".", "measure": "Google Search Console impressions and clicks for guest-name searches after 4 weeks.", "status": "running", "result": "", "decision": ""}
+  ]
+}
