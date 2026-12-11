@@ -106,7 +106,7 @@ def main():
     spec3 = importlib.util.spec_from_file_location("bg", "tools/build_guests.py"); bg = importlib.util.module_from_spec(spec3); spec3.loader.exec_module(bg)
     guests = bg.load()
     spec4 = importlib.util.spec_from_file_location("bm", "tools/build_media.py"); bm = importlib.util.module_from_spec(spec4); spec4.loader.exec_module(bm)
-    guest_files = bg.build_pages(arts, card)
+    guest_files = bg.build_pages(arts, card, nl_form)
     by_slug = {a["slug"]: a for a in arts}
     files = [p for p in PAGES if os.path.exists(p)] + ["episodes/" + f for f in sorted(os.listdir("episodes")) if f.endswith(".html")] \
         + ["news/" + f for f in sorted(os.listdir("news")) if f.endswith(".html")] \

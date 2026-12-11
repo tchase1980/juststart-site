@@ -1,5 +1,5 @@
 {
-  "_note": "One entry per podcast guest. build_site.py makes guests/<slug>.html for each guest who has at least one article, and links every article to its guest page. 'name' must match the 'guest' field in articles.json exactly. Keep bios factual: only what the guest says on the podcast or what a web search confirms.",
+  "_note": "One entry per podcast guest. build_site.py makes guests/<slug>.html for each guest who has at least one article, and links every article to its guest page. 'name' must match the 'guest' field in articles.json exactly. Keep bios factual: only what the guest says on the podcast or what a web search confirms. 'youtube_id' (the full episode on YouTube) turns the guest page into a full-episode page with the video and, if transcripts/<slug>.json exists, the full transcript. Set it only once the episode is public.",
   "guests": [
     {
       "slug": "jeremie-aliadiere",
@@ -21,7 +21,8 @@
       "episode_url": "https://www.youtube.com/watch?v=H_QHVssuf7U",
       "episode_label": "Watch the full episode on YouTube",
       "guide_anchor": "talia-lazarus",
-      "project_id": "P3091617Bt0O"
+      "project_id": "P3091617Bt0O",
+      "youtube_id": "H_QHVssuf7U"
     },
     {
       "slug": "sam-thomas",
@@ -32,7 +33,8 @@
       "episode_url": "https://www.youtube.com/watch?v=pW86mhSSiu0",
       "episode_label": "Watch the full episode on YouTube",
       "guide_anchor": "sam-thomas",
-      "project_id": "P3091617Cx3a"
+      "project_id": "P3091617Cx3a",
+      "youtube_id": "pW86mhSSiu0"
     },
     {
       "slug": "samu-mura",
@@ -43,7 +45,8 @@
       "episode_url": "https://www.youtube.com/watch?v=ev6_P56oUds",
       "episode_label": "Watch the full episode on YouTube",
       "guide_anchor": "samu-mura",
-      "project_id": "P3091617IRZg"
+      "project_id": "P3091617IRZg",
+      "youtube_id": "ev6_P56oUds"
     },
     {
       "slug": "ryan-sparrowhawk",
@@ -54,7 +57,8 @@
       "episode_url": "https://www.youtube.com/watch?v=lCD-AwA2C5Y",
       "episode_label": "Watch the full episode on YouTube",
       "guide_anchor": "levelledup",
-      "project_id": "P3091617J3A8"
+      "project_id": "P3091617J3A8",
+      "youtube_id": "lCD-AwA2C5Y"
     },
     {
       "slug": "daniel-gainsford",
@@ -65,7 +69,8 @@
       "episode_url": "https://www.youtube.com/watch?v=oRkeFtYPrnU",
       "episode_label": "Watch the full episode on YouTube",
       "guide_anchor": "daniel-gainsford",
-      "project_id": "P3091617KPhp"
+      "project_id": "P3091617KPhp",
+      "youtube_id": "oRkeFtYPrnU"
     }
   ]
 }

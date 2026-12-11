@@ -103,21 +103,81 @@ HEAD = """<!DOCTYPE html>
 </html>
 """
 
-def guest_page(g, mine, card):
+def transcript(g):
+    """Full-episode transcript, shown once the episode is public on YouTube (guests.json "youtube_id")."""
+    p = f"transcripts/{g['slug']}.json"
+    if not g.get("youtube_id") or not os.path.exists(p): return None, 0
+    names = {"speaker_0": "Tim Chase", "speaker_1": g["name"]}
+    blocks, cur, mark, words = [], None, -1, 0
+    for ms, spk, text in json.load(open(p, encoding="utf-8"))["paragraphs"]:
+        if spk == "?" and cur: spk = cur[0]
+        five = ms // 300000
+        if five > mark:
+            if cur: blocks.append(cur); cur = None
+            mark = five
+            blocks.append(("mark", f"{five * 5:02d}:00"))
+        if cur and cur[0] == spk: cur[1].append(text)
+        else:
+            if cur: blocks.append(cur)
+            cur = [spk, [text]]
+        words += len(text.split())
+    if cur: blocks.append(cur)
+    out = []
+    for b in blocks:
+        if b[0] == "mark":
+            out.append(f'      <p class="t-mark" id="t-{b[1][:2]}">{b[1]}</p>')
+        else:
+            out.append(f'      <p><b>{html.escape(names.get(b[0], "Speaker"))}:</b> {html.escape(" ".join(b[1]))}</p>')
+    return "\n".join(out), words
+
+def guest_page(g, mine, card, nl_form=""):
     url = f"{BASE}/guests/{g['slug']}"
     n = len(mine)
-    desc = f"{g['name']}, {g['role'][0].lower() + g['role'][1:]}, on the Just Start Podcast: {n} {'story' if n == 1 else 'stories'} from the conversation, told in full, plus the full episode."
+    tx, tx_words = transcript(g)
+    yt = g.get("youtube_id")
+    if tx:
+        desc = f"{g['name']}, {g['role'][0].lower() + g['role'][1:]}, on the Just Start Podcast with Tim Chase: watch the full episode and read the full transcript."
+    elif n:
+        desc = f"{g['name']}, {g['role'][0].lower() + g['role'][1:]}, on the Just Start Podcast: {n} {'story' if n == 1 else 'stories'} from the conversation, told in full, plus the full episode."
+    else:
+        desc = f"{g['name']}, {g['role'][0].lower() + g['role'][1:]}, on the Just Start Podcast with Tim Chase."
+    parts = [{"@type": "Article", "headline": a["title"], "url": f"{BASE}/{a.get('section','episodes')}/{a['slug']}"} for a in mine]
+    if yt:
+        ep = {"@type": "PodcastEpisode", "name": g.get("episode_title", g["name"]), "url": url,
+              "partOfSeries": {"@type": "PodcastSeries", "name": "Just Start Podcast", "url": BASE + "/"},
+              "actor": [{"@type": "Person", "name": "Tim Chase"}, {"@type": "Person", "name": g["name"]}],
+              "associatedMedia": {"@type": "MediaObject", "embedUrl": f"https://www.youtube.com/embed/{yt}", "contentUrl": f"https://www.youtube.com/watch?v={yt}"}}
+        if tx: ep["transcript"] = f"Full transcript, about {tx_words:,} words, on this page"
+        parts.insert(0, ep)
     ld = {"@context": "https://schema.org", "@type": "ProfilePage", "url": url, "name": f"{g['name']} on the Just Start Podcast",
           "mainEntity": {"@type": "Person", "name": g["name"], "description": g["role"]},
-          "hasPart": [{"@type": "Article", "headline": a["title"], "url": f"{BASE}/{a.get('section','episodes')}/{a['slug']}"} for a in mine],
+          "hasPart": parts,
           "isPartOf": {"@type": "WebSite", "name": "Just Start Podcast", "url": BASE + "/"}}
     buttons = (f'      <p style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px">'
                f'<a class="btn flame" href="{html.escape(g["episode_url"])}">{html.escape(g["episode_label"])} ↗</a>'
                f'<a class="btn ghost" href="../episode-guide.html#{g["guide_anchor"]}">Episode guide</a></p>')
-    body = (f'    <h2 class="h-lg" style="margin-top:0">Every story with {html.escape(g["name"])}</h2>\n'
-            f'    <div class="cards">\n' + "\n".join(card(a, root="../") for a in mine) + '\n    </div>\n'
-            f'    <p class="lede" style="margin-top:32px"><a href="index.html">All Just Start guests</a> · <a href="../articles.html">All articles</a></p>')
-    return HEAD.format(title=html.escape(f"{g['name']}: every Just Start story | Just Start Podcast"), desc=html.escape(desc), url=url,
+    body = ""
+    if yt:
+        body += (f'    <h2 class="h-lg" style="margin-top:0">Watch the full episode</h2>\n'
+                 f'    <div class="ep-video"><iframe src="https://www.youtube-nocookie.com/embed/{yt}" title="{html.escape(g.get("episode_title", g["name"]))}" loading="lazy" '
+                 f'allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>\n')
+    if mine:
+        body += (f'    <h2 class="h-lg">Every story with {html.escape(g["name"])}</h2>\n'
+                 f'    <div class="cards">\n' + "\n".join(card(a, root="../") for a in mine) + '\n    </div>\n')
+    if nl_form:
+        body += ('    <div class="ep-nl"><h2 class="h-md">Get The Fan Line every Friday</h2><p>New episodes, the best stories and what is happening in fan engagement, in one short email.</p>\n'
+                 + nl_form.replace("{{id}}", g["slug"]) + '\n    </div>\n')
+    if tx:
+        mins = sorted({m for m in re.findall(r'id="t-(\d\d)"', tx)})
+        jump = " · ".join(f'<a href="#t-{m}">{m}:00</a>' for m in mins)
+        body += (f'    <h2 class="h-lg" id="transcript">Full transcript: {html.escape(g["name"])} on Just Start</h2>\n'
+                 f'    <p class="t-note">About {tx_words:,} words. Speaker labels and wording are automatic and may not be exact; times follow the original recording. Jump to: {jump}</p>\n'
+                 f'    <details class="transcript" id="transcript-body"><summary>Read the full transcript</summary>\n{tx}\n    </details>\n'
+                 '    <script>(function(){var d=document.getElementById("transcript-body");function go(){var h=location.hash;if(h.indexOf("#t-")===0){d.open=true;var e=document.getElementById(h.slice(1));if(e)e.scrollIntoView();}}'
+                 'window.addEventListener("hashchange",go);go();})();</script>\n')
+    body += f'    <p class="lede" style="margin-top:32px"><a href="index.html">All Just Start guests</a> · <a href="../articles.html">All articles</a> · <a href="../episode-guide.html">Episode guide</a></p>'
+    title = f"{g['name']} podcast interview: full episode and transcript | Just Start" if tx else f"{g['name']}: every Just Start story | Just Start Podcast"
+    return HEAD.format(title=html.escape(title), desc=html.escape(desc), url=url,
                        ld=json.dumps(ld, ensure_ascii=False, indent=2), eyebrow=html.escape(g["role"]), h1=html.escape(g["name"]),
                        lede=html.escape(g["bio"]), buttons=buttons, body=body)
 
@@ -129,20 +189,20 @@ def index_page(rows):
     items = "\n".join(
         f'<a class="card" href="{g["slug"]}.html"><span class="cat">{html.escape(g["role"])}</span>'
         f'<div><h3>{html.escape(g["name"])}</h3><p>{html.escape(g["bio"])}</p></div>'
-        f'<span class="foot"><span>{len(m)} {"story" if len(m) == 1 else "stories"}</span></span></a>' for g, m in rows)
+        f'<span class="foot"><span>{(str(len(m)) + (" story" if len(m) == 1 else " stories")) if m else "Full episode"}{" · transcript" if g.get("youtube_id") and os.path.exists("transcripts/" + g["slug"] + ".json") else ""}</span></span></a>' for g, m in rows)
     return HEAD.format(title="Guests | Just Start Podcast", desc=desc, url=url, ld=json.dumps(ld, ensure_ascii=False, indent=2),
                        eyebrow="Guests", h1="The people we talk to", lede="Every Just Start guest, with each story from the conversation told in full.",
                        buttons="", body=f'    <div class="cards">\n{items}\n    </div>')
 
-def build_pages(arts, card):
+def build_pages(arts, card, nl_form=""):
     """Write guest pages. Returns the list of written file paths."""
     guests = load()
     os.makedirs("guests", exist_ok=True)
     rows, files = [], []
     for g in guests.values():
         mine = [a for a in arts if a.get("guest") == g["name"]]
-        if not mine: continue
+        if not mine and not g.get("youtube_id"): continue
         p = f"guests/{g['slug']}.html"
-        open(p, "w", encoding="utf-8").write(guest_page(g, mine, card)); files.append(p); rows.append((g, mine))
+        open(p, "w", encoding="utf-8").write(guest_page(g, mine, card, nl_form)); files.append(p); rows.append((g, mine))
     open("guests/index.html", "w", encoding="utf-8").write(index_page(rows)); files.insert(0, "guests/index.html")
     return files
