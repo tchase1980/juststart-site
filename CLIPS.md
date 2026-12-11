@@ -24,7 +24,9 @@ If OpusClip refuses a multi-clip call (some workspaces allow one clip per call),
 ## Picking clips
 Use only the podcast projects listed in ARTICLES.md. For each slot, choose the best unused clip:
 - Not posted to that platform before. Check `opusclip_list_scheduled_posts` with each projectId and compare clip_id per platform.
-  Also skip any clip posted anywhere in the last 14 days, so the same moment never appears twice in a fortnight.
+  A clip that has only been on TikTok can still go on YouTube Shorts, and the other way round (Tim, 11 Dec 2026). Jérémie Aliadière's clips
+  have only been on @juststartpodcastc, so all of them are available for Shorts.
+  Also skip any clip posted to the same platform in the last 14 days, so the same moment never appears twice in a fortnight on one account.
 - 25 to 90 seconds long, and clearly the guest speaking (read it with `opusclip_describe_clip`; skip clips that are mostly Tim asking a question).
 - Prefer higher score, and clips Tim hearted (`favorited: true` in `opusclip_list_clips`).
 - Mix the guests: never two clips from the same guest back to back on one account, at most 2 a day per guest (launch week excepted), and spread each guest across the week.
