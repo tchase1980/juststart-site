@@ -1,5 +1,5 @@
 {
-  "_note": "One entry per podcast guest. build_site.py makes guests/<slug>.html for each guest who has at least one article, and links every article to its guest page. 'name' must match the 'guest' field in articles.json exactly. Keep bios factual: only what the guest says on the podcast or what a web search confirms. 'youtube_id' (the full episode on YouTube) turns the guest page into a full-episode page with the video and, if transcripts/<slug>.json exists, the full transcript. Set it only once the episode is public.",
+  "_note": "One entry per podcast guest. build_site.py makes guests/<slug>.html for each guest who has at least one article, and links every article to its guest page. 'name' must match the 'guest' field in articles.json exactly. Keep bios factual: only what the guest says on the podcast or what a web search confirms. 'youtube_id' (the full episode on YouTube) turns the guest page into a full-episode page with the video and, if transcripts/<slug>.json exists, the full transcript. Set it only once the episode is public. 'release_date' (YYYY-MM-DD) of a new episode triggers the guest clip pack (CLIPS.md).",
   "guests": [
     {
       "slug": "jeremie-aliadiere",
@@ -10,7 +10,8 @@
       "episode_url": "https://www.tiktok.com/@juststartpodcastc",
       "episode_label": "Watch his clips on TikTok",
       "guide_anchor": "jeremie-aliadiere",
-      "project_id": "P3091609OaIp"
+      "project_id": "P3091609OaIp",
+      "release_date": "2026-12-17"
     },
     {
       "slug": "talia-lazarus",

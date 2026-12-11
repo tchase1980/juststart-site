@@ -1,0 +1,61 @@
+# Daily clip engine: how it works
+
+Goal (growth playbook, Dec 2026): more clips, every day, on the Just Start clips accounts, plus banger-bank reposts and guest clip packs.
+Runs every evening as the cloud task "Daily clip engine" and fills TOMORROW (Europe/London).
+
+Accounts (from `opusclip_list_social_accounts`):
+- TikTok @juststartpodcastc: `6aaa7b1996d07d13229a97b4`
+- YouTube (Tim Chase channel, Shorts): `6aaaced07b127417ad6b5713`, mediaType `short`, privacy `public`
+Never post to @foundermotivation, @timchaseclips, @timchasestriver, StriveAid, Instagram or LinkedIn from this task (other tasks handle those).
+
+Tim chose automatic posting. The OpusClip connector can't post without the app's confirmation, so every post for the day goes in
+ONE `opusclip_publish_or_schedule_multiple_posts` call. That gives one approval link a day, and Tim confirms the batch with one tap.
+
+## Daily target
+- TikTok @juststartpodcastc: 3 posts a day at 12:00, 17:00 and 20:00 UK time.
+- YouTube Shorts: 2 a day at 13:00 and 19:00 UK time.
+- Posts Tim already scheduled count towards the target. Check `opusclip_list_scheduled_posts` for tomorrow (startAt/endAt) and only add enough to reach 3 + 2.
+  Keep 2 hours between any two posts on one account; move a slot if it clashes.
+- **Aliadière launch week (17–24 Dec 2026):** at least 2 of the 3 TikToks and 1 of the 2 Shorts come from the Aliadière project (P3091609OaIp).
+  Each caption ends with "Full episode on YouTube now". From 17 Dec, the Shorts description also links juststartpodcast.com/guests/jeremie-aliadiere.
+
+## Picking clips
+Use only the podcast projects listed in ARTICLES.md. For each slot, choose the best unused clip:
+- Not posted to that platform before. Check `opusclip_list_scheduled_posts` with each projectId and compare clip_id per platform.
+  Also skip any clip posted anywhere in the last 14 days, so the same moment never appears twice in a fortnight.
+- 25 to 90 seconds long, and clearly the guest speaking (read it with `opusclip_describe_clip`; skip clips that are mostly Tim asking a question).
+- Prefer higher score, and clips Tim hearted (`favorited: true` in `opusclip_list_clips`).
+- Mix the guests: never two clips from the same guest back to back on one account, at most 2 a day per guest (launch week excepted).
+- **Signature question series:** any clip where the guest answers "What does that phrase just start mean to you?" (search clip transcripts
+  for "just start mean") gets priority and the caption opens "What does Just Start mean to <guest first name>?". Log it in `clips-log.json` with `"series": "just-start-means"`.
+- **Never post:** a clip that names a child, or gives a child's age, club or school; a clip whose hook is someone's injury, illness, death, abuse
+  or a crime; a clip that only makes sense with context it doesn't include.
+
+## Captions
+- TikTok `title`: one hook line taken from what the guest actually says, then one short line of context, then 3–5 relevant hashtags including #juststartpodcast. Under 150 characters before the hashtags.
+- YouTube Short `title`: a hook from the guest's words, ending " #shorts", under 100 characters. `description`: 1–2 sentences on who the guest is, "Full episode and transcript: juststartpodcast.com/guests/<slug>", then 3 hashtags.
+- Use only what the guest says. Never invent quotes or facts. British English, no hype words.
+
+## Banger bank reposts (`banger-bank.json`)
+The daily TikTok winner task (WINNERS.md step 5b) adds every @juststartpodcastc video with at least 2x typical views, posted at least 7 days ago.
+- At most ONE banger-bank repost a day, in the 17:00 TikTok slot, and only for an entry whose `posted` date is at least 90 days ago and whose `reposted` is empty.
+- Re-edit before reposting: `opusclip_duplicate_clip`, then give it a new hook (`opusclip_edit_clip_auto_headline`, or a new opening line in the caption).
+  The repost needs a different first line from the original.
+- Set `reposted` to the date and the new clip_id in `banger-bank.json`.
+
+## Guest clip packs (`clip-packs.json`)
+When a guest in `guests.json` has a `release_date` of today or tomorrow, and `clip-packs.json` has no pack for them yet:
+- Pick that episode's 5 best clips (same rules as above), export each with `opusclip_export_clip` (poll until ready) and write a ready-to-post caption for each.
+- Add `{guest, date, clips: [{clip_id, export_url, caption}]}` to `clip-packs.json`.
+- In the summary, give Tim the 5 download links and captions, and a short WhatsApp message in his voice he can forward to the guest.
+  It should ask the guest to post a clip on release day, tag @juststartpodcastc and link juststartpodcast.com/guests/<slug>?utm_source=guest&utm_medium=referral&utm_campaign=episode.
+  Tim sends it himself; never contact a guest directly.
+
+## Log and report
+- Append every queued post to `clips-log.json`: `{date, publish_at, platform, project_id, clip_id, caption, series?, repost?}`. Commit "Clips: <date>" and push.
+- Finish with a short summary for Tim's phone:
+  1. ONE line first: "Tap to approve tomorrow's N clips: <approval_url>".
+  2. Then one line per post: time, account, guest and the hook.
+  3. Any clip pack (links, captions, forward message).
+  4. Anything skipped, and why.
+If OpusClip can't be reached, queue nothing and say so.

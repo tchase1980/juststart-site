@@ -43,6 +43,13 @@ Opus returns an `approval_url` for each post. Nothing goes out until Tim approve
 - **Instagram Reel (@timchasetc):** account `6b169c46a928f653ba4e7651`, sub-account `17841425331400998`. If `opusclip_list_social_accounts` still lists it, call `opusclip_create_post_task` with the clip, mediaType `reel`, and a caption: one hook line from the clip, two short sentences of context, "Full story at juststartpodcast.com (link in bio)" (the bio link is already tracked, see TRACKING.md), then 5 to 8 relevant hashtags. If Instagram isn't connected, skip this and say so in the summary.
 - **LinkedIn (Tim's personal profile):** account `6b16955117be56e6fa403d0c`, sub-account `urn:li:person:XylIkxZzas`. Call `opusclip_create_post_task` with the clip. Write the text in Tim's voice as a founder (host of Just Start, founder of Striver): one strong opening line, 3 to 5 short lines on the lesson for founders and leaders, then "Full article: <article URL>?utm_source=linkedin&utm_medium=social&utm_campaign=winner" (see TRACKING.md). No hashtag walls: 3 hashtags at most. Put the title in `title` and the full post in `description`. Never post to the Striver, TruChallenge or Equip Recruitment pages.
 
+## 5b. Banger bank
+
+From the TikTok view data, every @juststartpodcastc video with at least 2x typical views (the median from step 2) that was posted at least 7 days ago,
+and isn't already in `banger-bank.json`, gets added there: `{tiktok_url, views, typical_views, posted (YYYY-MM-DD, approximate is fine), project_id, clip_id, reposted: ""}`.
+Match project and clip with step 3's method; if it can't be matched, still add it with project_id and clip_id null.
+The clip engine (CLIPS.md) reposts these after 90 days.
+
 ## 6. Log and report
 
 - Append `{date, tiktok_url, views, typical_views, project_id, clip_id, article_slug}` to `winners.json`, commit and push.
