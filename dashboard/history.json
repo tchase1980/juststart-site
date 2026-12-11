@@ -458,6 +458,163 @@
      "url": "https://open.spotify.com/show/6KuK6Qsa3idxbPaNCnTeIT"
     }
    ]
+  },
+  {
+   "date": "2026-12-11",
+   "accounts": [
+    {
+     "key": "tt-striver.football",
+     "group": "Striver",
+     "platform": "TikTok",
+     "handle": "@striver.football",
+     "url": "https://www.tiktok.com/@striver.football",
+     "followers": 2923,
+     "likes": 21400,
+     "posts": 259,
+     "views": 422901
+    },
+    {
+     "key": "ig-striver_app",
+     "group": "Striver",
+     "platform": "Instagram",
+     "handle": "@striver_app",
+     "url": "https://www.instagram.com/striver_app/",
+     "followers": 7346,
+     "posts": 1634,
+     "views": 8746049,
+     "views_since": "2026-12-09"
+    },
+    {
+     "key": "li-striver",
+     "group": "Striver",
+     "platform": "LinkedIn",
+     "handle": "Striver (page)",
+     "url": "https://www.linkedin.com/company/strivermadeforfans/",
+     "followers": 502
+    },
+    {
+     "key": "yt-strivertv",
+     "group": "Striver",
+     "platform": "YouTube",
+     "handle": "@strivertv",
+     "url": "https://www.youtube.com/@strivertv",
+     "followers": 570,
+     "posts": 105,
+     "views": 143617
+    },
+    {
+     "key": "tt-striveaid.official",
+     "group": "Striver",
+     "platform": "TikTok",
+     "handle": "@striveaid.official",
+     "url": "https://www.tiktok.com/@striveaid.official",
+     "followers": 32,
+     "likes": 2288,
+     "posts": 45,
+     "views": 34626
+    },
+    {
+     "key": "tt-timchasestriver",
+     "group": "Tim",
+     "platform": "TikTok",
+     "handle": "@timchasestriver",
+     "url": "https://www.tiktok.com/@timchasestriver",
+     "followers": 1106,
+     "likes": 13300,
+     "posts": 127,
+     "views": 976182
+    },
+    {
+     "key": "tt-foundermotivation",
+     "group": "Tim",
+     "platform": "TikTok",
+     "handle": "@foundermotivation",
+     "url": "https://www.tiktok.com/@foundermotivation",
+     "followers": 18,
+     "likes": 535,
+     "posts": 107,
+     "views": 49433
+    },
+    {
+     "key": "tt-timchaseclips",
+     "group": "Tim",
+     "platform": "TikTok",
+     "handle": "@timchaseclips",
+     "url": "https://www.tiktok.com/@timchaseclips",
+     "followers": 18,
+     "likes": 509,
+     "posts": 66,
+     "views": 28272
+    },
+    {
+     "key": "ig-timchasetc",
+     "group": "Tim",
+     "platform": "Instagram",
+     "handle": "@timchasetc",
+     "url": "https://www.instagram.com/timchasetc/",
+     "followers": 1232,
+     "posts": 280,
+     "views": 356866,
+     "views_since": "2026-12-09"
+    },
+    {
+     "key": "li-timchase",
+     "group": "Tim",
+     "platform": "LinkedIn",
+     "handle": "Tim Chase",
+     "url": "https://www.linkedin.com/in/timchase/",
+     "followers": 5341
+    },
+    {
+     "key": "yt-tcchase",
+     "group": "Tim",
+     "platform": "YouTube",
+     "handle": "@TCChase",
+     "url": "https://www.youtube.com/@TCChase",
+     "followers": 31,
+     "posts": 178,
+     "views": 81260
+    },
+    {
+     "key": "ig-itseleanorhall",
+     "group": "Eleanor",
+     "platform": "Instagram",
+     "handle": "@itseleanorhall",
+     "url": "https://www.instagram.com/itseleanorhall/",
+     "followers": 132,
+     "posts": 22,
+     "views": 9073
+    },
+    {
+     "key": "tt-itseleanorhall",
+     "group": "Eleanor",
+     "platform": "TikTok",
+     "handle": "@itseleanorhall",
+     "url": "https://www.tiktok.com/@itseleanorhall",
+     "followers": 33,
+     "likes": 206,
+     "posts": 22,
+     "views": 7174
+    },
+    {
+     "key": "tt-juststartpodcastc",
+     "group": "Just Start",
+     "platform": "TikTok",
+     "handle": "@juststartpodcastc",
+     "url": "https://www.tiktok.com/@juststartpodcastc",
+     "followers": 18,
+     "likes": 667,
+     "posts": 102,
+     "views": 65070
+    },
+    {
+     "key": "sp-juststart",
+     "group": "Just Start",
+     "platform": "Spotify",
+     "handle": "Podcast downloads",
+     "url": "https://open.spotify.com/show/6KuK6Qsa3idxbPaNCnTeIT"
+    }
+   ]
   }
  ]
 }
