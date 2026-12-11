@@ -2,7 +2,8 @@
 
 `stats.json` holds video and view counts for Tim's and Eleanor's channels.
 `tools/build_site.py` turns it into the stat cells between `<!-- STATS:REACH -->`
-and `<!-- STATS:NOTE -->` on index.html and partner.html.
+and `<!-- STATS:NOTE -->` on index.html, partner.html and media-kit.html, plus the
+per-platform tiles between `<!-- STATS:PLATFORMS -->` markers (partner.html, media-kit.html).
 
 Daily flow:
 1. "Just Start reach: collect" (runs on Tim's computer, Chrome) scrolls each
