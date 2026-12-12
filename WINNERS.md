@@ -41,7 +41,16 @@ Read ARTICLES.md as well: the article part follows it.
 Opus returns an `approval_url` for each post. Nothing goes out until Tim approves it in the OpusClip app.
 
 - **Instagram Reel (@timchasetc):** account `6b169c46a928f653ba4e7651`, sub-account `17841425331400998`. If `opusclip_list_social_accounts` still lists it, call `opusclip_create_post_task` with the clip, mediaType `reel`, and a caption: one hook line from the clip, two short sentences of context, "Full story at juststartpodcast.com (link in bio)" (the bio link is already tracked, see TRACKING.md), then 5 to 8 relevant hashtags. If Instagram isn't connected, skip this and say so in the summary.
-- **LinkedIn (Tim's personal profile):** account `6b16955117be56e6fa403d0c`, sub-account `urn:li:person:XylIkxZzas`. Call `opusclip_create_post_task` with the clip. Write the text in Tim's voice as a founder (host of Just Start, founder of Striver): one strong opening line, 3 to 5 short lines on the lesson for founders and leaders, then "Full article: <article URL>?utm_source=linkedin&utm_medium=social&utm_campaign=winner" (see TRACKING.md). No hashtag walls: 3 hashtags at most. Put the title in `title` and the full post in `description`. Never post to the Striver, TruChallenge or Equip Recruitment pages.
+- **LinkedIn (Tim's personal profile), only when the LinkedIn rules below allow it:** account `6b16955117be56e6fa403d0c`, sub-account `urn:li:person:XylIkxZzas`. Queue it with `opusclip_schedule_publish` (see the rules for day and time) using the winner if its ratio is 2.0+, otherwise the best 2.0+ clip from `clip-performance.json` not yet on LinkedIn (the article link then points to that clip's article if it has one, or the guest page). Write the text in Tim's voice as a founder (host of Just Start, founder of Striver): one strong opening line, 3 to 5 short lines on the lesson for founders and leaders, then "Full article: <article URL>?utm_source=linkedin&utm_medium=social&utm_campaign=winner" (see TRACKING.md). No hashtag walls: 3 hashtags at most. Put the title in `title` and the full post in `description`. Never post to the Striver, TruChallenge or Equip Recruitment pages.
+
+## LinkedIn rules (Tim, 12 Dec 2026): these apply to every task that posts to Tim's personal LinkedIn (winner, news watch, newsletter)
+- **Days:** Tuesday, Wednesday and Thursday only (UK time), one post a day at most, so never more than 3 a week (Tim's ceiling is 4).
+  Tuesday belongs to The Fan Line (NEWSLETTER.md); Wednesday and Thursday are for clips.
+- **Only clips that performed really well:** TikTok views at least 2x typical (`ratio` 2.0+ in `clip-performance.json`, or in `banger-bank.json`).
+  If no clip clears that bar, post nothing on LinkedIn: an empty slot is fine. Never a clip that has already been on LinkedIn.
+- **Check first:** call `opusclip_list_scheduled_posts` with startAt/endAt covering this Monday to Sunday and count the LINKEDIN posts (posted and scheduled).
+  If the target day already has one, use the next free allowed day this week or next; if none is free, skip LinkedIn and say so.
+- **Timing:** schedule with `opusclip_schedule_publish` (publishAt 08:30 UK on the chosen Tue/Wed/Thu), so a clip found on a Friday or weekend waits for midweek.
 
 ## 5b. Banger bank
 
@@ -64,6 +73,6 @@ Overwrite the numbers each day (views keep growing). Commit it with the rest of 
 - Finish with a short summary for Tim:
   1. The winning clip, its views and typical views.
   2. The article link.
-  3. The approval links for the Instagram Reel and LinkedIn post.
+  3. The approval links for the Instagram Reel and, if one was queued, the LinkedIn post with its day (or one line saying why LinkedIn was skipped).
   4. A short message Tim can forward to the guest (WhatsApp or DM, 2 to 3 friendly lines in Tim's voice) with the article link + `?utm_source=guest&utm_medium=referral&utm_campaign=winner`, asking them to share it or link to it from their own site or socials. Tim sends it himself; never contact a guest directly.
   5. Ready-to-use Instagram Story text: 2 short lines plus "Read the full story" for a link sticker pointing to the article URL + `?utm_source=instagram&utm_medium=story&utm_campaign=winner`.

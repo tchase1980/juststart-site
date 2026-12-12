@@ -83,7 +83,7 @@ The six episodes have ~245 clips. Audit on 12 Dec 2026: 44 had never been posted
 while TikTok and YouTube are nearly fully used or booked (a daily 14:00 post of one clip to @juststartpodcastc, @timchaseclips, @foundermotivation
 and YouTube already runs to the end of April 2027). Counted per channel, there is still plenty: on 12 Dec 2026, usable clips (25s+) not yet posted
 or booked were about 39 for @juststartpodcastc, 100 each for @timchaseclips and @foundermotivation, 85 for YouTube Shorts, 220 for @timchasetc, 213 for @just.startpod
-and 221 for LinkedIn. Every clip should reach every channel it suits before anything is repeated. For each slot, pick in this order:
+and 221 for LinkedIn. Every clip should reach every channel it suits before anything is repeated (LinkedIn excepted: it only takes proven clips, Tue to Thu, see WINNERS.md). For each slot, pick in this order:
 1. **Never posted anywhere** (and passes every safety rule): these go first, best score first.
 2. **Proven elsewhere, new to this account:** clips with `ratio` of 1.5 or more in `clip-performance.json` (TikTok views against typical), best ratio first.
    This is the main source for @just.startpod, the @timchasetc cross-post and YouTube Shorts.
