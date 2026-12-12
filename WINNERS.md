@@ -50,6 +50,14 @@ and isn't already in `banger-bank.json`, gets added there: `{tiktok_url, views, 
 Match project and clip with step 3's method; if it can't be matched, still add it with project_id and clip_id null.
 The clip engine (CLIPS.md) reposts these after 90 days.
 
+## 5c. Clip performance (every video, every day)
+
+The clip engine uses this to decide which of the ~245 library clips deserve more outings (Instagram, LinkedIn, Shorts, reposts) and which to retire.
+For EVERY @juststartpodcastc video in the view data that was posted at least 2 days ago, update `clip-performance.json`:
+`clips[<clip_id>] = {project_id, tiktok_url, views, typical_views, ratio (views / typical_views, 2 decimals), checked (today)}`.
+Match clip_id with step 3's method (the `post_url` in `opusclip_list_scheduled_posts`; one call with a wide date window covers them all). Skip videos that can't be matched.
+Overwrite the numbers each day (views keep growing). Commit it with the rest of this run.
+
 ## 6. Log and report
 
 - Append `{date, tiktok_url, views, typical_views, project_id, clip_id, article_slug}` to `winners.json`, commit and push.

@@ -1,0 +1,61 @@
+{
+  "_note": "TikTok performance of each library clip on @juststartpodcastc, updated daily by the winner task (WINNERS.md 5c). ratio = views / typical views. Used by the clip engine (CLIPS.md 'Using the whole library').",
+  "clips": {
+    "zJxVNjs2AC": {
+      "project_id": "P3091609OaIp",
+      "tiktok_url": null,
+      "views": 6722,
+      "typical_views": 569,
+      "ratio": 11.81,
+      "checked": "2026-12-12"
+    },
+    "oAh21o58by": {
+      "project_id": "P3091609OaIp",
+      "tiktok_url": "https://www.tiktok.com/@juststartpodcastc/video/7689069671353519393",
+      "views": 2608,
+      "typical_views": 582,
+      "ratio": 4.48,
+      "checked": "2026-12-12"
+    },
+    "kPjtyv9tfH": {
+      "project_id": "P3091609OaIp",
+      "tiktok_url": "https://www.tiktok.com/@juststartpodcastc/video/7687214256118304033",
+      "views": 2459,
+      "typical_views": 569,
+      "ratio": 4.32,
+      "checked": "2026-12-12"
+    },
+    "0OK5SHvuCS": {
+      "project_id": "P3091617IRZg",
+      "tiktok_url": "https://www.tiktok.com/@juststartpodcastc/video/7703945778355637537",
+      "views": 1806,
+      "typical_views": 569,
+      "ratio": 3.17,
+      "checked": "2026-12-12"
+    },
+    "Qmkfvvg3dI": {
+      "project_id": "P3091617IRZg",
+      "tiktok_url": "https://www.tiktok.com/@juststartpodcastc/video/7705057212674084128",
+      "views": 714,
+      "typical_views": 568,
+      "ratio": 1.26,
+      "checked": "2026-12-12"
+    },
+    "5xSugOQYoL": {
+      "project_id": "P3091617J3A8",
+      "tiktok_url": "https://www.tiktok.com/@juststartpodcastc/video/7708026966699511072",
+      "views": 690,
+      "typical_views": 569,
+      "ratio": 1.21,
+      "checked": "2026-12-12"
+    },
+    "phpWKVZKEU": {
+      "project_id": "P3091617Bt0O",
+      "tiktok_url": "https://www.tiktok.com/@juststartpodcastc/video/7714333886435708199",
+      "views": 641,
+      "typical_views": 564,
+      "ratio": 1.14,
+      "checked": "2026-12-12"
+    }
+  }
+}

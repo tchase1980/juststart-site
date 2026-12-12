@@ -44,7 +44,7 @@ Use only the podcast projects listed in ARTICLES.md. For each slot, choose the b
   have only been on @juststartpodcastc, so all of them are available for Shorts.
   Also skip any clip posted to the same platform in the last 14 days, so the same moment never appears twice in a fortnight on one account.
 - 25 to 90 seconds long, and clearly the guest speaking (read it with `opusclip_describe_clip`; skip clips that are mostly Tim asking a question).
-- Prefer higher score, and clips Tim hearted (`favorited: true` in `opusclip_list_clips`).
+- Prefer higher score, and clips Tim hearted (`favorited: true` in `opusclip_list_clips`). See "Using the whole library" below for the order to pick in.
 - Mix the guests: never two clips from the same guest back to back on one account, at most 2 a day per guest (launch week excepted), and spread each guest across the week.
 - **Signature question series:** any clip where the guest answers "What does that phrase just start mean to you?" (search clip transcripts
   for "just start mean") gets priority and the caption opens "What does Just Start mean to <guest first name>?". Log it in `clips-log.json` with `"series": "just-start-means"`.
@@ -73,6 +73,24 @@ When a guest in `guests.json` has a `release_date` inside the window, and `clip-
 - In the summary, give Tim the 5 download links and captions, and a short WhatsApp message in his voice he can forward to the guest.
   It should ask the guest to post a clip on release day, tag @juststartpodcastc and link juststartpodcast.com/guests/<slug>?utm_source=guest&utm_medium=referral&utm_campaign=episode.
   Tim sends it himself; never contact a guest directly.
+
+## Using the whole library (Tim, 12 Dec 2026: "we have 200+ clips, make sure we use them as best we can")
+The six episodes have ~245 clips. Audit on 12 Dec 2026: 44 had never been posted anywhere, 196 had never been on Instagram, 221 never on LinkedIn,
+while TikTok and YouTube are nearly fully used or booked (a daily 14:00 post of one clip to @juststartpodcastc, @timchaseclips, @foundermotivation
+and YouTube already runs to the end of April 2027). So the value left is on Instagram and in re-using what has proven itself. For each slot, pick in this order:
+1. **Never posted anywhere** (and passes every safety rule): these go first, best score first.
+2. **Proven elsewhere, new to this account:** clips with `ratio` of 1.5 or more in `clip-performance.json` (TikTok views against typical), best ratio first.
+   This is the main source for @just.startpod, the @timchasetc cross-post and YouTube Shorts.
+3. **Untested, new to this account:** by OpusClip score.
+4. **Recycle a proven clip** on an account it has already been on, only if: ratio 1.5+, last on that account 60+ days ago, re-edited with a new opening
+   (`opusclip_duplicate_clip` + `opusclip_edit_clip_auto_headline`) and a caption whose first line differs. Log `"repost": true`. (Banger-bank 2x clips also follow the banger-bank rules above.)
+5. **Never** reuse a clip with ratio under 0.7 (it was tested and didn't land) unless the account it goes to has never had it and it scores 95+.
+If no clip qualifies for a slot, leave it empty rather than post a weak repeat, and say so.
+- Never put the same clip on two TikTok accounts within 7 days of each other (TikTok treats it as duplicate content and the copies compete).
+  The existing 14:00 batch does this; count those posts but don't add more like them.
+- Clips under 25 seconds (16 of them) are not for the feed: list the best 3 in the summary as Instagram Story teasers Tim can post by hand.
+- Summary line (always): "Library: N clips never posted, N new to Instagram, N new to @juststartpodcastc. Fresh TikTok clips run out around <date>."
+  When fresh TikTok clips will run out within 4 weeks, say plainly that new episodes are needed to keep 3 a day.
 
 ## Log and report
 - Append every queued post to `clips-log.json`: `{date, publish_at, platform, project_id, clip_id, caption, series?, repost?}`. Commit "Clips: <date>" and push.
