@@ -10,6 +10,7 @@ Accounts (from `opusclip_list_social_accounts`):
 - Instagram @timchasetc (Reels): `6b169c46a928f653ba4e7651`, subAccountId `17841425331400998`, mediaType `reel`
 - TikTok @timchaseclips: `6aaa78a9a8b96806f6b583c3`
 - TikTok @foundermotivation: `6aaa61da168b51ac2aa6b360`
+- Instagram @just.startpod (the podcast's own Instagram, added 12 Dec 2026): `6b1c44184b47b7f71721e224`, subAccountId `17841461533020408`, mediaType `reel`
 Tim asked (11 Dec 2026) to use every channel for podcast clips. Never post to @timchasestriver or StriveAid from this task, and leave LinkedIn
 to the daily winner task (it already posts there every day).
 
@@ -23,7 +24,15 @@ If OpusClip refuses a multi-clip call (some workspaces allow one clip per call),
 - Daily cross-post: 1 clip a day at 18:30 UK time, posted to Instagram @timchasetc (Reel), @timchaseclips and @foundermotivation together.
   Use a clip that none of those three accounts has had (Instagram and the two TikToks), and that isn't on @juststartpodcastc that week.
   The daily winner task also posts a Reel most days, so keep this to one a day.
-- Posts already scheduled count towards the target. Check `opusclip_list_scheduled_posts` for the whole window (startAt/endAt) and only add enough to reach 3 + 2 each day.
+- Instagram @just.startpod: 2 Reels a day at 12:30 and 19:30 UK time (the podcast's main Instagram, run like a big-show clips page: every day, the guest's
+  best line first). Rules on top of "Picking clips" below:
+  - Never a clip that has been on ANY Instagram account (@timchasetc included) or is booked for @timchasetc in the window, so the two pages never show the same moment.
+  - Proven first: favour clips that beat typical views on TikTok (`banger-bank.json`, `winners.json`) before untested ones.
+  - One of the two Reels each day should be football (Aliadière, Samu Mura, or any football story), the other founder or mindset, so the page serves both audiences.
+  - `opusclip_list_scheduled_posts` can't tell the two Instagram accounts apart, so count @just.startpod's existing posts from `clips-log.json` (account `@just.startpod`).
+  - Caption: the guest's line in quotes, one sentence on who they are and the moment, "Full episode on YouTube, link in bio." (launch week: "Full episode on YouTube now, link in bio."),
+    then 5–7 hashtags including #juststartpodcast. Add "Follow for a new Just Start moment every day." to at most one post a day.
+- Posts already scheduled count towards the target. Check `opusclip_list_scheduled_posts` for the whole window (startAt/endAt) and only add enough to reach 3 TikToks + 2 Shorts + 2 @just.startpod Reels each day.
   Keep 2 hours between any two posts on one account; move a slot if it clashes.
 - **Aliadière launch week (17–24 Dec 2026):** at least 2 of the 3 TikToks and 1 of the 2 Shorts come from the Aliadière project (P3091609OaIp).
   Each caption ends with "Full episode on YouTube now". From 17 Dec, the Shorts description also links juststartpodcast.com/guests/jeremie-aliadiere.

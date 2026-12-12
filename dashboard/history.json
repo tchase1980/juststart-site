@@ -770,6 +770,13 @@
      "platform": "Spotify",
      "handle": "Podcast downloads",
      "url": "https://open.spotify.com/show/6KuK6Qsa3idxbPaNCnTeIT"
+    },
+    {
+     "key": "ig-just.startpod",
+     "group": "Just Start",
+     "platform": "Instagram",
+     "handle": "@just.startpod",
+     "url": "https://www.instagram.com/just.startpod/"
     }
    ]
   }
