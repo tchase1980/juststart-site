@@ -5,11 +5,11 @@ Unlisted: noindex, not in the sitemap, disallowed in robots.txt. Anyone with the
 
 Data: `dashboard/history.json` (one snapshot per day). Page: built by `tools/build_dashboard.py` (run by `tools/build_site.py`).
 
-Daily flow (every morning, Tim's laptop is on from about 9:30):
-1. "Daily socials: collect" (Tim's computer, Chrome, 9:36) reads every account and fires "Daily socials: publish" with
+Daily flow (every day around lunchtime, UK time; needs Tim's computer on with Chrome open):
+1. "Daily socials: collect" (Tim's computer, Chrome, 12:36 UK time) reads every account and fires "Daily socials: publish" with
    a JSON message: {"reach": {...handle: [videos, views]...}, "dashboard": {...account key: {followers, likes, posts, views, downloads}...}}.
 2. "Daily socials: publish" (cloud) runs `python3 tools/update_stats.py '<reach>'`, `python3 tools/update_dashboard.py '<dashboard>'`,
-   `python3 tools/build_site.py`, commits "Daily socials update" and pushes. Its summary (sent to Tim's phone about 10am) gives the
+   `python3 tools/build_site.py`, commits "Daily socials update" and pushes. Its summary (sent to Tim's phone shortly after collection, usually before 1pm) gives the
    headline numbers and changes and the dashboard link.
 
 Account keys and where to read them (all in history.json):
