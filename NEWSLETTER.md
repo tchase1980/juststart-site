@@ -33,11 +33,11 @@ Length target: 600 to 900 words of body copy.
 ## 3. Publish
 Run `python3 tools/build_site.py` (it builds the web issue, the email version `newsletter/email/<date>.html`, the archive page and the sitemap). Commit "The Fan Line #<n>" and push to main.
 
-## 4. LinkedIn (needs Tim's approval)
-Tim's LinkedIn rule (12 Dec 2026): posts go out only Tuesday to Thursday, one a day, and only clips that performed really well. The newsletter's post takes the following Tuesday. Pick a Just Start clip that fits this week's theme from the OpusClip projects listed in ARTICLES.md, with TikTok views at least 2x typical (`ratio` 2.0+ in `clip-performance.json` or listed in `banger-bank.json`), never one already on LinkedIn (check `opusclip_list_scheduled_posts`). If none fits, skip the LinkedIn post and say so. Queue it with `opusclip_schedule_publish`, publishAt next Tuesday 08:30 UK (if Tuesday already has a LinkedIn post, skip), on Tim's personal LinkedIn (account `6b16955117be56e6fa403d0c`, sub-account `urn:li:person:XylIkxZzas`), with a short `title` and the `linkedin` text as `description`. Never post to the Striver, TruChallenge or Equip pages. Never approve anything yourself.
+## 4. LinkedIn
+No clip and nothing queued in OpusClip (Tim, 12 Dec 2026: LinkedIn clips stopped). The issue's `linkedin` text is posted with the web issue link on the following Tuesday by the computer task "LinkedIn: share Just Start articles" (see LINKEDIN.md).
 
 ## 5. Email (needs Tim's approval)
 The computer task "Fan Line: Kit draft" opens Kit in Tim's Chrome later on Friday morning, creates a broadcast draft from `https://juststartpodcast.com/newsletter/email/<date>.html` with the `subject` and `preview`, and leaves it unsent for Tim to review and send.
 
 ## 6. Log
-Append `{date, number, title, linkedin_approval_url}` to `newsletter/log.json`, commit and push.
+Append `{date, number, title}` to `newsletter/log.json`, commit and push.

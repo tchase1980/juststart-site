@@ -1,7 +1,7 @@
 # Daily TikTok winner: how it works
 
 Every morning, find the best-performing Just Start clip on TikTok that hasn't been promoted yet and promote it:
-a new website article, an Instagram Reel, a LinkedIn post, and Instagram Story text for Tim.
+a new website article, an Instagram Reel, and Instagram Story text for Tim. (LinkedIn no longer gets clips: the article is shared there by the LinkedIn articles task, see LINKEDIN.md.)
 This is the site's one article a day (it replaced the old daily article task in December 2026).
 Read ARTICLES.md as well: the article part follows it.
 
@@ -23,7 +23,7 @@ Read ARTICLES.md as well: the article part follows it.
   - at most 2 articles for one guest in any 7 days;
   - never a clip whose story an existing article already tells: compare the clip transcript with each article's `topics` and title. Two articles can feature the same person (Arsène Wenger, say) only if they tell clearly different stories.
   If every candidate breaks a rule, relax them in this order: first the 7-day limit, then the yesterday rule. Never relax the repeated-story rule.
-  Say in the summary if a higher-viewed clip was skipped, and why. The Instagram and LinkedIn posts follow the winner, so they rotate too.
+  Say in the summary if a higher-viewed clip was skipped, and why. The Instagram post follows the winner, so they rotate too.
 - If no candidate can be matched to a podcast clip in step 3, try the next one. Only stop (and report the top 3) if none can be matched.
 
 ## 3. Match it to the OpusClip clip
@@ -41,16 +41,7 @@ Read ARTICLES.md as well: the article part follows it.
 Opus returns an `approval_url` for each post. Nothing goes out until Tim approves it in the OpusClip app.
 
 - **Instagram Reel (@timchasetc):** account `6b169c46a928f653ba4e7651`, sub-account `17841425331400998`. If `opusclip_list_social_accounts` still lists it, call `opusclip_create_post_task` with the clip, mediaType `reel`, and a caption: one hook line from the clip, two short sentences of context, "Full story at juststartpodcast.com (link in bio)" (the bio link is already tracked, see TRACKING.md), then 5 to 8 relevant hashtags. If Instagram isn't connected, skip this and say so in the summary.
-- **LinkedIn (Tim's personal profile), only when the LinkedIn rules below allow it:** account `6b16955117be56e6fa403d0c`, sub-account `urn:li:person:XylIkxZzas`. Queue it with `opusclip_schedule_publish` (see the rules for day and time) using the winner if its ratio is 2.0+, otherwise the best 2.0+ clip from `clip-performance.json` not yet on LinkedIn (the article link then points to that clip's article if it has one, or the guest page). Write the text in Tim's voice as a founder (host of Just Start, founder of Striver): one strong opening line, 3 to 5 short lines on the lesson for founders and leaders, then "Full article: <article URL>?utm_source=linkedin&utm_medium=social&utm_campaign=winner" (see TRACKING.md). No hashtag walls: 3 hashtags at most. Put the title in `title` and the full post in `description`. Never post to the Striver, TruChallenge or Equip Recruitment pages.
-
-## LinkedIn rules (Tim, 12 Dec 2026): these apply to every task that posts to Tim's personal LinkedIn (winner, news watch, newsletter)
-- **Days:** Tuesday, Wednesday and Thursday only (UK time), one post a day at most, so never more than 3 a week (Tim's ceiling is 4).
-  Tuesday belongs to The Fan Line (NEWSLETTER.md); Wednesday and Thursday are for clips.
-- **Only clips that performed really well:** TikTok views at least 2x typical (`ratio` 2.0+ in `clip-performance.json`, or in `banger-bank.json`).
-  If no clip clears that bar, post nothing on LinkedIn: an empty slot is fine. Never a clip that has already been on LinkedIn.
-- **Check first:** call `opusclip_list_scheduled_posts` with startAt/endAt covering this Monday to Sunday and count the LINKEDIN posts (posted and scheduled).
-  If the target day already has one, use the next free allowed day this week or next; if none is free, skip LinkedIn and say so.
-- **Timing:** schedule with `opusclip_schedule_publish` (publishAt 08:30 UK on the chosen Tue/Wed/Thu), so a clip found on a Friday or weekend waits for midweek.
+- **LinkedIn: no clips (Tim, 12 Dec 2026).** Never queue anything to LinkedIn from this task. The new article is shared on Tim's LinkedIn as a link post by the computer task "LinkedIn: share Just Start articles" (see LINKEDIN.md).
 
 ## 5b. Banger bank
 
@@ -73,6 +64,6 @@ Overwrite the numbers each day (views keep growing). Commit it with the rest of 
 - Finish with a short summary for Tim:
   1. The winning clip, its views and typical views.
   2. The article link.
-  3. The approval links for the Instagram Reel and, if one was queued, the LinkedIn post with its day (or one line saying why LinkedIn was skipped).
+  3. The approval link for the Instagram Reel.
   4. A short message Tim can forward to the guest (WhatsApp or DM, 2 to 3 friendly lines in Tim's voice) with the article link + `?utm_source=guest&utm_medium=referral&utm_campaign=winner`, asking them to share it or link to it from their own site or socials. Tim sends it himself; never contact a guest directly.
   5. Ready-to-use Instagram Story text: 2 short lines plus "Read the full story" for a link sticker pointing to the article URL + `?utm_source=instagram&utm_medium=story&utm_campaign=winner`.

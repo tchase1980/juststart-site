@@ -11,8 +11,8 @@ Accounts (from `opusclip_list_social_accounts`):
 - TikTok @timchaseclips: `6aaa78a9a8b96806f6b583c3`
 - TikTok @foundermotivation: `6aaa61da168b51ac2aa6b360`
 - Instagram @just.startpod (the podcast's own Instagram, added 12 Dec 2026): `6b1c44184b47b7f71721e224`, subAccountId `17841461533020408`, mediaType `reel`
-Tim asked (11 Dec 2026) to use every channel for podcast clips. Never post to @timchasestriver or StriveAid from this task, and leave LinkedIn
-to the daily winner task (it already posts there every day).
+Tim asked (11 Dec 2026) to use every channel for podcast clips. Never post to @timchasestriver or StriveAid from this task, and never post clips to LinkedIn
+(Tim, 12 Dec 2026: LinkedIn gets articles only, see LINKEDIN.md).
 
 Tim chose automatic posting, approved once a week. The OpusClip connector can't post without the app's confirmation, so every post in the window
 goes in ONE `opusclip_publish_or_schedule_multiple_posts` call (up to 100 posts). Tim confirms the whole week with one tap.
@@ -83,7 +83,7 @@ The six episodes have ~245 clips. Audit on 12 Dec 2026: 44 had never been posted
 while TikTok and YouTube are nearly fully used or booked (a daily 14:00 post of one clip to @juststartpodcastc, @timchaseclips, @foundermotivation
 and YouTube already runs to the end of April 2027). Counted per channel, there is still plenty: on 12 Dec 2026, usable clips (25s+) not yet posted
 or booked were about 39 for @juststartpodcastc, 100 each for @timchaseclips and @foundermotivation, 85 for YouTube Shorts, 220 for @timchasetc, 213 for @just.startpod
-and 221 for LinkedIn. Every clip should reach every channel it suits before anything is repeated (LinkedIn excepted: it only takes proven clips, Tue to Thu, see WINNERS.md). For each slot, pick in this order:
+and 221 for LinkedIn. Every clip should reach every channel it suits before anything is repeated (LinkedIn excepted: no clips go there at all, see LINKEDIN.md). For each slot, pick in this order:
 1. **Never posted anywhere** (and passes every safety rule): these go first, best score first.
 2. **Proven elsewhere, new to this account:** clips with `ratio` of 1.5 or more in `clip-performance.json` (TikTok views against typical), best ratio first.
    This is the main source for @just.startpod, the @timchasetc cross-post and YouTube Shorts.
