@@ -24,6 +24,10 @@ If OpusClip refuses a multi-clip call (some workspaces allow one clip per call),
 - Daily cross-post: 1 clip a day at 18:30 UK time, posted to Instagram @timchasetc (Reel), @timchaseclips and @foundermotivation together.
   Use a clip that none of those three accounts has had (Instagram and the two TikToks), and that isn't on @juststartpodcastc that week.
   The daily winner task also posts a Reel most days, so keep this to one a day.
+- Extra per-account clips (Tim, 12 Dec 2026: reuse the library on every channel). Each of these is its OWN clip, not shared with another account that day:
+  - TikTok @timchaseclips: +1 a day at 10:00 UK. TikTok @foundermotivation: +1 a day at 21:30 UK (founder and mindset clips suit it best).
+  - A clip the account hasn't had, picked with "Using the whole library" below. Clips that did well on @juststartpodcastc are the first choice.
+  - Don't give @timchaseclips and @foundermotivation the same clip within 7 days of each other.
 - Instagram @just.startpod: 2 Reels a day at 12:30 and 19:30 UK time (the podcast's main Instagram, run like a big-show clips page: every day, the guest's
   best line first). Rules on top of "Picking clips" below:
   - Never a clip that has been on ANY Instagram account (@timchasetc included) or is booked for @timchasetc in the window, so the two pages never show the same moment.
@@ -77,7 +81,9 @@ When a guest in `guests.json` has a `release_date` inside the window, and `clip-
 ## Using the whole library (Tim, 12 Dec 2026: "we have 200+ clips, make sure we use them as best we can")
 The six episodes have ~245 clips. Audit on 12 Dec 2026: 44 had never been posted anywhere, 196 had never been on Instagram, 221 never on LinkedIn,
 while TikTok and YouTube are nearly fully used or booked (a daily 14:00 post of one clip to @juststartpodcastc, @timchaseclips, @foundermotivation
-and YouTube already runs to the end of April 2027). So the value left is on Instagram and in re-using what has proven itself. For each slot, pick in this order:
+and YouTube already runs to the end of April 2027). Counted per channel, there is still plenty: on 12 Dec 2026, usable clips (25s+) not yet posted
+or booked were about 39 for @juststartpodcastc, 100 each for @timchaseclips and @foundermotivation, 85 for YouTube Shorts, 220 for @timchasetc, 213 for @just.startpod
+and 221 for LinkedIn. Every clip should reach every channel it suits before anything is repeated. For each slot, pick in this order:
 1. **Never posted anywhere** (and passes every safety rule): these go first, best score first.
 2. **Proven elsewhere, new to this account:** clips with `ratio` of 1.5 or more in `clip-performance.json` (TikTok views against typical), best ratio first.
    This is the main source for @just.startpod, the @timchasetc cross-post and YouTube Shorts.
@@ -89,8 +95,8 @@ If no clip qualifies for a slot, leave it empty rather than post a weak repeat, 
 - Never put the same clip on two TikTok accounts within 7 days of each other (TikTok treats it as duplicate content and the copies compete).
   The existing 14:00 batch does this; count those posts but don't add more like them.
 - Clips under 25 seconds (16 of them) are not for the feed: list the best 3 in the summary as Instagram Story teasers Tim can post by hand.
-- Summary line (always): "Library: N clips never posted, N new to Instagram, N new to @juststartpodcastc. Fresh TikTok clips run out around <date>."
-  When fresh TikTok clips will run out within 4 weeks, say plainly that new episodes are needed to keep 3 a day.
+- Summary line (always): "Clips not yet used per channel: @juststartpodcastc N, @timchaseclips N, @foundermotivation N, Shorts N, @timchasetc N, @just.startpod N."
+  When any account will run out of fresh clips within 4 weeks at its current pace, name it and say so plainly (that account then moves to proven re-edits, step 4, or needs new episodes).
 
 ## Log and report
 - Append every queued post to `clips-log.json`: `{date, publish_at, platform, project_id, clip_id, caption, series?, repost?}`. Commit "Clips: <date>" and push.
