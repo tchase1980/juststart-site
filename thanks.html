@@ -33,10 +33,11 @@ gtag('config', 'G-BXKBD9HYJM');
     </a>
     <button class="nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav class="site-nav" id="site-nav" aria-label="Main">
-      <a href="episode-guide.html">Episodes</a>
-      <a href="articles.html">Articles</a>
-      <a href="about.html">About</a>
-      <a href="partners.html">Partners</a>
+      <a href="start/">Start here</a>
+      <a href="toolkit/">Free tools</a>
+      <a href="ask.html">Ask Tim</a>
+      <a href="stories.html">Founder stories</a>
+      <a href="episode-guide.html">Podcast</a>
       <a href="partner.html">Partner with us</a>
       <a class="btn flame" href="index.html#listen">Listen</a>
     </nav>
@@ -49,7 +50,8 @@ gtag('config', 'G-BXKBD9HYJM');
     <span class="eyebrow">Thank you</span>
     <h1 class="h-xl" id="thanks-title">We've got your message</h1>
     <p class="lede" id="thanks-text">Thanks for getting in touch. We'll reply by email soon.</p>
-    <script>if (/signup=newsletter/.test(location.search)) { document.getElementById('thanks-title').textContent = 'One last step: check your inbox'; document.getElementById('thanks-text').textContent = "We've sent you an email to confirm your subscription to The Fan Line. Click the button in it and you'll get the next issue on Friday."; }</script>
+    <script>if (/signup=newsletter/.test(location.search)) { document.getElementById('thanks-title').textContent = 'One last step: check your inbox'; document.getElementById('thanks-text').textContent = "We've sent you an email to confirm your subscription to The Fan Line. Click the button in it and you'll get the next issue on Friday."; }
+if (/form=ask/.test(location.search)) { document.getElementById('thanks-title').textContent = 'Question received'; document.getElementById('thanks-text').innerHTML = 'Thanks for asking. Tim reads every question. If yours is answered in a guide or on the podcast, we\'ll email you the link. In the meantime, <a href="start/">see if the guides already cover it</a>.'; }</script>
     <div class="btn-row"><a class="btn flame" href="articles.html">Read the latest stories</a><a class="btn ghost" href="index.html">Back to home</a></div>
   </div>
 </section>
@@ -62,7 +64,17 @@ gtag('config', 'G-BXKBD9HYJM');
         <img src="logo-mark.png" alt="" width="44" height="44">
         <span>Just Start<small>PODCAST</small></span>
       </a>
-      <p>Tim Chase and Eleanor Hall on starting things: business, football, family and the people they meet along the way.</p>
+      <p>The place to go if you're thinking of starting a business, or growing one you've already started. Free guides, tools and honest founder stories from Tim Chase and Eleanor Hall.</p>
+    </div>
+    <div>
+      <h4>Start a business</h4>
+      <ul>
+        <li><a href="start/">Start here</a></li>
+        <li><a href="guides/">All founder guides</a></li>
+        <li><a href="toolkit/">Free tools</a></li>
+        <li><a href="ask.html">Ask Tim</a></li>
+        <li><a href="stories.html">Founder stories</a></li>
+      </ul>
     </div>
     <div>
       <h4>Explore</h4>
@@ -70,8 +82,8 @@ gtag('config', 'G-BXKBD9HYJM');
         <li><a href="episode-guide.html">Episodes</a></li>
         <li><a href="articles.html">Articles</a></li>
         <li><a href="guests/">Guests</a></li>
-        <li><a href="about.html">About the show</a></li>
         <li><a href="newsletter/">The Fan Line newsletter</a></li>
+        <li><a href="about.html">About Tim and Eleanor</a></li>
         <li><a href="partners.html">Our partners</a></li>
         <li><a href="partner.html">Partner with us</a></li>
         <li><a href="editorial-standards.html">Editorial standards</a></li>

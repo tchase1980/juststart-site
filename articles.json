@@ -45,7 +45,11 @@
       ],
       "category": "Football",
       "summary": "Arriving at Arsenal alone at 16, the cold shoulder he overcame, and why Arsène Wenger deliberately threw him in the deep end.",
-      "read_minutes": 7
+      "read_minutes": 7,
+      "stages": [
+        "grow"
+      ],
+      "lesson": "Learning in the deep end"
     },
     {
       "date": "2025-04-09",
@@ -72,7 +76,13 @@
       "summary": "The founder of The Way of the Viking on loss, starting before he felt ready, and building a place where men actually talk.",
       "read_minutes": 7,
       "updated": "2026-12-07",
-      "youtube_id": "oRkeFtYPrnU"
+      "youtube_id": "oRkeFtYPrnU",
+      "stages": [
+        "idea",
+        "validate",
+        "first-customers"
+      ],
+      "lesson": "Starting before you're ready"
     },
     {
       "date": "2026-12-08",
@@ -98,7 +108,13 @@
       ],
       "category": "Football",
       "summary": "How a semi-pro footballer turned salesman became a FIFA agent, and why he signs only a few players he truly believes in.",
-      "read_minutes": 6
+      "read_minutes": 6,
+      "stages": [
+        "validate",
+        "first-customers",
+        "grow"
+      ],
+      "lesson": "Backing your own judgement"
     },
     {
       "date": "2026-12-08",
@@ -144,7 +160,8 @@
         "seven-year contract at 15",
         "grandparents moved to London with him",
         "driving his own career, not his parents"
-      ]
+      ],
+      "lesson": "Backing your own judgement"
     },
     {
       "date": "2026-12-09",
@@ -242,7 +259,13 @@
       "category": "Founders",
       "summary": "The LevelledUp founder on the cancer scare that made him go all in on his business, and why he still made a plan before leaving the bank.",
       "read_minutes": 6,
-      "winner": true
+      "winner": true,
+      "stages": [
+        "idea",
+        "set-up",
+        "funding"
+      ],
+      "lesson": "Starting before you're ready"
     },
     {
       "date": "2026-12-11",
@@ -300,7 +323,12 @@
         "things happen for us, not to us / victim mindset",
         "journey not destination, half marathon finish line",
         "enjoy the journey (Tim and Eleanor, a million users)"
-      ]
+      ],
+      "stages": [
+        "idea",
+        "grow"
+      ],
+      "lesson": "Failure, rejection and bouncing back"
     },
     {
       "date": "2026-12-13",
@@ -328,7 +356,11 @@
         "Cluedo banned, Pro Evolution friend drove home",
         "if you never lose you never learn to win",
         "StriveAid nearly didn't happen"
-      ]
+      ],
+      "stages": [
+        "grow"
+      ],
+      "lesson": "Failure, rejection and bouncing back"
     },
     {
       "date": "2026-12-13",

@@ -18,7 +18,8 @@ import datetime, html, json, os, re
 
 BASE = "https://juststartpodcast.com"
 CATS = ["Football", "Founders", "Mental fitness", "Fatherhood"]
-PAGES = ["index.html", "episode-guide.html", "articles.html", "about.html", "partners.html", "partner.html", "privacy.html", "editorial-standards.html", "media-kit.html", "thanks.html"]
+PAGES = ["index.html", "episode-guide.html", "articles.html", "about.html", "partners.html", "partner.html", "ask.html", "privacy.html", "editorial-standards.html", "media-kit.html", "thanks.html"]
+SUBDIRS = ("episodes/", "newsletter/", "news/", "guests/", "start/", "guides/", "toolkit/")
 
 def read(p): return open(p, encoding="utf-8").read()
 def write(p, s): open(p, "w", encoding="utf-8").write(s)
@@ -96,7 +97,13 @@ def main():
     nl_form = read("partials/newsletter-form.html").strip()
     data = json.load(open("articles.json", encoding="utf-8"))
     arts = sorted(data["articles"], key=lambda a: (a.get("updated") or a["date"]), reverse=True)
-    latest = arts[:5]
+    eps = [a for a in arts if a.get("section", "episodes") == "episodes"]
+    latest = ([a for a in eps if a.get("lesson")] + [a for a in eps if not a.get("lesson")])[:5]  # homepage: founder stories first
+    # Newsdesk switched to founders, launches and sports tech on 13 Dec 2026; older abuse news stays off the homepage
+    fresh_news = [a for a in arts if a.get("section") == "news" and a["date"] >= "2026-12-14"][:3]
+    news_html = ("" if not fresh_news else '<section class="section tight">\n  <div class="wrap">\n    <div class="section-head"><div><span class="eyebrow">In the news</span>'
+                 '<h2 class="h-lg">Just started: founders, launches and sports tech</h2></div><a class="btn ghost" href="articles.html#news">All news</a></div>\n    <div class="cards">\n'
+                 + "\n".join(card(a) for a in fresh_news) + "\n    </div>\n  </div>\n</section>")
     latest_html = "\n".join(card(a, lead=(i == 0)) for i, a in enumerate(latest))
     all_html = "\n".join(card(a) for a in arts)
     header, footer = read("partials/header.html"), read("partials/footer.html")
@@ -108,17 +115,21 @@ def main():
     guests = bg.load()
     spec4 = importlib.util.spec_from_file_location("bm", "tools/build_media.py"); bm = importlib.util.module_from_spec(spec4); spec4.loader.exec_module(bm)
     guest_files = bg.build_pages(arts, card, nl_form)
+    spec5 = importlib.util.spec_from_file_location("bs", "tools/build_start.py"); bs = importlib.util.module_from_spec(spec5); spec5.loader.exec_module(bs)
+    start_files, guides = bs.build(arts, card, nl_form)
+    tool_files = ["toolkit/" + f for f in sorted(os.listdir("toolkit")) if f.endswith(".html")] if os.path.isdir("toolkit") else []
     by_slug = {a["slug"]: a for a in arts}
     files = [p for p in PAGES if os.path.exists(p)] + ["episodes/" + f for f in sorted(os.listdir("episodes")) if f.endswith(".html")] \
         + ["news/" + f for f in sorted(os.listdir("news")) if f.endswith(".html")] \
-        + ["newsletter/" + f for f in sorted(os.listdir("newsletter")) if f.endswith(".html")] + guest_files
+        + ["newsletter/" + f for f in sorted(os.listdir("newsletter")) if f.endswith(".html")] + guest_files + start_files + tool_files
     for p in files:
         s = read(p)
-        root = "../" if p.startswith(("episodes/", "newsletter/", "news/", "guests/")) else ""
+        root = "../" if p.startswith(SUBDIRS) else ""
         page = p.replace(".html", "")
         h = header.replace("{{root}}", root)
-        for k in ["episode-guide", "articles", "about", "partners", "partner"]:
-            cur = page == k or (k == "articles" and p.startswith(("episodes/", "news/")))
+        for k in ["episode-guide", "articles", "about", "partners", "partner", "start", "toolkit", "ask", "stories"]:
+            cur = page == k or (k == "articles" and p.startswith(("episodes/", "news/"))) or (k == "start" and p.startswith(("start/", "guides/"))) \
+                or (k == "toolkit" and p.startswith("toolkit/")) or (k == "episode-guide" and p.startswith("guests/"))
             h = h.replace("{{cur:%s}}" % k, ' aria-current="page"' if cur else "")
         s = between(s, "SITE:HEADER", h.strip())
         s = re.sub(r"\n?<!-- SITE:ANALYTICS -->.*?<!-- /SITE:ANALYTICS -->", "", s, flags=re.S)
@@ -127,13 +138,13 @@ def main():
             s = s.replace("</head>", "<!-- SITE:ANALYTICS -->\n" + ga_head + "\n<!-- /SITE:ANALYTICS -->\n</head>", 1)
             s = s.replace("</body>", "<!-- SITE:CONSENT -->\n" + consent.replace("{{root}}", root) + "\n<!-- /SITE:CONSENT -->\n</body>", 1)
         s = between(s, "SITE:FOOTER", footer.replace("{{root}}", root).strip())
-        if p.startswith(("episodes/", "news/")):
+        if p.startswith(("episodes/", "news/")) or (p.startswith("guides/") and not p.endswith("index.html")):
             s = share_tags(s, os.path.basename(p)[:-5])
             s = between(s, "SITE:SHARE", share)
             s = between(s, "SITE:SHARESCRIPT", share_js)
             art = by_slug.get(os.path.basename(p)[:-5])
             if art and p.startswith("episodes/"): s = bm.apply(bg.apply_related(s, art, arts, guests), art)
-        if p == "index.html": s = between(s, "ARTICLES:LATEST", latest_html)
+        if p == "index.html": s = between(bs.home_blocks(between(s, "ARTICLES:LATEST", latest_html), guides), "NEWS:SECTION", news_html)
         if p == "index.html": s = between(s, "NEWSLETTER:FORM", nl_form.replace("{{id}}", "home"))
         if p == "articles.html": s = between(s, "ARTICLES:ALL", all_html)
         if p in ("index.html", "partner.html", "media-kit.html") and stats_html():
@@ -144,8 +155,10 @@ def main():
         write(p, s)
     today = datetime.date.today().isoformat()
     urls = [BASE + "/"] + [f"{BASE}/{p[:-5]}" for p in PAGES[1:-1] if os.path.exists(p)] + [f"{BASE}/{a.get('section','episodes')}/{a['slug']}" for a in arts] \
-        + [f"{BASE}/{f[:-5].replace('/index', '/')}" for f in guest_files] + [f"{BASE}/newsletter/"] + [f"{BASE}/newsletter/{i['date']}" for i in issues]
+        + [f"{BASE}/{f[:-5].replace('/index', '/')}" for f in guest_files] + [f"{BASE}/newsletter/"] + [f"{BASE}/newsletter/{i['date']}" for i in issues] \
+        + [f"{BASE}/{f[:-5]}".replace("/index", "/") for f in start_files + tool_files]
     art_mod = {f"{BASE}/{a.get('section','episodes')}/{a['slug']}": (a.get("updated") or a["date"]) for a in arts}
+    art_mod.update({f"{BASE}/guides/{g['slug']}": (g.get("updated") or g["date"]) for g in guides})
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + "".join(f"  <url><loc>{u}</loc><lastmod>{art_mod.get(u, today)}</lastmod></url>\n" for u in urls) + "</urlset>\n")
     # Google News sitemap: news articles from the last 2 days (Google only reads those)

@@ -1,0 +1,124 @@
+{
+  "guides": [
+    {
+      "date": "2026-12-13",
+      "slug": "is-my-business-idea-worth-it",
+      "stage": "idea",
+      "title": "Is my business idea any good? Seven honest questions to ask first",
+      "summary": "Seven honest questions about the problem, the customer, the money and you, to answer before you spend time or money on an idea.",
+      "read_minutes": 8,
+      "stories": [
+        "daniel-gainsford",
+        "ryan-sparrowhawk-cancer-scare-start-business"
+      ],
+      "tools": [
+        "idea-scorecard",
+        "one-page-plan"
+      ]
+    },
+    {
+      "date": "2026-12-13",
+      "slug": "test-business-idea-before-spending-money",
+      "stage": "validate",
+      "title": "How to test a business idea before you spend any real money",
+      "summary": "Six cheap ways to find out if people will really pay, from ten honest conversations to pre-sales and a hand-run pilot.",
+      "read_minutes": 8,
+      "stories": [
+        "daniel-gainsford",
+        "ryan-sparrowhawk-cancer-scare-start-business",
+        "samu-mura-football-agent-signing-players"
+      ],
+      "tools": [
+        "break-even",
+        "idea-scorecard"
+      ]
+    },
+    {
+      "date": "2026-12-13",
+      "slug": "sole-trader-or-limited-company-uk",
+      "stage": "set-up",
+      "title": "Sole trader or limited company? How to set up a business in the UK",
+      "summary": "How sole traders and limited companies compare on cost, tax and paperwork in 2026/27, and the deadlines you can't miss.",
+      "read_minutes": 9,
+      "stories": [
+        "ryan-sparrowhawk-cancer-scare-start-business"
+      ],
+      "tools": [
+        "launch-checklist",
+        "break-even"
+      ],
+      "sources": [
+        "https://www.gov.uk/become-sole-trader/register-sole-trader",
+        "https://www.gov.uk/government/news/companies-house-fees-are-changing-from-1-february-2026",
+        "https://www.gov.uk/government/publications/rates-and-allowances-corporation-tax/rates-and-allowances-corporation-tax",
+        "https://www.gov.uk/guidance/use-making-tax-digital-for-income-tax/introduction",
+        "https://www.litrg.org.uk/working/vat-when-running-business"
+      ],
+      "checked": "2026-12-13"
+    },
+    {
+      "date": "2026-12-13",
+      "slug": "get-your-first-10-customers",
+      "stage": "first-customers",
+      "title": "How to get your first 10 customers (without an ad budget)",
+      "summary": "Where your first ten customers really come from, how to ask, and how to turn them into the referrals that bring the next ten.",
+      "read_minutes": 8,
+      "stories": [
+        "daniel-gainsford",
+        "samu-mura-football-agent-signing-players",
+        "ryan-sparrowhawk-cancer-scare-start-business"
+      ],
+      "tools": [
+        "break-even"
+      ]
+    },
+    {
+      "date": "2026-12-13",
+      "slug": "how-to-fund-a-startup-uk",
+      "stage": "funding",
+      "title": "How to fund a startup in the UK: every option explained",
+      "summary": "Bootstrapping, Start Up Loans, grants, friends and family, angels and SEIS: how each UK funding route works and what it costs you.",
+      "read_minutes": 9,
+      "stories": [
+        "ryan-sparrowhawk-cancer-scare-start-business",
+        "daniel-gainsford"
+      ],
+      "tools": [
+        "break-even",
+        "one-page-plan"
+      ],
+      "sources": [
+        "https://www.gov.uk/apply-start-up-loan",
+        "https://www.british-business-bank.co.uk/finance-hub/start-up-loan/",
+        "https://www.gov.uk/government/publications/seed-enterprise-investment-scheme-income-tax-and-capital-gains-tax-reliefs-hs393-self-assessment-helpsheet/hs393-seed-enterprise-investment-scheme-income-tax-and-capital-gains-tax-reliefs-2026",
+        "https://www.gov.uk/government/publications/venture-capital-schemes-expansion-of-the-seed-enterprise-investment-scheme-seis"
+      ],
+      "checked": "2026-12-13"
+    },
+    {
+      "date": "2026-12-13",
+      "slug": "hiring-your-first-employee-uk",
+      "stage": "grow",
+      "title": "Hiring your first employee in the UK: what it costs and what you must do",
+      "summary": "The real cost of a first employee in 2026/27, the legal steps (PAYE, insurance, pension, contract) and how to get the hire right.",
+      "read_minutes": 9,
+      "stories": [
+        "ryan-sparrowhawk-favourite-failure-sacked",
+        "jeremie-aliadiere-arsene-wenger",
+        "samu-mura-football-agent-signing-players"
+      ],
+      "tools": [
+        "break-even"
+      ],
+      "sources": [
+        "https://www.gov.uk/employing-staff",
+        "https://www.gov.uk/government/news/national-living-wage-increases-to-1271-per-hour",
+        "https://gov.uk/register-employer",
+        "https://www.gov.uk/employers-liability-insurance",
+        "https://www.gov.uk/claim-employment-allowance/eligibility",
+        "https://www.thepensionsregulator.gov.uk/business-advisers/automatic-enrolment-guide-for-business-advisers/automatic-enrolment-earnings-threshold"
+      ],
+      "checked": "2026-12-13"
+    }
+  ]
+}

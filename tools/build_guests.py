@@ -165,7 +165,7 @@ def guest_page(g, mine, card, nl_form=""):
         body += (f'    <h2 class="h-lg">Every story with {html.escape(g["name"])}</h2>\n'
                  f'    <div class="cards">\n' + "\n".join(card(a, root="../") for a in mine) + '\n    </div>\n')
     if nl_form:
-        body += ('    <div class="ep-nl"><h2 class="h-md">Get The Fan Line every Friday</h2><p>New episodes, the best stories and what is happening in fan engagement, in one short email.</p>\n'
+        body += ('    <div class="ep-nl"><h2 class="h-md">Get The Fan Line every Friday</h2><p>New founders and launches, the sports tech worth knowing, new episodes and one lesson to use, in one short email.</p>\n'
                  + nl_form.replace("{{id}}", g["slug"]) + '\n    </div>\n')
     if tx:
         mins = sorted({m for m in re.findall(r'id="t-(\d\d)"', tx)})

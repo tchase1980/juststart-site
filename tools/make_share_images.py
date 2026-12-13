@@ -52,13 +52,18 @@ h1 {{ margin-top: 16px; font-family: N; font-weight: 600; line-height: 1.08; let
   <div class="brand"><img src="{logo}"><span>Just Start Podcast</span></div>
   <div class="eyebrow">{html.escape(a.get('category',''))} · {html.escape(a.get('guest',''))}</div>
   <h1 id="h">{html.escape(a['title'])}</h1>
-  <div class="foot"><span>juststartpodcast.com</span><span class="cta">Read the story →</span></div>
+  <div class="foot"><span>juststartpodcast.com</span><span class="cta">{html.escape(a.get('cta', 'Read the story →'))}</span></div>
 </div></body></html>"""
 
 def main():
     from playwright.sync_api import sync_playwright
     force = "--force" in sys.argv
     arts = json.load(open(os.path.join(ROOT, "articles.json"), encoding="utf-8"))["articles"]
+    gp = os.path.join(ROOT, "guides.json")
+    if os.path.exists(gp):  # founder guides: "Founder guide · <stage>" and a "Read the guide" button
+        names = {"idea": "Got an idea", "validate": "Test it", "set-up": "Set it up", "first-customers": "First customers", "funding": "Fund it", "grow": "Grow it"}
+        arts += [{"slug": g["slug"], "title": g["title"], "category": "Founder guide", "guest": names.get(g["stage"], ""), "cta": "Read the guide →"}
+                 for g in json.load(open(gp, encoding="utf-8"))["guides"]]
     todo = [a for a in arts if force or not os.path.exists(os.path.join(ROOT, "images/share", a["slug"] + ".png"))]
     if not todo:
         print("All share images exist"); return
