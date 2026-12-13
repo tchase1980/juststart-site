@@ -87,7 +87,7 @@ def web_page(i):
             out.append(f"    <h3 class=\"nl-item\">{esc(it['title'])}</h3>")
             out += [f"    <p>{esc(p)}</p>" for p in it["body"]]
             if it.get("takeaway"):
-                out.append(f"    <p class=\"nl-take\"><strong>Why it worked:</strong> {esc(it['takeaway'])}</p>")
+                out.append(f"    <p class=\"nl-take\"><strong>{esc(it.get('takeaway_label','Why it worked'))}:</strong> {esc(it['takeaway'])}</p>")
             out.append(f"    <p class=\"nl-src\">Source: <a href=\"{esc(it['source_url'])}\" rel=\"noopener\">{esc(it['source_name'])}</a></p>")
     a = i["action"]
     out.append(f"""    <aside class="takeaways"><h2>{esc(a['heading'])}</h2><p style="margin:0;font-family:var(--body);font-size:17px;line-height:1.55">{esc(a['text'])}</p></aside>""")
@@ -97,7 +97,7 @@ def web_page(i):
     out.append(f"""  </article>
   <section class="nl-signup">
     <h2>Get {NAME} every Friday</h2>
-    <p>Fan engagement that works, the abuse athletes still face, and one lesson to use. Free, weekly, unsubscribe any time.</p>
+    <p>Who just started, what just launched in sports tech, and one lesson to use. Free, weekly, unsubscribe any time.</p>
     {signup_form()}
   </section>
 </main>""")
@@ -133,7 +133,7 @@ def email_html(i):
             o.append(f'<h3 style="{E["h3"]}">{esc(it["title"])}</h3>')
             o += [f'<p style="{E["p"]}">{esc(p)}</p>' for p in it["body"]]
             if it.get("takeaway"):
-                o.append(f'<p style="{E["take"]}"><strong>Why it worked:</strong> {esc(it["takeaway"])}</p>')
+                o.append(f'<p style="{E["take"]}"><strong>{esc(it.get("takeaway_label","Why it worked"))}:</strong> {esc(it["takeaway"])}</p>')
             o.append(f'<p style="{E["src"]}">Source: <a style="{E["a"]}" href="{esc(it["source_url"])}">{esc(it["source_name"])}</a></p>')
     a = i["action"]
     o.append(f'<div style="{E["box"]}"><p style="{E["kicker"]}">{esc(a["heading"])}</p><p style="font-size:17px;line-height:1.55;margin:0;color:#f5f2e9;">{esc(a["text"])}</p></div>')
@@ -148,13 +148,13 @@ def email_html(i):
 def archive(issues):
     url = f"{BASE}/newsletter"
     out = [HEAD.format(title=f"{NAME}: the weekly Just Start email | Just Start Podcast",
-                       desc="A free weekly email from Tim Chase and Eleanor Hall: fan engagement campaigns that work, the online abuse athletes face, and one lesson to use.",
+                       desc="A free weekly email from Tim Chase and Eleanor Hall: young founders and new launches, the sports tech worth knowing about, and one lesson to use.",
                        url=url, ogtitle=f"{NAME} by Just Start")]
     out.append(f"""<header class="story-hero">
   <div class="story-hero-inner">
     <div class="crumbs"><span>Every Friday</span></div>
     <h1>{NAME}</h1>
-    <p class="dek">A free weekly email from Tim Chase and Eleanor Hall. The fan engagement campaigns that actually worked, an honest look at the online abuse athletes face, and one lesson you can use in your own business.</p>
+    <p class="dek">A free weekly email from Tim Chase and Eleanor Hall. The founders who just started, the launches worth knowing about, what sports tech is building, and one lesson you can use in your own business.</p>
     {signup_form()}
   </div>
 </header>
