@@ -1,6 +1,35 @@
 {
   "guides": [
     {
+      "date": "2026-12-14",
+      "slug": "start-a-business-while-working-full-time",
+      "stage": "idea",
+      "title": "How to start a business while working full time",
+      "summary": "How to start a business alongside a full-time job: check your contract, get the tax right, protect your time and plan when to go full time.",
+      "read_minutes": 8,
+      "stories": [
+        "ryan-sparrowhawk-cancer-scare-start-business"
+      ],
+      "tools": [
+        "idea-scorecard",
+        "one-page-plan"
+      ],
+      "sources": [
+        "https://www.gov.uk/working-for-yourself",
+        "https://acas.org.uk/employment-contracts-and-the-law/exclusivity-clauses",
+        "https://www.gov.uk/guidance/check-if-you-need-to-tell-hmrc-about-your-income-from-online-platforms",
+        "https://www.gov.uk/register-for-self-assessment",
+        "https://www.gov.uk/self-assessment-tax-returns/deadlines",
+        "https://www.gov.uk/government/publications/rates-and-allowances-income-tax/income-tax-rates-and-allowances-current-and-past",
+        "https://www.gov.uk/self-employed-national-insurance-rates",
+        "https://www.gov.uk/guidance/selling-goods-or-services-on-a-digital-platform",
+        "https://www.gov.uk/guidance/work-out-your-qualifying-income-for-making-tax-digital-for-income-tax",
+        "https://www.gov.uk/guidance/find-out-if-and-when-you-need-to-use-making-tax-digital-for-income-tax",
+        "https://www.litrg.org.uk/working/self-employment/trading-allowance"
+      ],
+      "checked": "2026-12-14"
+    },
+    {
       "date": "2026-12-13",
       "slug": "is-my-business-idea-worth-it",
       "stage": "idea",
