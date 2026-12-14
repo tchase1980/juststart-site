@@ -3,8 +3,8 @@
 Usage: python3 tools/update_dashboard.py '<json>'
 <json> maps account keys (as in history.json, e.g. "tt-timchasestriver") to the fields read today:
   {"tt-timchasestriver": {"followers": 1101, "likes": 12650, "posts": 127, "views": 962000}, ...}
-Accounts not given keep yesterday's numbers. A follower count below 70% of the last one, or a views total
-below 80%, is treated as a bad read and ignored. A views total more than 1.5x the last one (and 5,000+ higher)
+Accounts not given keep yesterday's numbers. A follower count below 70% of the last one, or any views total
+lower than the last one, is treated as a bad read and ignored. A views total more than 1.5x the last one (and 5,000+ higher)
 is kept but marked "views_since": today, so the dashboard does not count the jump as growth. Prints a short summary for the morning message.
 """
 import copy, datetime, json, sys
@@ -23,7 +23,7 @@ for a in snap["accounts"]:
     for field, val in got.items():
         if val is None: continue
         old = a.get(field)
-        floor = 0.8 if field == "views" else 0.7
+        floor = 1.0 if field == "views" else 0.7   # views totals only grow: any drop means the scroll missed posts
         if old and field in ("followers", "views") and val < floor * old:
             skipped.append(f'{a["key"]}.{field}: {val} vs {old}'); continue
         if field == "views" and old and val > 1.5 * old and val - old > 5000:
