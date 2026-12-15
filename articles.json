@@ -477,6 +477,29 @@
       "summary": "A FIFA agent on the skills a good football agent needs, from languages and negotiation to honesty about commission, and what families should ask.",
       "read_minutes": 7,
       "winner": true
+    },
+    {
+      "date": "2026-12-15",
+      "slug": "cma-meta-whatsapp-rival-ai-agents-instinct-interim-measures",
+      "section": "news",
+      "title": "CMA orders Meta to keep rival AI agents like Instinct on WhatsApp",
+      "guest": "Instinct",
+      "category": "News",
+      "summary": "The UK's CMA has ordered Meta to let rival AI agents stay on WhatsApp during its investigation, after startup Instinct was cut off on 14 December.",
+      "read_minutes": 3,
+      "topics": [
+        "Competition and Markets Authority",
+        "CMA",
+        "Meta",
+        "WhatsApp",
+        "Instinct",
+        "Noah Shinn",
+        "AI agents",
+        "platform risk",
+        "tech launch"
+      ],
+      "source_url": "https://techcrunch.com/2026/12/15/uks-cma-orders-whatsapp-to-allow-other-ai-agents-after-it-blocked-instinct/",
+      "published": "2026-12-15T13:30:00+00:00"
     }
   ]
 }
