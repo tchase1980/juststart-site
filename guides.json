@@ -1,6 +1,26 @@
 {
   "guides": [
     {
+      "date": "2026-12-15",
+      "slug": "how-to-run-customer-interviews",
+      "stage": "validate",
+      "title": "How to run customer interviews that tell you the truth",
+      "summary": "Who to talk to, the questions that get honest answers, the signals that matter, and how to handle interview notes and recordings properly.",
+      "read_minutes": 8,
+      "stories": [],
+      "tools": [
+        "idea-scorecard",
+        "break-even"
+      ],
+      "sources": [
+        "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/lawful-basis/a-guide-to-lawful-basis/",
+        "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/individual-rights/right-to-be-informed/",
+        "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/the-right-to-be-informed/what-privacy-information-should-we-provide/",
+        "https://ico.org.uk/for-organisations/advice-for-small-organisations/getting-started-with-gdpr/data-protection-principles-definitions-and-key-terms/"
+      ],
+      "checked": "2026-12-15"
+    },
+    {
       "date": "2026-12-14",
       "slug": "start-a-business-while-working-full-time",
       "stage": "idea",
