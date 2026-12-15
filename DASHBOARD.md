@@ -15,7 +15,7 @@ Daily flow (every day around lunchtime, UK time; needs Tim's computer on with Ch
 Account keys and where to read them (all in history.json):
 - TikTok (`tt-<handle>`): fetch https://www.tiktok.com/@<handle> in a TikTok tab and read "followerCount", "heartCount" (likes),
   "videoCount" from the page HTML; views = sum of the grid's view counts after scrolling to the end.
-- Instagram (`ig-<handle>`: ig-striver_app, ig-timchasetc, ig-itseleanorhall, ig-just.startpod): open the profile, read "<n> posts" and "<n> followers" from the header; views = sum of view counts on /reels/.
+- Instagram (`ig-<handle>`: ig-striver_app, ig-timchasetc, ig-itseleanorhall, ig-just.startpod; reach key "@just.startpod"): open the profile, read "<n> posts" and "<n> followers" from the header; views = sum of view counts on /reels/.
 - LinkedIn: Tim's profile (`li-timchase`) "<n> followers"; Striver page (`li-striver`) at https://www.linkedin.com/company/108337330/admin/dashboard/ "<n> followers".
 - YouTube (`yt-tcchase`, `yt-strivertv`): fetch https://www.youtube.com/@<handle>/about and read "<n> subscribers", "<n> videos", "<n> views" from the HTML.
 - Spotify (`sp-juststart`): Spotify for Creators analytics, total plays/streams (downloads), if Tim is signed in at creators.spotify.com.
