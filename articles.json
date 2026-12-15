@@ -430,6 +430,28 @@
       ],
       "source_url": "https://techcrunch.com/2026/12/14/kara-raises-8-2m-to-cool-ai-chips-with-lab-grown-diamonds/",
       "published": "2026-12-14T19:30:00+00:00"
+    },
+    {
+      "date": "2026-12-15",
+      "slug": "openai-skydive-chatgpt-voice-computer-control-launch",
+      "section": "news",
+      "title": "OpenAI launches Skydive to control your Mac by voice in ChatGPT",
+      "guest": "OpenAI",
+      "category": "News",
+      "summary": "OpenAI's Skydive lets ChatGPT users control a Mac by voice. It is not yet available to Pro users in the UK, EEA or Switzerland.",
+      "read_minutes": 3,
+      "topics": [
+        "OpenAI",
+        "Skydive",
+        "ChatGPT",
+        "AI agents",
+        "computer use",
+        "voice control",
+        "Google Gemini",
+        "tech launch"
+      ],
+      "source_url": "https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/",
+      "published": "2026-12-15T10:30:00+00:00"
     }
   ]
 }
