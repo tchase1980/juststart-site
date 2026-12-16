@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "note": "Total views across Tim Chase's and Eleanor Hall's channels. Updated daily by the 'Just Start reach' scheduled task.",
   "accounts": [
     {
@@ -7,70 +7,70 @@
       "platform": "TikTok",
       "handle": "@timchasestriver",
       "videos": 127,
-      "views": 981350
+      "views": 982560
     },
     {
       "owner": "Tim",
       "platform": "TikTok",
       "handle": "@juststartpodcastc",
-      "videos": 113,
-      "views": 71761
+      "videos": 117,
+      "views": 72511
     },
     {
       "owner": "Tim",
       "platform": "TikTok",
       "handle": "@foundermotivation",
-      "videos": 112,
-      "views": 51348
+      "videos": 115,
+      "views": 51919
     },
     {
       "owner": "Tim",
       "platform": "TikTok",
       "handle": "@striveaid.official",
       "videos": 46,
-      "views": 35102
+      "views": 35153
     },
     {
       "owner": "Tim",
       "platform": "TikTok",
       "handle": "@timchaseclips",
-      "videos": 72,
-      "views": 30136
+      "videos": 75,
+      "views": 30634
     },
     {
       "owner": "Tim",
       "platform": "YouTube",
       "handle": "@TCChase",
-      "videos": 187,
-      "views": 84041
+      "videos": 190,
+      "views": 86103
     },
     {
       "owner": "Tim",
       "platform": "Instagram",
       "handle": "@timchasetc",
       "videos": 159,
-      "views": 360447
+      "views": 360905
     },
     {
       "owner": "Eleanor",
       "platform": "Instagram",
       "handle": "@itseleanorhall",
       "videos": 20,
-      "views": 10231
+      "views": 10299
     },
     {
       "owner": "Eleanor",
       "platform": "TikTok",
       "handle": "@itseleanorhall",
-      "videos": 26,
-      "views": 8843
+      "videos": 27,
+      "views": 8946
     },
     {
       "owner": "Tim",
       "platform": "Instagram",
       "handle": "@just.startpod",
-      "videos": 0,
-      "views": 0
+      "videos": 8,
+      "views": 2764
     }
   ]
 }
