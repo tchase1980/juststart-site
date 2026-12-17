@@ -1452,7 +1452,7 @@
      "followers": 2924,
      "likes": 21500,
      "posts": 259,
-     "views": 424528
+     "views": 424540
     },
     {
      "key": "ig-striver_app",
@@ -1460,7 +1460,7 @@
      "platform": "Instagram",
      "handle": "@striver_app",
      "url": "https://www.instagram.com/striver_app/",
-     "followers": 7348,
+     "followers": 7347,
      "posts": 1636,
      "views": 8746049,
      "views_since": "2026-12-09"
@@ -1503,7 +1503,7 @@
      "followers": 1110,
      "likes": 13800,
      "posts": 127,
-     "views": 983173
+     "views": 983274
     },
     {
      "key": "tt-foundermotivation",
@@ -1513,8 +1513,8 @@
      "url": "https://www.tiktok.com/@foundermotivation",
      "followers": 19,
      "likes": 592,
-     "posts": 116,
-     "views": 51919
+     "posts": 117,
+     "views": 52320
     },
     {
      "key": "tt-timchaseclips",
@@ -1523,9 +1523,9 @@
      "handle": "@timchaseclips",
      "url": "https://www.tiktok.com/@timchaseclips",
      "followers": 19,
-     "likes": 529,
-     "posts": 76,
-     "views": 30887
+     "likes": 536,
+     "posts": 77,
+     "views": 31129
     },
     {
      "key": "ig-timchasetc",
@@ -1533,7 +1533,7 @@
      "platform": "Instagram",
      "handle": "@timchasetc",
      "url": "https://www.instagram.com/timchasetc/",
-     "followers": 1238,
+     "followers": 1237,
      "posts": 284,
      "views": 360956,
      "views_since": "2026-12-09"
@@ -1544,7 +1544,7 @@
      "platform": "LinkedIn",
      "handle": "Tim Chase",
      "url": "https://www.linkedin.com/in/timchase/",
-     "followers": 5348
+     "followers": 5347
     },
     {
      "key": "yt-tcchase",
@@ -1564,7 +1564,7 @@
      "url": "https://www.instagram.com/itseleanorhall/",
      "followers": 131,
      "posts": 27,
-     "views": 10317
+     "views": 10318
     },
     {
      "key": "tt-itseleanorhall",
@@ -1575,7 +1575,7 @@
      "followers": 39,
      "likes": 236,
      "posts": 27,
-     "views": 9021
+     "views": 9022
     },
     {
      "key": "tt-juststartpodcastc",
@@ -1585,8 +1585,8 @@
      "url": "https://www.tiktok.com/@juststartpodcastc",
      "followers": 21,
      "likes": 744,
-     "posts": 119,
-     "views": 73152
+     "posts": 120,
+     "views": 73230
     },
     {
      "key": "sp-juststart",
@@ -1603,8 +1603,8 @@
      "handle": "@just.startpod",
      "url": "https://www.instagram.com/just.startpod/",
      "followers": 13,
-     "posts": 9,
-     "views": 3006
+     "posts": 10,
+     "views": 3013
     }
    ]
   }
