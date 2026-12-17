@@ -1,6 +1,29 @@
 {
   "guides": [
     {
+      "date": "2026-12-17",
+      "slug": "how-to-use-linkedin-to-win-customers",
+      "stage": "first-customers",
+      "title": "How to use LinkedIn to win customers for your business",
+      "summary": "Set up a profile that sells, post what buyers want to read, message people within UK PECR and GDPR rules, and track what actually works.",
+      "read_minutes": 8,
+      "stories": [
+        "samu-mura-football-agent-signing-players"
+      ],
+      "tools": [
+        "break-even",
+        "one-page-plan"
+      ],
+      "sources": [
+        "https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/business-to-business-marketing/",
+        "https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guide-to-pecr/electronic-and-telephone-marketing/electronic-mail-marketing/",
+        "https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/direct-marketing-guidance/plan-direct-marketing/",
+        "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/the-right-to-be-informed/when-should-we-provide-privacy-information/",
+        "https://www.gov.uk/running-a-limited-company/signs-stationery-and-promotional-material"
+      ],
+      "checked": "2026-12-17"
+    },
+    {
       "date": "2026-12-16",
       "slug": "how-to-register-a-limited-company",
       "stage": "set-up",
