@@ -1,8 +1,7 @@
-# Daily Just Start article: how it works
+# Just Start podcast articles: how they work
 
-One SEO article is published every day, built from an OpusClip clip of a Just Start Podcast episode.
-Since December 2026 the clip is chosen by TikTok performance: the daily TikTok winner procedure in WINNERS.md picks the clip,
-then follows steps 2 to 8 below to write and publish the article. (Step 1's "highest-scoring clip" rule is only a fallback if TikTok can't be read.)
+Podcast articles are built from OpusClip clips of Just Start Podcast episodes. Since 18 Dec 2026 (Tim's decision) there are three a week:
+every Monday the week's three best-performing TikTok clips each get one (WINNERS.md step 5), following steps 2 to 8 below. (Step 1's "highest-scoring clip" rule is only a fallback if TikTok can't be read.)
 Newsletter sign-ups go to Kit (see NEWSLETTER.md).
 The site is static HTML. GitHub Pages publishes whatever is on `main` within a few minutes of a push (free, no deploy limits). Forms go through Web3Forms to tchlchase@gmail.com. Short bio links are folders with a redirect index.html (`tiktok/`, `eleanor/` …), listed in `_redirects` for reference.
 Live site: https://juststartpodcast.com
@@ -25,7 +24,7 @@ The host is Tim Chase (speaker who asks the questions).
 
 ## Steps for each run
 
-1. **Pick the clip.** Read `articles.json`. Call `opusclip_list_clips` for every source project. Choose the highest-scoring clip whose `clip_id` is not in `articles.json` and whose topic is not already covered by an existing article (compare against each entry's `topics`). Skip clips under 25 seconds and clips that only repeat a covered story. Mix the guests as WINNERS.md step 2 describes: never the same guest two days running, at most 2 articles per guest in any 7 days, and never a story an existing article already tells.
+1. **Pick the clip.** Read `articles.json`. Call `opusclip_list_clips` for every source project. Choose the highest-scoring clip whose `clip_id` is not in `articles.json` and whose topic is not already covered by an existing article (compare against each entry's `topics`). Skip clips under 25 seconds and clips that only repeat a covered story. Mix the guests as WINNERS.md step 5 describes, and never a story an existing article already tells.
 2. **Get the material.** `opusclip_describe_clip` gives the clip transcript. Then call `opusclip_get_transcript` for the project (the result is large and is saved to a file) and run
    `python3 tools/clip_context.py <saved file> "<first 15 or so words of the clip transcript>"`
    to read 5 minutes either side of the clip (add a third argument, e.g. `10`, to widen it). Read enough of the surrounding conversation to tell the full story, not just the clip. Use only what the guest actually says. Never invent quotes, events, dates or opinions.

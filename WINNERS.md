@@ -1,69 +1,67 @@
-# Daily TikTok winner: how it works
+# TikTok winners: how it works
 
-Every morning, find the best-performing Just Start clip on TikTok that hasn't been promoted yet and promote it:
-a new website article, an Instagram Reel, and Instagram Story text for Tim. (LinkedIn no longer gets clips: the article is shared there by the LinkedIn articles task, see LINKEDIN.md.)
-This is the site's one article a day (it replaced the old daily article task in December 2026).
+Since 18 Dec 2026 (Tim's decision) there are two parts:
+
+- **Daily Instagram winner.** Every day, the best-performing TikTok posted the day before, across all four Just Start TikTok clip accounts,
+  goes out as a Reel on BOTH Instagram accounts (@timchasetc and @just.startpod). No article is written for it.
+- **Weekly top 3 articles.** Every Monday, the three best-performing clips of the previous week (Monday to Sunday) each get a new website article.
+  These replace the old one-article-a-day winner article.
+
 Read ARTICLES.md as well: the article part follows it.
 
-## 1. Read TikTok views (needs Tim's Chrome)
+TikTok clip accounts (all posted via OpusClip, see CLIPS.md): @juststartpodcastc, @timchaseclips, @foundermotivation, @brightonentrepren.
+Never use @timchasestriver or @striveaid.official here.
 
-- Open https://www.tiktok.com/@juststartpodcastc in a new Claude in Chrome tab, sorted by Latest.
-- With the page's own links, collect each video's URL (`/video/<id>`) and its view count for all videos on the profile (scroll until no more load). A short `javascript_tool` script that reads the grid's `a[href*="/video/"]` links and the view-count text inside each one is the quickest way. Scroll to load more if needed.
-- If Chrome isn't connected or TikTok won't load, stop and report that, so Tim can run it later.
+Instagram accounts:
+- @timchasetc: account `6b169c46a928f653ba4e7651`, sub-account `17841425331400998`, mediaType `reel`
+- @just.startpod: account `6b1c44184b47b7f71721e224`, sub-account `17841461533020408`, mediaType `reel`
 
-## 2. Pick the winner
+## 1. Read TikTok views (needs Tim's Chrome; the computer task "Daily Just Start winner")
 
-- Typical views = the median of the last 30 videos.
-- Candidates = videos posted at least 2 days ago (so the view count has settled) that are not already in `winners.json`.
-- Winner = the candidate with the most views. Prefer one whose clip has no article yet in `articles.json`;
-  if the top candidate already has an article, move down the list to the best-performing clip without one,
-  so every day brings a new article. Note the winner's views against typical views in the summary.
-- **Mix the guests.** Go down the list, best first, and skip any candidate that breaks these rules (check `articles.json` and `winners.json`):
-  - never the same guest as yesterday's article (episode articles only; news articles don't count);
-  - at most 2 articles for one guest in any 7 days;
-  - never a clip whose story an existing article already tells: compare the clip transcript with each article's `topics` and title. Two articles can feature the same person (Arsène Wenger, say) only if they tell clearly different stories.
-  If every candidate breaks a rule, relax them in this order: first the 7-day limit, then the yesterday rule. Never relax the repeated-story rule.
-  Say in the summary if a higher-viewed clip was skipped, and why. The Instagram post follows the winner, so they rotate too.
-- If no candidate can be matched to a podcast clip in step 3, try the next one. Only stop (and report the top 3) if none can be matched.
+For each of the four accounts, open https://www.tiktok.com/@<handle> in a Claude in Chrome tab (Latest), collect every video's URL (`/video/<id>`)
+and view count (scroll until no more load), and roughly how many days ago it was posted. Pass the data on as text, one video per line:
+`account | URL | views | days since posted (or ?)`. If Chrome isn't connected or TikTok won't load, stop and report that.
 
-## 3. Match it to the OpusClip clip
+## 2. Match videos to OpusClip clips
 
-- Call `opusclip_list_scheduled_posts` with a date window wide enough to cover the video's posting date and find the post whose `post_url` contains the winner's video ID. That gives `project_id` and `clip_id`.
-- Only promote clips from the podcast projects listed in ARTICLES.md.
+Call `opusclip_list_scheduled_posts` with a date window covering the videos (one wide call, page through with the cursor) and match each video
+to the post whose `post_url` contains its video ID. That gives `project_id`, `clip_id` and the exact publish date. Only count clips from the
+podcast projects listed in ARTICLES.md. Skip videos that can't be matched.
 
-## 4. Website article
+## 3. Performance data (every video, every day)
 
-- Write a new article following ARTICLES.md steps 2 to 8 (1,000 to 1,400 words, same template and quality bar), adding `"winner": true` to its `articles.json` entry. Publish it before step 5 so the link works.
-- Only if every remaining candidate already has an article: reuse the best one's article, set `"winner": true`, and say so in the summary.
+- Typical views for an account = the median views of that account's last 30 videos. Accounts differ a lot in size, so performance is
+  always compared as **ratio = views / that account's typical views** (2 decimals), never raw views across accounts.
+- `tiktok-videos.json`: `videos[<tiktok_url>] = {account, project_id, clip_id, posted (YYYY-MM-DD), views, typical_views, ratio, checked (today)}` for every matched video. Overwrite the numbers each day.
+- `clip-performance.json` (used by the clip engine, CLIPS.md): for each clip_id posted at least 2 days ago, keep the entry with the HIGHEST ratio across accounts:
+  `clips[<clip_id>] = {project_id, account, tiktok_url, views, typical_views, ratio, checked}`.
+- `banger-bank.json`: every video with at least 2x its account's typical views, posted at least 7 days ago, not already there:
+  `{account, tiktok_url, views, typical_views, posted, project_id, clip_id, reposted: ""}`. The clip engine reposts these after 90 days.
 
-## 5. Queue the social posts in OpusClip
+## 4. Daily Instagram winner (the cloud task "Just Start winner: publish")
 
-Opus returns an `approval_url` for each post. Nothing goes out until Tim approves it in the OpusClip app.
+- Candidates = matched videos posted YESTERDAY (Europe/London) on any of the four accounts. Best = highest ratio.
+- **No guest two days running:** skip any candidate whose guest (from the project, ARTICLES.md table) is the same as the previous day's entry in
+  `ig-winners.json`. Go down the list until one fits.
+- Also skip a clip that has already been on either Instagram account (check `ig-winners.json`, `clips-log.json` and `opusclip_list_scheduled_posts`),
+  and any clip that breaks the safety rules in CLIPS.md. If nothing posted yesterday qualifies, use the best-ratio video from the last 3 days that does, and say so.
+- Queue it on BOTH Instagram accounts in ONE `opusclip_publish_or_schedule_multiple_posts` call with publishAt today at 18:30 UK, so Tim gets a single approval link.
+  Caption: one hook line from what the guest says, one or two short sentences on who they are and the moment, "Full episode on YouTube, link in bio.",
+  then 5 to 7 hashtags including #juststartpodcast. Give @just.startpod a slightly different first line from @timchasetc. Never try to approve anything yourself.
+- Never queue anything to LinkedIn (Tim, 12 Dec 2026: LinkedIn gets articles only, see LINKEDIN.md).
+- Log `{date, account, tiktok_url, views, typical_views, ratio, project_id, clip_id, guest}` in `ig-winners.json`. Commit and push.
+- Summary for Tim's phone: the approval link first (time-sensitive), then the clip, its account, views vs typical, the guest, and 2 lines of Instagram Story text.
 
-- **Instagram Reel (@timchasetc):** account `6b169c46a928f653ba4e7651`, sub-account `17841425331400998`. If `opusclip_list_social_accounts` still lists it, call `opusclip_create_post_task` with the clip, mediaType `reel`, and a caption: one hook line from the clip, two short sentences of context, "Full story at juststartpodcast.com (link in bio)" (the bio link is already tracked, see TRACKING.md), then 5 to 8 relevant hashtags. If Instagram isn't connected, skip this and say so in the summary.
-- **LinkedIn: no clips (Tim, 12 Dec 2026).** Never queue anything to LinkedIn from this task. The new article is shared on Tim's LinkedIn as a link post by the computer task "LinkedIn: share Just Start articles" (see LINKEDIN.md).
+## 5. Weekly top 3 articles (the cloud task "Weekly top 3 articles", Monday morning)
 
-## 5b. Banger bank
-
-From the TikTok view data, every @juststartpodcastc video with at least 2x typical views (the median from step 2) that was posted at least 7 days ago,
-and isn't already in `banger-bank.json`, gets added there: `{tiktok_url, views, typical_views, posted (YYYY-MM-DD, approximate is fine), project_id, clip_id, reposted: ""}`.
-Match project and clip with step 3's method; if it can't be matched, still add it with project_id and clip_id null.
-The clip engine (CLIPS.md) reposts these after 90 days.
-
-## 5c. Clip performance (every video, every day)
-
-The clip engine uses this to decide which of the ~245 library clips deserve more outings (Instagram, LinkedIn, Shorts, reposts) and which to retire.
-For EVERY @juststartpodcastc video in the view data that was posted at least 2 days ago, update `clip-performance.json`:
-`clips[<clip_id>] = {project_id, tiktok_url, views, typical_views, ratio (views / typical_views, 2 decimals), checked (today)}`.
-Match clip_id with step 3's method (the `post_url` in `opusclip_list_scheduled_posts`; one call with a wide date window covers them all). Skip videos that can't be matched.
-Overwrite the numbers each day (views keep growing). Commit it with the rest of this run.
-
-## 6. Log and report
-
-- Append `{date, tiktok_url, views, typical_views, project_id, clip_id, article_slug}` to `winners.json`, commit and push.
-- Finish with a short summary for Tim:
-  1. The winning clip, its views and typical views.
-  2. The article link.
-  3. The approval link for the Instagram Reel.
-  4. A short message Tim can forward to the guest (WhatsApp or DM, 2 to 3 friendly lines in Tim's voice) with the article link + `?utm_source=guest&utm_medium=referral&utm_campaign=winner`, asking them to share it or link to it from their own site or socials. Tim sends it himself; never contact a guest directly.
-  5. Ready-to-use Instagram Story text: 2 short lines plus "Read the full story" for a link sticker pointing to the article URL + `?utm_source=instagram&utm_medium=story&utm_campaign=winner`.
+- Candidates = videos in `tiktok-videos.json` posted in the previous Monday-to-Sunday week. Rank by ratio (if one clip was on several accounts, use its best ratio).
+- Pick the top 3 distinct clips that pass these rules (check `articles.json`):
+  - the clip has no article yet;
+  - at most 2 of the 3 from one guest;
+  - never a clip whose story an existing article already tells (compare its transcript with each article's `topics` and title).
+  If fewer than 3 qualify, write as many as do and say so.
+- Write each article following ARTICLES.md steps 2 to 8 (same template and quality bar), with `"winner": true` in its `articles.json` entry.
+- Append `{date, account, tiktok_url, views, typical_views, ratio, project_id, clip_id, article_slug}` to `winners.json`, commit and push.
+- Summary for Tim: the 3 articles (title, link, the clip's account, views vs typical), and for each a short message Tim can forward to the guest
+  with the article link + `?utm_source=guest&utm_medium=referral&utm_campaign=winner`. Tim sends it himself; never contact a guest directly.
+  The LinkedIn articles task shares these on Tuesday to Thursday (LINKEDIN.md: newest winner article first).
