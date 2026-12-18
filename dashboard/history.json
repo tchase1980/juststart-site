@@ -1634,6 +1634,20 @@
      "views_since": "2026-12-09"
     },
     {
+     "key": "ig-striver.football",
+     "group": "Striver",
+     "platform": "Instagram",
+     "handle": "@striver.football",
+     "url": "https://www.instagram.com/striver.football/"
+    },
+    {
+     "key": "ig-striver.brasil",
+     "group": "Striver",
+     "platform": "Instagram",
+     "handle": "@striver.brasil",
+     "url": "https://www.instagram.com/striver.brasil/"
+    },
+    {
      "key": "li-striver",
      "group": "Striver",
      "platform": "LinkedIn",
