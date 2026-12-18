@@ -88,7 +88,8 @@ def web_page(i):
             out += [f"    <p>{esc(p)}</p>" for p in it["body"]]
             if it.get("takeaway"):
                 out.append(f"    <p class=\"nl-take\"><strong>{esc(it.get('takeaway_label','Why it worked'))}:</strong> {esc(it['takeaway'])}</p>")
-            out.append(f"    <p class=\"nl-src\">Source: <a href=\"{esc(it['source_url'])}\" rel=\"noopener\">{esc(it['source_name'])}</a></p>")
+            more = f" · Our report: <a href=\"{esc(it['article_url'].replace(BASE, '..'))}\">Just Start newsdesk</a>" if it.get("article_url") else ""
+            out.append(f"    <p class=\"nl-src\">Source: <a href=\"{esc(it['source_url'])}\" rel=\"noopener\">{esc(it['source_name'])}</a>{more}</p>")
     a = i["action"]
     out.append(f"""    <aside class="takeaways"><h2>{esc(a['heading'])}</h2><p style="margin:0;font-family:var(--body);font-size:17px;line-height:1.55">{esc(a['text'])}</p></aside>""")
     s = i.get("from_the_show")
@@ -134,7 +135,8 @@ def email_html(i):
             o += [f'<p style="{E["p"]}">{esc(p)}</p>' for p in it["body"]]
             if it.get("takeaway"):
                 o.append(f'<p style="{E["take"]}"><strong>{esc(it.get("takeaway_label","Why it worked"))}:</strong> {esc(it["takeaway"])}</p>')
-            o.append(f'<p style="{E["src"]}">Source: <a style="{E["a"]}" href="{esc(it["source_url"])}">{esc(it["source_name"])}</a></p>')
+            more = f' · Our report: <a style="{E["a"]}" href="{esc(tag(it["article_url"]))}">Just Start newsdesk</a>' if it.get("article_url") else ""
+            o.append(f'<p style="{E["src"]}">Source: <a style="{E["a"]}" href="{esc(it["source_url"])}">{esc(it["source_name"])}</a>{more}</p>')
     a = i["action"]
     o.append(f'<div style="{E["box"]}"><p style="{E["kicker"]}">{esc(a["heading"])}</p><p style="font-size:17px;line-height:1.55;margin:0;color:#f5f2e9;">{esc(a["text"])}</p></div>')
     s = i.get("from_the_show")
