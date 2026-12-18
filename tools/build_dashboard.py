@@ -196,11 +196,9 @@ def build():
         if not accts: continue
         rows = []
         for a in sorted(accts, key=lambda a: (-(a.get("views") or 0), -(a.get("followers") or 0))):
-            if not any(a.get(k) is not None for k in ("followers", "views", "likes", "posts", "downloads")): continue
-            note = ""
-            if a["platform"] == "Spotify":
-                note = f' <span class="muted">· {fmt(a.get("downloads"))} downloads</span>' if a.get("downloads") is not None else ' '
-            rows.append(f'<tr><td><span class="pf">{esc(a["platform"])}</span> <a href="{esc(a["url"])}" rel="noopener">{esc(a["handle"])}</a>{note}</td>{row_cells(get, a["key"])}</tr>')
+            if a["platform"] == "Spotify": continue   # podcast downloads are not shown on the dashboard (Tim's request)
+            if not any(a.get(k) is not None for k in ("followers", "views", "likes", "posts")): continue
+            rows.append(f'<tr><td><span class="pf">{esc(a["platform"])}</span> <a href="{esc(a["url"])}" rel="noopener">{esc(a["handle"])}</a></td>{row_cells(get, a["key"])}</tr>')
         tot_get = lambda s, key, field: gtot(s, g, field)
         rows.append(f'<tr class="tot"><td>Total</td>{row_cells(tot_get, "group:" + g)}</tr>')
         sections.append(f'''<section><h2 style="color:{COLORS[g]}">{esc(GROUP_LABEL[g])}</h2>

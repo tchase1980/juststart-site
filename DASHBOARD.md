@@ -7,7 +7,7 @@ Data: `dashboard/history.json` (one snapshot per day). Page: built by `tools/bui
 
 Daily flow (every day around lunchtime, UK time; needs Tim's computer on with Chrome open):
 1. "Daily socials: collect" (Tim's computer, Chrome, 12:36 UK time) reads every account and fires "Daily socials: publish" with
-   a JSON message: {"reach": {...handle: [videos, views]...}, "dashboard": {...account key: {followers, likes, posts, views, downloads}...}}.
+   a JSON message: {"reach": {...handle: [videos, views]...}, "dashboard": {...account key: {followers, likes, posts, views}...}}.
 2. "Daily socials: publish" (cloud) runs `python3 tools/update_stats.py '<reach>'`, `python3 tools/update_dashboard.py '<dashboard>'`,
    `python3 tools/build_site.py`, commits "Daily socials update" and pushes. Its summary (sent to Tim's phone shortly after collection, usually before 1pm) gives the
    headline numbers and changes and the dashboard link.
@@ -18,7 +18,7 @@ Account keys and where to read them (all in history.json):
 - Instagram (`ig-<handle>`: ig-striver_app, ig-timchasetc, ig-itseleanorhall, ig-just.startpod; reach key "@just.startpod"): open the profile, read "<n> posts" and "<n> followers" from the header; views = sum of view counts on /reels/.
 - LinkedIn: Tim's profile (`li-timchase`) "<n> followers"; Striver page (`li-striver`) at https://www.linkedin.com/company/108337330/admin/dashboard/ "<n> followers".
 - YouTube (`yt-tcchase`, `yt-strivertv`): fetch https://www.youtube.com/@<handle>/about and read "<n> subscribers", "<n> videos", "<n> views" from the HTML.
-- Spotify (`sp-juststart`): Spotify for Creators analytics, total plays/streams (downloads), if Tim is signed in at creators.spotify.com.
+- Spotify (`sp-juststart`): no longer collected or shown. Podcast downloads were removed from the dashboard at Tim's request; past readings stay in history.json.
 Eleanor's TikTok is `tt-itseleanorhall` (same handle as her Instagram, so in the "reach" JSON use "TikTok:@itseleanorhall" and "Instagram:@itseleanorhall").
 To add an account, add it to the latest snapshot in history.json with a new key, and to the collect task.
 
