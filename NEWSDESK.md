@@ -1,5 +1,7 @@
 # Newsdesk: fast news articles on founders, launches and sports tech
 
+> **STOPPED on 18 Dec 2026 (Tim's decision).** Tim only wants articles that come from the best-performing podcast clips (see WINNERS.md). Do not write newsdesk articles. The scheduled task is turned off; published news articles stay up.
+
 Several times a day, check for genuinely new stories in the "Just Start" spirit: **people starting things**. Since 13 Dec 2026 the newsdesk no longer covers abuse of players, coaches or officials (Tim's decision); earlier abuse articles stay published but get no follow-ups. When there's a genuinely new, notable story, publish a short, well-sourced news article on juststartpodcast.com as quickly as possible, with the Just Start angle.
 
 This is different from NEWS.md (news watch), which promotes existing clips. The newsdesk writes new news articles. The Friday newsletter (NEWSLETTER.md) can then round them up.
