@@ -722,6 +722,29 @@
       ],
       "source_url": "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/",
       "published": "2026-12-18T07:30:00+00:00"
+    },
+    {
+      "date": "2026-12-18",
+      "slug": "lovable-native-ios-android-app-building-launch",
+      "section": "news",
+      "title": "Lovable launches native iOS and Android app building for all plans",
+      "guest": "Lovable",
+      "category": "News",
+      "summary": "Lovable now lets users build native iOS and Android apps by prompt on every plan, with help testing them and submitting them to the app stores.",
+      "read_minutes": 3,
+      "topics": [
+        "Lovable",
+        "vibe coding",
+        "AI app builder",
+        "iOS apps",
+        "Android apps",
+        "App Store",
+        "Replit",
+        "Rork",
+        "tech launch"
+      ],
+      "source_url": "https://techcrunch.com/2026/12/17/lovable-now-lets-you-vibe-code-native-ios-and-android-apps/",
+      "published": "2026-12-18T10:30:00+00:00"
     }
   ]
 }
