@@ -1,4 +1,18 @@
 {
   "_note": "News-driven promotions. See NEWS.md.",
-  "promotions": []
+  "promotions": [
+    {
+      "date": "2026-12-18",
+      "headline": "FIFA Football Agents Report: clubs paid USD 1.33bn in commissions to club agents in 2026, English clubs top spenders (over USD 374m)",
+      "source_url": "https://inside.fifa.com/transfer-system/agents/news/annual-agents-report-high-figures",
+      "project_id": "P3091617IRZg",
+      "clip_id": "P4m7aWymNN",
+      "article_slug": "samu-mura-football-agent-signing-players",
+      "queued": [
+        "Instagram Reel @timchasetc (approval v2.Tf4CoqbC6n47_01TRD-P7g)",
+        "TikTok @juststartpodcastc (approval v2.tAELcJUn0ZZgCm3Tzlbrrg)"
+      ],
+      "notes": "Article updated with an In the news paragraph; clip last on @juststartpodcastc 13 Nov 2026, also scheduled there for 17 Jan 2027."
+    }
+  ]
 }
