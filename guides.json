@@ -1,6 +1,30 @@
 {
   "guides": [
     {
+      "date": "2026-12-18",
+      "slug": "how-to-apply-for-a-start-up-loan",
+      "stage": "funding",
+      "title": "How to apply for a Start Up Loan in the UK, step by step",
+      "summary": "Who can apply, the £500 to £25,000 terms at a fixed 7.5%, the documents to prepare, and each step from first form to signed loan agreement.",
+      "read_minutes": 7,
+      "stories": [
+        "ryan-sparrowhawk-cancer-scare-start-business"
+      ],
+      "tools": [
+        "one-page-plan",
+        "break-even"
+      ],
+      "sources": [
+        "https://www.gov.uk/apply-start-up-loan",
+        "https://www.business.gov.uk/support/funding-for-business/applying-for-start-up-loan",
+        "https://www.british-business-bank.co.uk/finance-hub/start-up-loan",
+        "https://www.startuploans.co.uk/about-the-loan/am-i-eligible",
+        "https://www.startuploans.co.uk/about-the-loan/how-to-apply",
+        "https://www.startuploans.co.uk/support-and-guidance/frequently-asked-questions/the-application-process"
+      ],
+      "checked": "2026-12-18"
+    },
+    {
       "date": "2026-12-17",
       "slug": "how-to-use-linkedin-to-win-customers",
       "stage": "first-customers",
