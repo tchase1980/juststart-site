@@ -1789,6 +1789,188 @@
      "views": 11707
     }
    ]
+  },
+  {
+   "date": "2026-12-19",
+   "accounts": [
+    {
+     "key": "tt-striver.football",
+     "group": "Striver",
+     "platform": "TikTok",
+     "handle": "@striver.football",
+     "url": "https://www.tiktok.com/@striver.football",
+     "followers": 2922,
+     "likes": 21500,
+     "posts": 259,
+     "views": 424840
+    },
+    {
+     "key": "ig-striver_app",
+     "group": "Striver",
+     "platform": "Instagram",
+     "handle": "@striver_app",
+     "url": "https://www.instagram.com/striver_app/",
+     "followers": 7347,
+     "posts": 1637,
+     "views": 8746049,
+     "views_since": "2026-12-09"
+    },
+    {
+     "key": "ig-striver.football",
+     "group": "Striver",
+     "platform": "Instagram",
+     "handle": "@striver.football",
+     "url": "https://www.instagram.com/striver.football/"
+    },
+    {
+     "key": "ig-striver.brasil",
+     "group": "Striver",
+     "platform": "Instagram",
+     "handle": "@striver.brasil",
+     "url": "https://www.instagram.com/striver.brasil/"
+    },
+    {
+     "key": "li-striver",
+     "group": "Striver",
+     "platform": "LinkedIn",
+     "handle": "Striver (page)",
+     "url": "https://www.linkedin.com/company/strivermadeforfans/",
+     "followers": 509
+    },
+    {
+     "key": "yt-strivertv",
+     "group": "Striver",
+     "platform": "YouTube",
+     "handle": "@strivertv",
+     "url": "https://www.youtube.com/@strivertv",
+     "followers": 570,
+     "posts": 105,
+     "views": 143659
+    },
+    {
+     "key": "tt-striveaid.official",
+     "group": "Striver",
+     "platform": "TikTok",
+     "handle": "@striveaid.official",
+     "url": "https://www.tiktok.com/@striveaid.official",
+     "followers": 32,
+     "likes": 2362,
+     "posts": 46,
+     "views": 36226
+    },
+    {
+     "key": "tt-timchasestriver",
+     "group": "Tim",
+     "platform": "TikTok",
+     "handle": "@timchasestriver",
+     "url": "https://www.tiktok.com/@timchasestriver",
+     "followers": 1111,
+     "likes": 13900,
+     "posts": 130,
+     "views": 986455
+    },
+    {
+     "key": "tt-foundermotivation",
+     "group": "Tim",
+     "platform": "TikTok",
+     "handle": "@foundermotivation",
+     "url": "https://www.tiktok.com/@foundermotivation",
+     "followers": 20,
+     "likes": 606,
+     "posts": 122,
+     "views": 55743
+    },
+    {
+     "key": "tt-timchaseclips",
+     "group": "Tim",
+     "platform": "TikTok",
+     "handle": "@timchaseclips",
+     "url": "https://www.tiktok.com/@timchaseclips",
+     "followers": 21,
+     "likes": 558,
+     "posts": 81,
+     "views": 33944
+    },
+    {
+     "key": "ig-timchasetc",
+     "group": "Tim",
+     "platform": "Instagram",
+     "handle": "@timchasetc",
+     "url": "https://www.instagram.com/timchasetc/",
+     "followers": 1233,
+     "posts": 287,
+     "views": 362775,
+     "views_since": "2026-12-09"
+    },
+    {
+     "key": "li-timchase",
+     "group": "Tim",
+     "platform": "LinkedIn",
+     "handle": "Tim Chase",
+     "url": "https://www.linkedin.com/in/timchase/",
+     "followers": 5348
+    },
+    {
+     "key": "yt-tcchase",
+     "group": "Tim",
+     "platform": "YouTube",
+     "handle": "@TCChase",
+     "url": "https://www.youtube.com/@TCChase",
+     "followers": 31,
+     "posts": 197,
+     "views": 91131
+    },
+    {
+     "key": "ig-itseleanorhall",
+     "group": "Eleanor",
+     "platform": "Instagram",
+     "handle": "@itseleanorhall",
+     "url": "https://www.instagram.com/itseleanorhall/",
+     "followers": 135,
+     "posts": 28,
+     "views": 11184
+    },
+    {
+     "key": "tt-itseleanorhall",
+     "group": "Eleanor",
+     "platform": "TikTok",
+     "handle": "@itseleanorhall",
+     "url": "https://www.tiktok.com/@itseleanorhall",
+     "followers": 41,
+     "likes": 243,
+     "posts": 28,
+     "views": 9096
+    },
+    {
+     "key": "tt-juststartpodcastc",
+     "group": "Just Start",
+     "platform": "TikTok",
+     "handle": "@juststartpodcastc",
+     "url": "https://www.tiktok.com/@juststartpodcastc",
+     "followers": 23,
+     "likes": 775,
+     "posts": 126,
+     "views": 77218
+    },
+    {
+     "key": "sp-juststart",
+     "group": "Just Start",
+     "platform": "Spotify",
+     "handle": "Podcast downloads",
+     "url": "https://open.spotify.com/show/6KuK6Qsa3idxbPaNCnTeIT",
+     "downloads": 40
+    },
+    {
+     "key": "ig-just.startpod",
+     "group": "Just Start",
+     "platform": "Instagram",
+     "handle": "@just.startpod",
+     "url": "https://www.instagram.com/just.startpod/",
+     "followers": 44,
+     "posts": 14,
+     "views": 14948
+    }
+   ]
   }
  ]
 }
