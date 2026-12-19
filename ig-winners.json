@@ -1,4 +1,16 @@
 {
   "_note": "Daily Instagram winner: the best-performing TikTok from the day before, posted to @timchasetc and @just.startpod. See WINNERS.md step 4.",
-  "winners": []
+  "winners": [
+    {
+      "date": "2026-12-19",
+      "account": "@brightonentrepren",
+      "tiktok_url": "https://www.tiktok.com/@brightonentrepren/video/7720619091773377831",
+      "views": 752,
+      "typical_views": 148,
+      "ratio": 5.08,
+      "project_id": "P3091617KPhp",
+      "clip_id": "FvAsNx7kDq",
+      "guest": "Daniel Gainsford"
+    }
+  ]
 }

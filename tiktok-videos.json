@@ -1,4 +1,1965 @@
 {
   "_note": "TikTok performance of every matched video on the four clip accounts, updated daily. ratio = views / that account's typical (median of last 30) views. See WINNERS.md step 3.",
-  "videos": {}
+  "videos": {
+    "https://www.tiktok.com/@juststartpodcastc/video/7686473375652285729": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091609OaIp",
+      "clip_id": "zJxVNjs2AC",
+      "posted": "2026-09-17",
+      "views": 6724,
+      "typical_views": 552.5,
+      "ratio": 12.17,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7687214256118304033": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091609OaIp",
+      "clip_id": "kPjtyv9tfH",
+      "posted": "2026-09-19",
+      "views": 2463,
+      "typical_views": 552.5,
+      "ratio": 4.46,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7720736367898086689": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617Cx3a",
+      "clip_id": "50OH5BQWZI",
+      "posted": "2026-12-18",
+      "views": 671,
+      "typical_views": 552.5,
+      "ratio": 1.21,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7720690732503272737": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091609OaIp",
+      "clip_id": "HDjecidM1Bfk",
+      "posted": "2026-12-18",
+      "views": 689,
+      "typical_views": 552.5,
+      "ratio": 1.25,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7720644595050188065": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617KPhp",
+      "clip_id": "h1VhjIlZMH",
+      "posted": "2026-12-18",
+      "views": 324,
+      "typical_views": 552.5,
+      "ratio": 0.59,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7720364260093709607": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617J3A8",
+      "clip_id": "0XO6s2SEUk",
+      "posted": "2026-12-17",
+      "views": 666,
+      "typical_views": 552.5,
+      "ratio": 1.21,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7720318135647079713": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091609OaIp",
+      "clip_id": "7Kn1zDR7j8qP",
+      "posted": "2026-12-17",
+      "views": 666,
+      "typical_views": 552.5,
+      "ratio": 1.21,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7720242590225943841": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617KPhp",
+      "clip_id": "PwJWr4761E",
+      "posted": "2026-12-17",
+      "views": 225,
+      "typical_views": 552.5,
+      "ratio": 0.41,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7719995016864615713": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617J3A8",
+      "clip_id": "c83iIBSUmh",
+      "posted": "2026-12-16",
+      "views": 214,
+      "typical_views": 552.5,
+      "ratio": 0.39,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7719947290953190689": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617Bt0O",
+      "clip_id": "l9cHJSId3R",
+      "posted": "2026-12-16",
+      "views": 226,
+      "typical_views": 552.5,
+      "ratio": 0.41,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7719870488486579489": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617J3A8",
+      "clip_id": "WKK6G3Yl6Y",
+      "posted": "2026-12-16",
+      "views": 235,
+      "typical_views": 552.5,
+      "ratio": 0.43,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7719622808753540391": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617Cx3a",
+      "clip_id": "Tr4RWphATQ",
+      "posted": "2026-12-15",
+      "views": 219,
+      "typical_views": 552.5,
+      "ratio": 0.4,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7719576428718607649": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617J3A8",
+      "clip_id": "eIUF94j284",
+      "posted": "2026-12-15",
+      "views": 217,
+      "typical_views": 552.5,
+      "ratio": 0.39,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7719529253489970465": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617Bt0O",
+      "clip_id": "C8yb3kv2qx",
+      "posted": "2026-12-15",
+      "views": 203,
+      "typical_views": 552.5,
+      "ratio": 0.37,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7719251772463713575": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617J3A8",
+      "clip_id": "YTauTZUcZa",
+      "posted": "2026-12-14",
+      "views": 725,
+      "typical_views": 552.5,
+      "ratio": 1.31,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7719205623740632353": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617KPhp",
+      "clip_id": "Y31I3jizxj",
+      "posted": "2026-12-14",
+      "views": 667,
+      "typical_views": 552.5,
+      "ratio": 1.21,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7719159199384603943": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617Cx3a",
+      "clip_id": "uss33To7LU",
+      "posted": "2026-12-14",
+      "views": 650,
+      "typical_views": 552.5,
+      "ratio": 1.18,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7718880927186734369": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617J3A8",
+      "clip_id": "eNJb0iy6R4",
+      "posted": "2026-12-13",
+      "views": 688,
+      "typical_views": 552.5,
+      "ratio": 1.25,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7718787876070116641": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617IRZg",
+      "clip_id": "Z4tjCNIYIG",
+      "posted": "2026-12-13",
+      "views": 634,
+      "typical_views": 552.5,
+      "ratio": 1.15,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7718787625745698087": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617IRZg",
+      "clip_id": "RDFto4r8pV",
+      "posted": "2026-12-13",
+      "views": 589,
+      "typical_views": 552.5,
+      "ratio": 1.07,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7718510884884106529": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617KPhp",
+      "clip_id": "uymIhtWVRT",
+      "posted": "2026-12-12",
+      "views": 580,
+      "typical_views": 552.5,
+      "ratio": 1.05,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7718417833113193767": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617J3A8",
+      "clip_id": "qTOE8EMkPz",
+      "posted": "2026-12-12",
+      "views": 538,
+      "typical_views": 552.5,
+      "ratio": 0.97,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7718417045473348903": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617IRZg",
+      "clip_id": "5FbIW6xywU",
+      "posted": "2026-12-12",
+      "views": 495,
+      "typical_views": 552.5,
+      "ratio": 0.9,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7718045483750460711": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617KPhp",
+      "clip_id": "UPww1McUki",
+      "posted": "2026-12-11",
+      "views": 557,
+      "typical_views": 552.5,
+      "ratio": 1.01,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7718044435774229793": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617IRZg",
+      "clip_id": "6zudCGwc6g",
+      "posted": "2026-12-11",
+      "views": 574,
+      "typical_views": 552.5,
+      "ratio": 1.04,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7717674617296522535": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617IRZg",
+      "clip_id": "uzVCNGJsIF",
+      "posted": "2026-12-10",
+      "views": 572,
+      "typical_views": 552.5,
+      "ratio": 1.04,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7717302773909441831": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617IRZg",
+      "clip_id": "sHr5rE78PF",
+      "posted": "2026-12-09",
+      "views": 548,
+      "typical_views": 552.5,
+      "ratio": 0.99,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7716931715695971623": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617Bt0O",
+      "clip_id": "RS7bpAUfkM",
+      "posted": "2026-12-08",
+      "views": 529,
+      "typical_views": 552.5,
+      "ratio": 0.96,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7716931427387919649": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617IRZg",
+      "clip_id": "hnySkOH4m2",
+      "posted": "2026-12-08",
+      "views": 536,
+      "typical_views": 552.5,
+      "ratio": 0.97,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7716562680902962471": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617Cx3a",
+      "clip_id": "bzrUf7iO1j",
+      "posted": "2026-12-07",
+      "views": 525,
+      "typical_views": 552.5,
+      "ratio": 0.95,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7716561904071609639": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617IRZg",
+      "clip_id": "CkVXMVxU52",
+      "posted": "2026-12-07",
+      "views": 520,
+      "typical_views": 552.5,
+      "ratio": 0.94,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7716190307561295143": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617IRZg",
+      "clip_id": "fjz6Xvpwqp",
+      "posted": "2026-12-06",
+      "views": 446,
+      "typical_views": 552.5,
+      "ratio": 0.81,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7716189793067027751": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617IRZg",
+      "clip_id": "MUbGhhvx9a",
+      "posted": "2026-12-06",
+      "views": 443,
+      "typical_views": 552.5,
+      "ratio": 0.8,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7715819232218451233": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617IRZg",
+      "clip_id": "deT2Q2fY2h",
+      "posted": "2026-12-05",
+      "views": 459,
+      "typical_views": 552.5,
+      "ratio": 0.83,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7715818976466439463": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617J3A8",
+      "clip_id": "h5qRDwM01M",
+      "posted": "2026-12-05",
+      "views": 490,
+      "typical_views": 552.5,
+      "ratio": 0.89,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7715449179128040743": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617KPhp",
+      "clip_id": "mNU5CcWwNq",
+      "posted": "2026-12-04",
+      "views": 517,
+      "typical_views": 552.5,
+      "ratio": 0.94,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7715447375707295015": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617IRZg",
+      "clip_id": "CuaSq4sVFH",
+      "posted": "2026-12-04",
+      "views": 548,
+      "typical_views": 552.5,
+      "ratio": 0.99,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7715076796940635431": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617IRZg",
+      "clip_id": "bOz79UnIhE",
+      "posted": "2026-12-03",
+      "views": 977,
+      "typical_views": 552.5,
+      "ratio": 1.77,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7714706990492060961": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617IRZg",
+      "clip_id": "HvKmCAfMla",
+      "posted": "2026-12-02",
+      "views": 593,
+      "typical_views": 552.5,
+      "ratio": 1.07,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7714333886435708199": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617Bt0O",
+      "clip_id": "phpWKVZKEU",
+      "posted": "2026-12-01",
+      "views": 641,
+      "typical_views": 552.5,
+      "ratio": 1.16,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7714333643342187809": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617IRZg",
+      "clip_id": "anB5JktnEi",
+      "posted": "2026-12-01",
+      "views": 591,
+      "typical_views": 552.5,
+      "ratio": 1.07,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7713965113908137255": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617IRZg",
+      "clip_id": "F7PMU3Enav",
+      "posted": "2026-11-30",
+      "views": 584,
+      "typical_views": 552.5,
+      "ratio": 1.06,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7713963533330828577": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617Cx3a",
+      "clip_id": "LBqW1Rmvdn",
+      "posted": "2026-11-30",
+      "views": 611,
+      "typical_views": 552.5,
+      "ratio": 1.11,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7713594011457457447": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617IRZg",
+      "clip_id": "yHMvP7PzuO",
+      "posted": "2026-11-29",
+      "views": 574,
+      "typical_views": 552.5,
+      "ratio": 1.04,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7713592452887711009": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617IRZg",
+      "clip_id": "Qmkfvvg3dI",
+      "posted": "2026-11-29",
+      "views": 583,
+      "typical_views": 552.5,
+      "ratio": 1.06,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7713223161499700513": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617J3A8",
+      "clip_id": "zCP7v8fDs6",
+      "posted": "2026-11-28",
+      "views": 632,
+      "typical_views": 552.5,
+      "ratio": 1.14,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7713222908016938279": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617IRZg",
+      "clip_id": "zNLH47acmx",
+      "posted": "2026-11-28",
+      "views": 583,
+      "typical_views": 552.5,
+      "ratio": 1.06,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7712851076906552615": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617KPhp",
+      "clip_id": "ratTr8UJDy",
+      "posted": "2026-11-27",
+      "views": 615,
+      "typical_views": 552.5,
+      "ratio": 1.11,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7712850804998163745": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617IRZg",
+      "clip_id": "MaDE4AEtoS",
+      "posted": "2026-11-27",
+      "views": 649,
+      "typical_views": 552.5,
+      "ratio": 1.17,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7712480481920437543": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617IRZg",
+      "clip_id": "UAJqoDS4es",
+      "posted": "2026-11-26",
+      "views": 561,
+      "typical_views": 552.5,
+      "ratio": 1.02,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7712108116023774503": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617IRZg",
+      "clip_id": "0kkwXmBUwX",
+      "posted": "2026-11-25",
+      "views": 599,
+      "typical_views": 552.5,
+      "ratio": 1.08,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7711738575938702625": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617IRZg",
+      "clip_id": "50prAiJaAY",
+      "posted": "2026-11-24",
+      "views": 481,
+      "typical_views": 552.5,
+      "ratio": 0.87,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7711737545050180903": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617Bt0O",
+      "clip_id": "5MlCRS5dWV",
+      "posted": "2026-11-24",
+      "views": 627,
+      "typical_views": 552.5,
+      "ratio": 1.13,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7711367486960061728": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617IRZg",
+      "clip_id": "LqEMb1Wn8k",
+      "posted": "2026-11-23",
+      "views": 584,
+      "typical_views": 552.5,
+      "ratio": 1.06,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7711365988624731425": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617Cx3a",
+      "clip_id": "ilHuytTB8b",
+      "posted": "2026-11-23",
+      "views": 180,
+      "typical_views": 552.5,
+      "ratio": 0.33,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7710994858290318625": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617IRZg",
+      "clip_id": "WtjjI8fft9",
+      "posted": "2026-11-22",
+      "views": 622,
+      "typical_views": 552.5,
+      "ratio": 1.13,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7710994606241893665": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617IRZg",
+      "clip_id": "hpWwshjKOb",
+      "posted": "2026-11-22",
+      "views": 632,
+      "typical_views": 552.5,
+      "ratio": 1.14,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7710624813928156449": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617IRZg",
+      "clip_id": "cozasLhDCM",
+      "posted": "2026-11-21",
+      "views": 202,
+      "typical_views": 552.5,
+      "ratio": 0.37,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7710624068055174432": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617J3A8",
+      "clip_id": "QSeikNZ5tM",
+      "posted": "2026-11-21",
+      "views": 196,
+      "typical_views": 552.5,
+      "ratio": 0.35,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7710253986707688737": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617KPhp",
+      "clip_id": "8sRVHnZ6Qu",
+      "posted": "2026-11-20",
+      "views": 97,
+      "typical_views": 552.5,
+      "ratio": 0.18,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7710253730033143073": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617IRZg",
+      "clip_id": "FBLUsuRRYj",
+      "posted": "2026-11-20",
+      "views": 191,
+      "typical_views": 552.5,
+      "ratio": 0.35,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7709882127340424480": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617IRZg",
+      "clip_id": "Aah8sGPolX",
+      "posted": "2026-11-19",
+      "views": 634,
+      "typical_views": 552.5,
+      "ratio": 1.15,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7709511828572851488": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617IRZg",
+      "clip_id": "yPlnlXwOZo",
+      "posted": "2026-11-18",
+      "views": 253,
+      "typical_views": 552.5,
+      "ratio": 0.46,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7709139693220236576": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617IRZg",
+      "clip_id": "v7yRGbyB7S",
+      "posted": "2026-11-17",
+      "views": 254,
+      "typical_views": 552.5,
+      "ratio": 0.46,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7709138935691185441": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617Bt0O",
+      "clip_id": "Tk3120Ex7g",
+      "posted": "2026-11-17",
+      "views": 265,
+      "typical_views": 552.5,
+      "ratio": 0.48,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7708769128781335840": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617IRZg",
+      "clip_id": "FupsyfSDES",
+      "posted": "2026-11-16",
+      "views": 271,
+      "typical_views": 552.5,
+      "ratio": 0.49,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7708768361378843936": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617Cx3a",
+      "clip_id": "VxGCDKNcU6",
+      "posted": "2026-11-16",
+      "views": 185,
+      "typical_views": 552.5,
+      "ratio": 0.33,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7708398547678285089": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617IRZg",
+      "clip_id": "SlJSIYL8l2",
+      "posted": "2026-11-15",
+      "views": 219,
+      "typical_views": 552.5,
+      "ratio": 0.4,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7708398307491499296": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617IRZg",
+      "clip_id": "QI87gPEwMz",
+      "posted": "2026-11-15",
+      "views": 209,
+      "typical_views": 552.5,
+      "ratio": 0.38,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7708027459609873697": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617IRZg",
+      "clip_id": "fesSgyI95R",
+      "posted": "2026-11-14",
+      "views": 660,
+      "typical_views": 552.5,
+      "ratio": 1.19,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7708026966699511072": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617J3A8",
+      "clip_id": "5xSugOQYoL",
+      "posted": "2026-11-14",
+      "views": 690,
+      "typical_views": 552.5,
+      "ratio": 1.25,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7707656639683267872": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617IRZg",
+      "clip_id": "P4m7aWymNN",
+      "posted": "2026-11-13",
+      "views": 633,
+      "typical_views": 552.5,
+      "ratio": 1.15,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7707655871441931552": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617KPhp",
+      "clip_id": "qcwPhKFUlJ",
+      "posted": "2026-11-13",
+      "views": 636,
+      "typical_views": 552.5,
+      "ratio": 1.15,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7707283239408356641": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617IRZg",
+      "clip_id": "Gv7DhVzUZo",
+      "posted": "2026-11-12",
+      "views": 664,
+      "typical_views": 552.5,
+      "ratio": 1.2,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7706911900428176672": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617IRZg",
+      "clip_id": "z8yunZ5Vg6",
+      "posted": "2026-11-11",
+      "views": 649,
+      "typical_views": 552.5,
+      "ratio": 1.17,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7706543382373387552": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617IRZg",
+      "clip_id": "O2KmErhfwp",
+      "posted": "2026-11-10",
+      "views": 208,
+      "typical_views": 552.5,
+      "ratio": 0.38,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7706543125447085345": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617Bt0O",
+      "clip_id": "J3GLJnAPst",
+      "posted": "2026-11-10",
+      "views": 237,
+      "typical_views": 552.5,
+      "ratio": 0.43,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7706172295496125728": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617IRZg",
+      "clip_id": "BhKChqquHE",
+      "posted": "2026-11-09",
+      "views": 225,
+      "typical_views": 552.5,
+      "ratio": 0.41,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7706172039958187296": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617Cx3a",
+      "clip_id": "lPJ9DfgPD8",
+      "posted": "2026-11-09",
+      "views": 220,
+      "typical_views": 552.5,
+      "ratio": 0.4,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7705801230857325856": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617IRZg",
+      "clip_id": "0OK5SHvuCS",
+      "posted": "2026-11-08",
+      "views": 232,
+      "typical_views": 552.5,
+      "ratio": 0.42,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7705800954469256480": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617IRZg",
+      "clip_id": "Z4tjCNIYIG",
+      "posted": "2026-11-08",
+      "views": 219,
+      "typical_views": 552.5,
+      "ratio": 0.4,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7705429875720523041": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617J3A8",
+      "clip_id": "1c4BHYl8z9",
+      "posted": "2026-11-07",
+      "views": 676,
+      "typical_views": 552.5,
+      "ratio": 1.22,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7705428847864450337": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617IRZg",
+      "clip_id": "fjz6Xvpwqp",
+      "posted": "2026-11-07",
+      "views": 670,
+      "typical_views": 552.5,
+      "ratio": 1.21,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7705057746231627040": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617KPhp",
+      "clip_id": "azWzM1NaQ9",
+      "posted": "2026-11-06",
+      "views": 844,
+      "typical_views": 552.5,
+      "ratio": 1.53,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7705057212674084128": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617IRZg",
+      "clip_id": "Qmkfvvg3dI",
+      "posted": "2026-11-06",
+      "views": 716,
+      "typical_views": 552.5,
+      "ratio": 1.3,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7704685642852175136": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617IRZg",
+      "clip_id": "hpWwshjKOb",
+      "posted": "2026-11-05",
+      "views": 659,
+      "typical_views": 552.5,
+      "ratio": 1.19,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7704316129103121697": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617IRZg",
+      "clip_id": "QI87gPEwMz",
+      "posted": "2026-11-04",
+      "views": 668,
+      "typical_views": 552.5,
+      "ratio": 1.21,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7703945778355637537": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091617IRZg",
+      "clip_id": "0OK5SHvuCS",
+      "posted": "2026-11-03",
+      "views": 1806,
+      "typical_views": 552.5,
+      "ratio": 3.27,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7699831132728102176": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091609OaIp",
+      "clip_id": "tmgG5ZJryd",
+      "posted": "2026-10-23",
+      "views": 254,
+      "typical_views": 552.5,
+      "ratio": 0.46,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7699459542320467232": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091609OaIp",
+      "clip_id": "qRkcIL1f4U",
+      "posted": "2026-10-22",
+      "views": 706,
+      "typical_views": 552.5,
+      "ratio": 1.28,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7699089217506331936": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091609OaIp",
+      "clip_id": "iCd4WbImkB",
+      "posted": "2026-10-21",
+      "views": 270,
+      "typical_views": 552.5,
+      "ratio": 0.49,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7698718379128966433": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091609OaIp",
+      "clip_id": "UnuUdYpAdz",
+      "posted": "2026-10-20",
+      "views": 272,
+      "typical_views": 552.5,
+      "ratio": 0.49,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7698348085700726049": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091609OaIp",
+      "clip_id": "2VDjQ5BVju",
+      "posted": "2026-10-19",
+      "views": 284,
+      "typical_views": 552.5,
+      "ratio": 0.51,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7697976992402115873": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091609OaIp",
+      "clip_id": "0My0bltLMx",
+      "posted": "2026-10-18",
+      "views": 892,
+      "typical_views": 552.5,
+      "ratio": 1.61,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7697604623300939040": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091609OaIp",
+      "clip_id": "eRHrQL87WG",
+      "posted": "2026-10-17",
+      "views": 715,
+      "typical_views": 552.5,
+      "ratio": 1.29,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7697234570583837984": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091609OaIp",
+      "clip_id": "IEua9iPjlM",
+      "posted": "2026-10-16",
+      "views": 687,
+      "typical_views": 552.5,
+      "ratio": 1.24,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7696863747561803041": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091609OaIp",
+      "clip_id": "zdQO4cs9oK",
+      "posted": "2026-10-15",
+      "views": 250,
+      "typical_views": 552.5,
+      "ratio": 0.45,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7696492150539685153": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091609OaIp",
+      "clip_id": "bLnee15GsU",
+      "posted": "2026-10-14",
+      "views": 772,
+      "typical_views": 552.5,
+      "ratio": 1.4,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7696119771359644960": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091609OaIp",
+      "clip_id": "2W2FjxL8Bn",
+      "posted": "2026-10-13",
+      "views": 765,
+      "typical_views": 552.5,
+      "ratio": 1.38,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7695749718172880161": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091609OaIp",
+      "clip_id": "5zLcwakgZS",
+      "posted": "2026-10-12",
+      "views": 700,
+      "typical_views": 552.5,
+      "ratio": 1.27,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7695378897201925409": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091609OaIp",
+      "clip_id": "ufW7BpUqRz",
+      "posted": "2026-10-11",
+      "views": 731,
+      "typical_views": 552.5,
+      "ratio": 1.32,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7695008581757816097": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091609OaIp",
+      "clip_id": "sldeUc9YIy",
+      "posted": "2026-10-10",
+      "views": 740,
+      "typical_views": 552.5,
+      "ratio": 1.34,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7694637757435497760": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091609OaIp",
+      "clip_id": "fFXUNST59U",
+      "posted": "2026-10-09",
+      "views": 677,
+      "typical_views": 552.5,
+      "ratio": 1.23,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7694266687180393761": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091609OaIp",
+      "clip_id": "oYHIksmpsH",
+      "posted": "2026-10-08",
+      "views": 754,
+      "typical_views": 552.5,
+      "ratio": 1.36,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7693895598889651489": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091609OaIp",
+      "clip_id": "jwGwraiOdU",
+      "posted": "2026-10-07",
+      "views": 697,
+      "typical_views": 552.5,
+      "ratio": 1.26,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7693523459086880033": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091609OaIp",
+      "clip_id": "XtqVSnOHnW",
+      "posted": "2026-10-06",
+      "views": 836,
+      "typical_views": 552.5,
+      "ratio": 1.51,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7693151092724583713": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091609OaIp",
+      "clip_id": "saAcoow81a",
+      "posted": "2026-10-05",
+      "views": 921,
+      "typical_views": 552.5,
+      "ratio": 1.67,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7692780018484661536": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091609OaIp",
+      "clip_id": "5rAXQaC0LI",
+      "posted": "2026-10-04",
+      "views": 308,
+      "typical_views": 552.5,
+      "ratio": 0.56,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7692410198606023969": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091609OaIp",
+      "clip_id": "ZvDeHvJU1X",
+      "posted": "2026-10-03",
+      "views": 775,
+      "typical_views": 552.5,
+      "ratio": 1.4,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7692039119270137120": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091609OaIp",
+      "clip_id": "kLxEMMbkeq",
+      "posted": "2026-10-02",
+      "views": 683,
+      "typical_views": 552.5,
+      "ratio": 1.24,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7691668323183971617": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091609OaIp",
+      "clip_id": "dtrYtRLVBR",
+      "posted": "2026-10-01",
+      "views": 710,
+      "typical_views": 552.5,
+      "ratio": 1.29,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7691297488954756385": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091609OaIp",
+      "clip_id": "Ri1EdOeP8y",
+      "posted": "2026-09-30",
+      "views": 750,
+      "typical_views": 552.5,
+      "ratio": 1.36,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7690924610543488288": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091609OaIp",
+      "clip_id": "tDf3VqGCVz",
+      "posted": "2026-09-29",
+      "views": 252,
+      "typical_views": 552.5,
+      "ratio": 0.46,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7690555340001168672": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091609OaIp",
+      "clip_id": "Y8z9cWjjgl",
+      "posted": "2026-09-28",
+      "views": 294,
+      "typical_views": 552.5,
+      "ratio": 0.53,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7690183196499135777": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091609OaIp",
+      "clip_id": "51Rm1sdHmt",
+      "posted": "2026-09-27",
+      "views": 287,
+      "typical_views": 552.5,
+      "ratio": 0.52,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7689813399500279073": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091609OaIp",
+      "clip_id": "XbCPO5JiwB",
+      "posted": "2026-09-26",
+      "views": 290,
+      "typical_views": 552.5,
+      "ratio": 0.52,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7689440005978197281": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091609OaIp",
+      "clip_id": "pV2pm7towb",
+      "posted": "2026-09-25",
+      "views": 721,
+      "typical_views": 552.5,
+      "ratio": 1.3,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7689069671353519393": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091609OaIp",
+      "clip_id": "oAh21o58by",
+      "posted": "2026-09-24",
+      "views": 2615,
+      "typical_views": 552.5,
+      "ratio": 4.73,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7688700161412828449": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091609OaIp",
+      "clip_id": "IehBft4mzQ",
+      "posted": "2026-09-23",
+      "views": 955,
+      "typical_views": 552.5,
+      "ratio": 1.73,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7688328819807243553": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091609OaIp",
+      "clip_id": "TbMzcXaz1M",
+      "posted": "2026-09-22",
+      "views": 1091,
+      "typical_views": 552.5,
+      "ratio": 1.97,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7687958233562041633": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091609OaIp",
+      "clip_id": "Yr3oFV0c9H",
+      "posted": "2026-09-21",
+      "views": 277,
+      "typical_views": 552.5,
+      "ratio": 0.5,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7687587146726722849": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091609OaIp",
+      "clip_id": "rpDuX8KNKW",
+      "posted": "2026-09-20",
+      "views": 327,
+      "typical_views": 552.5,
+      "ratio": 0.59,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7686843454244015392": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091609OaIp",
+      "clip_id": "Z9zuVlOFhq",
+      "posted": "2026-09-18",
+      "views": 356,
+      "typical_views": 552.5,
+      "ratio": 0.64,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@juststartpodcastc/video/7686101270612036897": {
+      "account": "@juststartpodcastc",
+      "project_id": "P3091609OaIp",
+      "clip_id": "jDa97UOhSc",
+      "posted": "2026-09-16",
+      "views": 563,
+      "typical_views": 552.5,
+      "ratio": 1.02,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@timchaseclips/video/7720643825286270241": {
+      "account": "@timchaseclips",
+      "project_id": "P3091617KPhp",
+      "clip_id": "h1VhjIlZMH",
+      "posted": "2026-12-18",
+      "views": 653,
+      "typical_views": 219.0,
+      "ratio": 2.98,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@timchaseclips/video/7720581946849381671": {
+      "account": "@timchaseclips",
+      "project_id": "P3091617IRZg",
+      "clip_id": "zNLH47acmx",
+      "posted": "2026-12-18",
+      "views": 672,
+      "typical_views": 219.0,
+      "ratio": 3.07,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@timchaseclips/video/7720210180356443425": {
+      "account": "@timchaseclips",
+      "project_id": "P3091617J3A8",
+      "clip_id": "USolfx7KA0",
+      "posted": "2026-12-17",
+      "views": 211,
+      "typical_views": 219.0,
+      "ratio": 0.96,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@timchaseclips/video/7719840324046032161": {
+      "account": "@timchaseclips",
+      "project_id": "P3091617Cx3a",
+      "clip_id": "RTYQqFNrXU",
+      "posted": "2026-12-16",
+      "views": 211,
+      "typical_views": 219.0,
+      "ratio": 0.96,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@timchaseclips/video/7719528987747224865": {
+      "account": "@timchaseclips",
+      "project_id": "P3091617Bt0O",
+      "clip_id": "C8yb3kv2qx",
+      "posted": "2026-12-15",
+      "views": 230,
+      "typical_views": 219.0,
+      "ratio": 1.05,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@timchaseclips/video/7719467386742607143": {
+      "account": "@timchaseclips",
+      "project_id": "P3091617IRZg",
+      "clip_id": "bOz79UnIhE",
+      "posted": "2026-12-15",
+      "views": 204,
+      "typical_views": 219.0,
+      "ratio": 0.93,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@timchaseclips/video/7719159720359087399": {
+      "account": "@timchaseclips",
+      "project_id": "P3091617Cx3a",
+      "clip_id": "uss33To7LU",
+      "posted": "2026-12-14",
+      "views": 216,
+      "typical_views": 219.0,
+      "ratio": 0.99,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@timchaseclips/video/7719098081274367271": {
+      "account": "@timchaseclips",
+      "project_id": "P3091617J3A8",
+      "clip_id": "ziH2I1kVBr",
+      "posted": "2026-12-14",
+      "views": 200,
+      "typical_views": 219.0,
+      "ratio": 0.91,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@timchaseclips/video/7718787893757594913": {
+      "account": "@timchaseclips",
+      "project_id": "P3091617IRZg",
+      "clip_id": "Z4tjCNIYIG",
+      "posted": "2026-12-13",
+      "views": 593,
+      "typical_views": 219.0,
+      "ratio": 2.71,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@timchaseclips/video/7718417046853176615": {
+      "account": "@timchaseclips",
+      "project_id": "P3091617J3A8",
+      "clip_id": "qTOE8EMkPz",
+      "posted": "2026-12-12",
+      "views": 278,
+      "typical_views": 219.0,
+      "ratio": 1.27,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@timchaseclips/video/7718045719340404001": {
+      "account": "@timchaseclips",
+      "project_id": "P3091617KPhp",
+      "clip_id": "UPww1McUki",
+      "posted": "2026-12-11",
+      "views": 228,
+      "typical_views": 219.0,
+      "ratio": 1.04,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@timchaseclips/video/7716933746372414753": {
+      "account": "@timchaseclips",
+      "project_id": "P3091617Bt0O",
+      "clip_id": "RS7bpAUfkM",
+      "posted": "2026-12-08",
+      "views": 370,
+      "typical_views": 219.0,
+      "ratio": 1.69,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@timchaseclips/video/7716561660982447399": {
+      "account": "@timchaseclips",
+      "project_id": "P3091617Cx3a",
+      "clip_id": "bzrUf7iO1j",
+      "posted": "2026-12-07",
+      "views": 316,
+      "typical_views": 219.0,
+      "ratio": 1.44,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@timchaseclips/video/7716189797265526049": {
+      "account": "@timchaseclips",
+      "project_id": "P3091617IRZg",
+      "clip_id": "fjz6Xvpwqp",
+      "posted": "2026-12-06",
+      "views": 222,
+      "typical_views": 219.0,
+      "ratio": 1.01,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@timchaseclips/video/7715818970435144993": {
+      "account": "@timchaseclips",
+      "project_id": "P3091617J3A8",
+      "clip_id": "h5qRDwM01M",
+      "posted": "2026-12-05",
+      "views": 479,
+      "typical_views": 219.0,
+      "ratio": 2.19,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@timchaseclips/video/7715446857970781473": {
+      "account": "@timchaseclips",
+      "project_id": "P3091617KPhp",
+      "clip_id": "mNU5CcWwNq",
+      "posted": "2026-12-04",
+      "views": 272,
+      "typical_views": 219.0,
+      "ratio": 1.24,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@timchaseclips/video/7714334378976890151": {
+      "account": "@timchaseclips",
+      "project_id": "P3091617Bt0O",
+      "clip_id": "phpWKVZKEU",
+      "posted": "2026-12-01",
+      "views": 220,
+      "typical_views": 219.0,
+      "ratio": 1.0,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@timchaseclips/video/7713963541664910631": {
+      "account": "@timchaseclips",
+      "project_id": "P3091617Cx3a",
+      "clip_id": "LBqW1Rmvdn",
+      "posted": "2026-11-30",
+      "views": 177,
+      "typical_views": 219.0,
+      "ratio": 0.81,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@timchaseclips/video/7713593496996924705": {
+      "account": "@timchaseclips",
+      "project_id": "P3091617IRZg",
+      "clip_id": "Qmkfvvg3dI",
+      "posted": "2026-11-29",
+      "views": 213,
+      "typical_views": 219.0,
+      "ratio": 0.97,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@timchaseclips/video/7712851830333590823": {
+      "account": "@timchaseclips",
+      "project_id": "P3091617KPhp",
+      "clip_id": "ratTr8UJDy",
+      "posted": "2026-11-27",
+      "views": 187,
+      "typical_views": 219.0,
+      "ratio": 0.85,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@timchaseclips/video/7711737798553767207": {
+      "account": "@timchaseclips",
+      "project_id": "P3091617Bt0O",
+      "clip_id": "5MlCRS5dWV",
+      "posted": "2026-11-24",
+      "views": 620,
+      "typical_views": 219.0,
+      "ratio": 2.83,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@timchaseclips/video/7711365166885063968": {
+      "account": "@timchaseclips",
+      "project_id": "P3091617Cx3a",
+      "clip_id": "ilHuytTB8b",
+      "posted": "2026-11-23",
+      "views": 491,
+      "typical_views": 219.0,
+      "ratio": 2.24,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@timchaseclips/video/7710995655984024864": {
+      "account": "@timchaseclips",
+      "project_id": "P3091617IRZg",
+      "clip_id": "hpWwshjKOb",
+      "posted": "2026-11-22",
+      "views": 625,
+      "typical_views": 219.0,
+      "ratio": 2.85,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@timchaseclips/video/7710623262098672928": {
+      "account": "@timchaseclips",
+      "project_id": "P3091617J3A8",
+      "clip_id": "QSeikNZ5tM",
+      "posted": "2026-11-21",
+      "views": 623,
+      "typical_views": 219.0,
+      "ratio": 2.84,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@timchaseclips/video/7710252954837683488": {
+      "account": "@timchaseclips",
+      "project_id": "P3091617KPhp",
+      "clip_id": "8sRVHnZ6Qu",
+      "posted": "2026-11-20",
+      "views": 584,
+      "typical_views": 219.0,
+      "ratio": 2.67,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@timchaseclips/video/7709140996029828385": {
+      "account": "@timchaseclips",
+      "project_id": "P3091617Bt0O",
+      "clip_id": "Tk3120Ex7g",
+      "posted": "2026-11-17",
+      "views": 471,
+      "typical_views": 219.0,
+      "ratio": 2.15,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@timchaseclips/video/7708769400316366112": {
+      "account": "@timchaseclips",
+      "project_id": "P3091617Cx3a",
+      "clip_id": "VxGCDKNcU6",
+      "posted": "2026-11-16",
+      "views": 665,
+      "typical_views": 219.0,
+      "ratio": 3.04,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@timchaseclips/video/7708396746862251296": {
+      "account": "@timchaseclips",
+      "project_id": "P3091617IRZg",
+      "clip_id": "QI87gPEwMz",
+      "posted": "2026-11-15",
+      "views": 460,
+      "typical_views": 219.0,
+      "ratio": 2.1,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@timchaseclips/video/7708027469210602785": {
+      "account": "@timchaseclips",
+      "project_id": "P3091617J3A8",
+      "clip_id": "5xSugOQYoL",
+      "posted": "2026-11-14",
+      "views": 704,
+      "typical_views": 219.0,
+      "ratio": 3.21,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@timchaseclips/video/7707655606974369056": {
+      "account": "@timchaseclips",
+      "project_id": "P3091617KPhp",
+      "clip_id": "qcwPhKFUlJ",
+      "posted": "2026-11-13",
+      "views": 674,
+      "typical_views": 219.0,
+      "ratio": 3.08,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@timchaseclips/video/7706543372521049376": {
+      "account": "@timchaseclips",
+      "project_id": "P3091617Bt0O",
+      "clip_id": "J3GLJnAPst",
+      "posted": "2026-11-10",
+      "views": 449,
+      "typical_views": 219.0,
+      "ratio": 2.05,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@timchaseclips/video/7706169978541591840": {
+      "account": "@timchaseclips",
+      "project_id": "P3091617Cx3a",
+      "clip_id": "lPJ9DfgPD8",
+      "posted": "2026-11-09",
+      "views": 667,
+      "typical_views": 219.0,
+      "ratio": 3.05,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@timchaseclips/video/7705799395719105825": {
+      "account": "@timchaseclips",
+      "project_id": "P3091617IRZg",
+      "clip_id": "0OK5SHvuCS",
+      "posted": "2026-11-08",
+      "views": 603,
+      "typical_views": 219.0,
+      "ratio": 2.75,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@timchaseclips/video/7705429116496989472": {
+      "account": "@timchaseclips",
+      "project_id": "P3091617J3A8",
+      "clip_id": "1c4BHYl8z9",
+      "posted": "2026-11-07",
+      "views": 678,
+      "typical_views": 219.0,
+      "ratio": 3.1,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@timchaseclips/video/7705058520395287841": {
+      "account": "@timchaseclips",
+      "project_id": "P3091617KPhp",
+      "clip_id": "azWzM1NaQ9",
+      "posted": "2026-11-06",
+      "views": 1450,
+      "typical_views": 219.0,
+      "ratio": 6.62,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@foundermotivation/video/7720760091460357409": {
+      "account": "@foundermotivation",
+      "project_id": "P3091617IRZg",
+      "clip_id": "anB5JktnEi",
+      "posted": "2026-12-18",
+      "views": 595,
+      "typical_views": 218.0,
+      "ratio": 2.73,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@foundermotivation/video/7720642038277999911": {
+      "account": "@foundermotivation",
+      "project_id": "P3091617KPhp",
+      "clip_id": "h1VhjIlZMH",
+      "posted": "2026-12-18",
+      "views": 665,
+      "typical_views": 218.0,
+      "ratio": 3.05,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@foundermotivation/video/7720388481276562721": {
+      "account": "@foundermotivation",
+      "project_id": "P3091617IRZg",
+      "clip_id": "F7PMU3Enav",
+      "posted": "2026-12-17",
+      "views": 695,
+      "typical_views": 218.0,
+      "ratio": 3.19,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@foundermotivation/video/7720017104400878881": {
+      "account": "@foundermotivation",
+      "project_id": "P3091617J3A8",
+      "clip_id": "BWnZBxyuDi",
+      "posted": "2026-12-16",
+      "views": 219,
+      "typical_views": 218.0,
+      "ratio": 1.0,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@foundermotivation/video/7719646521213340961": {
+      "account": "@foundermotivation",
+      "project_id": "P3091617IRZg",
+      "clip_id": "HvKmCAfMla",
+      "posted": "2026-12-15",
+      "views": 215,
+      "typical_views": 218.0,
+      "ratio": 0.99,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@foundermotivation/video/7719529510407785761": {
+      "account": "@foundermotivation",
+      "project_id": "P3091617Bt0O",
+      "clip_id": "C8yb3kv2qx",
+      "posted": "2026-12-15",
+      "views": 197,
+      "typical_views": 218.0,
+      "ratio": 0.9,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@foundermotivation/video/7719276224970788135": {
+      "account": "@foundermotivation",
+      "project_id": "P3091617J3A8",
+      "clip_id": "gOVGOVnD2f",
+      "posted": "2026-12-14",
+      "views": 226,
+      "typical_views": 218.0,
+      "ratio": 1.04,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@foundermotivation/video/7719160250317671719": {
+      "account": "@foundermotivation",
+      "project_id": "P3091617Cx3a",
+      "clip_id": "uss33To7LU",
+      "posted": "2026-12-14",
+      "views": 214,
+      "typical_views": 218.0,
+      "ratio": 0.98,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@foundermotivation/video/7718788400349760801": {
+      "account": "@foundermotivation",
+      "project_id": "P3091617IRZg",
+      "clip_id": "Z4tjCNIYIG",
+      "posted": "2026-12-13",
+      "views": 603,
+      "typical_views": 218.0,
+      "ratio": 2.77,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@foundermotivation/video/7718416533613055271": {
+      "account": "@foundermotivation",
+      "project_id": "P3091617J3A8",
+      "clip_id": "qTOE8EMkPz",
+      "posted": "2026-12-12",
+      "views": 303,
+      "typical_views": 218.0,
+      "ratio": 1.39,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@foundermotivation/video/7718046256643329319": {
+      "account": "@foundermotivation",
+      "project_id": "P3091617KPhp",
+      "clip_id": "UPww1McUki",
+      "posted": "2026-12-11",
+      "views": 148,
+      "typical_views": 218.0,
+      "ratio": 0.68,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@foundermotivation/video/7716931706682494247": {
+      "account": "@foundermotivation",
+      "project_id": "P3091617Bt0O",
+      "clip_id": "RS7bpAUfkM",
+      "posted": "2026-12-08",
+      "views": 435,
+      "typical_views": 218.0,
+      "ratio": 2.0,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@foundermotivation/video/7716561152142069031": {
+      "account": "@foundermotivation",
+      "project_id": "P3091617Cx3a",
+      "clip_id": "bzrUf7iO1j",
+      "posted": "2026-12-07",
+      "views": 194,
+      "typical_views": 218.0,
+      "ratio": 0.89,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@foundermotivation/video/7716191599939669281": {
+      "account": "@foundermotivation",
+      "project_id": "P3091617IRZg",
+      "clip_id": "fjz6Xvpwqp",
+      "posted": "2026-12-06",
+      "views": 200,
+      "typical_views": 218.0,
+      "ratio": 0.92,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@foundermotivation/video/7715818712565042471": {
+      "account": "@foundermotivation",
+      "project_id": "P3091617J3A8",
+      "clip_id": "h5qRDwM01M",
+      "posted": "2026-12-05",
+      "views": 207,
+      "typical_views": 218.0,
+      "ratio": 0.95,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@foundermotivation/video/7715448653489425697": {
+      "account": "@foundermotivation",
+      "project_id": "P3091617KPhp",
+      "clip_id": "mNU5CcWwNq",
+      "posted": "2026-12-04",
+      "views": 624,
+      "typical_views": 218.0,
+      "ratio": 2.86,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@foundermotivation/video/7714335918802455847": {
+      "account": "@foundermotivation",
+      "project_id": "P3091617Bt0O",
+      "clip_id": "phpWKVZKEU",
+      "posted": "2026-12-01",
+      "views": 636,
+      "typical_views": 218.0,
+      "ratio": 2.92,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@foundermotivation/video/7713965077514308897": {
+      "account": "@foundermotivation",
+      "project_id": "P3091617Cx3a",
+      "clip_id": "LBqW1Rmvdn",
+      "posted": "2026-11-30",
+      "views": 569,
+      "typical_views": 218.0,
+      "ratio": 2.61,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@foundermotivation/video/7713592198826183975": {
+      "account": "@foundermotivation",
+      "project_id": "P3091617IRZg",
+      "clip_id": "Qmkfvvg3dI",
+      "posted": "2026-11-29",
+      "views": 616,
+      "typical_views": 218.0,
+      "ratio": 2.83,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@foundermotivation/video/7713220576764071201": {
+      "account": "@foundermotivation",
+      "project_id": "P3091617J3A8",
+      "clip_id": "zCP7v8fDs6",
+      "posted": "2026-11-28",
+      "views": 622,
+      "typical_views": 218.0,
+      "ratio": 2.85,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@foundermotivation/video/7712849243102350625": {
+      "account": "@foundermotivation",
+      "project_id": "P3091617KPhp",
+      "clip_id": "ratTr8UJDy",
+      "posted": "2026-11-27",
+      "views": 617,
+      "typical_views": 218.0,
+      "ratio": 2.83,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@foundermotivation/video/7711738604233526567": {
+      "account": "@foundermotivation",
+      "project_id": "P3091617Bt0O",
+      "clip_id": "5MlCRS5dWV",
+      "posted": "2026-11-24",
+      "views": 576,
+      "typical_views": 218.0,
+      "ratio": 2.64,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@foundermotivation/video/7711366712276438305": {
+      "account": "@foundermotivation",
+      "project_id": "P3091617Cx3a",
+      "clip_id": "ilHuytTB8b",
+      "posted": "2026-11-23",
+      "views": 540,
+      "typical_views": 218.0,
+      "ratio": 2.48,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@foundermotivation/video/7710996168892861729": {
+      "account": "@foundermotivation",
+      "project_id": "P3091617IRZg",
+      "clip_id": "hpWwshjKOb",
+      "posted": "2026-11-22",
+      "views": 640,
+      "typical_views": 218.0,
+      "ratio": 2.94,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@foundermotivation/video/7710624575783996705": {
+      "account": "@foundermotivation",
+      "project_id": "P3091617J3A8",
+      "clip_id": "QSeikNZ5tM",
+      "posted": "2026-11-21",
+      "views": 625,
+      "typical_views": 218.0,
+      "ratio": 2.87,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@foundermotivation/video/7710253232861220129": {
+      "account": "@foundermotivation",
+      "project_id": "P3091617KPhp",
+      "clip_id": "8sRVHnZ6Qu",
+      "posted": "2026-11-20",
+      "views": 81,
+      "typical_views": 218.0,
+      "ratio": 0.37,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@foundermotivation/video/7709140219978665249": {
+      "account": "@foundermotivation",
+      "project_id": "P3091617Bt0O",
+      "clip_id": "Tk3120Ex7g",
+      "posted": "2026-11-17",
+      "views": 367,
+      "typical_views": 218.0,
+      "ratio": 1.68,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@foundermotivation/video/7708769135391542560": {
+      "account": "@foundermotivation",
+      "project_id": "P3091617Cx3a",
+      "clip_id": "VxGCDKNcU6",
+      "posted": "2026-11-16",
+      "views": 655,
+      "typical_views": 218.0,
+      "ratio": 3.0,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@foundermotivation/video/7708397798860786976": {
+      "account": "@foundermotivation",
+      "project_id": "P3091617IRZg",
+      "clip_id": "QI87gPEwMz",
+      "posted": "2026-11-15",
+      "views": 682,
+      "typical_views": 218.0,
+      "ratio": 3.13,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@foundermotivation/video/7708026190585466144": {
+      "account": "@foundermotivation",
+      "project_id": "P3091617J3A8",
+      "clip_id": "5xSugOQYoL",
+      "posted": "2026-11-14",
+      "views": 697,
+      "typical_views": 218.0,
+      "ratio": 3.2,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@foundermotivation/video/7707656134030560544": {
+      "account": "@foundermotivation",
+      "project_id": "P3091617KPhp",
+      "clip_id": "qcwPhKFUlJ",
+      "posted": "2026-11-13",
+      "views": 319,
+      "typical_views": 218.0,
+      "ratio": 1.46,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@foundermotivation/video/7706542869347061024": {
+      "account": "@foundermotivation",
+      "project_id": "P3091617Bt0O",
+      "clip_id": "J3GLJnAPst",
+      "posted": "2026-11-10",
+      "views": 674,
+      "typical_views": 218.0,
+      "ratio": 3.09,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@foundermotivation/video/7706170766198410528": {
+      "account": "@foundermotivation",
+      "project_id": "P3091617Cx3a",
+      "clip_id": "lPJ9DfgPD8",
+      "posted": "2026-11-09",
+      "views": 638,
+      "typical_views": 218.0,
+      "ratio": 2.93,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@foundermotivation/video/7705800701208792352": {
+      "account": "@foundermotivation",
+      "project_id": "P3091617IRZg",
+      "clip_id": "0OK5SHvuCS",
+      "posted": "2026-11-08",
+      "views": 647,
+      "typical_views": 218.0,
+      "ratio": 2.97,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@foundermotivation/video/7705429631402265889": {
+      "account": "@foundermotivation",
+      "project_id": "P3091617J3A8",
+      "clip_id": "1c4BHYl8z9",
+      "posted": "2026-11-07",
+      "views": 656,
+      "typical_views": 218.0,
+      "ratio": 3.01,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@foundermotivation/video/7705058010321718560": {
+      "account": "@foundermotivation",
+      "project_id": "P3091617KPhp",
+      "clip_id": "azWzM1NaQ9",
+      "posted": "2026-11-06",
+      "views": 1804,
+      "typical_views": 218.0,
+      "ratio": 8.28,
+      "checked": "2026-12-19"
+    },
+    "https://www.tiktok.com/@brightonentrepren/video/7720619091773377831": {
+      "account": "@brightonentrepren",
+      "project_id": "P3091617KPhp",
+      "clip_id": "FvAsNx7kDq",
+      "posted": "2026-12-18",
+      "views": 752,
+      "typical_views": 148,
+      "ratio": 5.08,
+      "checked": "2026-12-19"
+    }
+  }
 }
