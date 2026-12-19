@@ -202,7 +202,8 @@ def hub_page(guides, nl_form):
     url = f"{BASE}/start/"
     tiles = '    <div class="stage-grid">\n' + stage_tiles(guides, root="../").replace('href="../start/', 'href="') + "\n    </div>"
     which = "\n".join(f'      <li><a href="{s["slug"]}.html"><span>{esc(s["for"])}</span><b>{esc(s["name"])} →</b></a></li>' for s in STAGES)
-    body = [section(head_block("Six stages", "Where are you right now?") + "\n" + tiles),
+    body = [section(head_block("Who are you?", "Start from where you are", ("../for/", "Who it's for")) + '\n    <div class="stage-grid">\n<!-- AUDIENCES:TILES -->\n<!-- /AUDIENCES:TILES -->\n    </div>', "section tight"),
+            section(head_block("Six stages", "Where are you right now?") + "\n" + tiles),
             section('    <div class="split"><div class="prose-block"><span class="eyebrow">Not sure?</span><h2 class="h-lg">Pick the line that sounds most like you</h2>'
                     '<p>Most people are somewhere between two stages. Start with the earliest one that still feels unfinished.</p></div>'
                     f'<ul class="which">\n{which}\n    </ul></div>', "section tight")]

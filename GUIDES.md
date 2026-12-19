@@ -94,3 +94,9 @@ question, and a one-line LinkedIn post suggestion with the link tagged
 **first-customers:** How to use LinkedIn to win customers · Short-form video (TikTok, Reels, Shorts) for small businesses · How to write a sales message that gets replies · How to set up a referral scheme · Partnering with clubs, athletes and creators · How to start an email newsletter for your business · Building a community around your brand
 **funding:** How to apply for a Start Up Loan · SEIS advance assurance explained · How to pitch to angel investors · Business grants in the UK: where to look · Crowdfunding in the UK: rewards vs equity · Cash flow forecasting for beginners · How sponsorship works for athlete and creator businesses
 **grow:** How to raise your prices without losing customers · Freelancer or employee? Employment status and IR35 · Paying for your first contractor or freelancer · How to delegate when you've always done everything · Looking after yourself as a founder: workload and rest · Selling to clubs, leagues and governing bodies · Building a sports tech product people keep using
+
+## Who it's for (audience pages)
+`audiences.json` lists the six kinds of reader (first business, side hustle, footballers and athletes, creators, sports and fan
+tech, already started). `tools/build_audiences.py` (run by `tools/build_site.py`) builds `for/` (a four-step path, guides, tools
+and podcast stories for each) and the "Who are you?" tiles on the homepage and Start here (`<!-- AUDIENCES:TILES -->`).
+When a new guide or episode suits one of these readers better than what is listed, add its slug to that audience's list.

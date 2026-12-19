@@ -19,7 +19,7 @@ import datetime, html, json, os, re
 BASE = "https://juststartpodcast.com"
 CATS = ["Football", "Founders", "Mental fitness", "Fatherhood"]
 PAGES = ["index.html", "episode-guide.html", "articles.html", "about.html", "partners.html", "partner.html", "ask.html", "privacy.html", "editorial-standards.html", "media-kit.html", "thanks.html"]
-SUBDIRS = ("episodes/", "newsletter/", "news/", "guests/", "start/", "guides/", "toolkit/")
+SUBDIRS = ("episodes/", "newsletter/", "news/", "guests/", "start/", "guides/", "toolkit/", "for/")
 
 def read(p): return open(p, encoding="utf-8").read()
 def write(p, s): open(p, "w", encoding="utf-8").write(s)
@@ -117,6 +117,8 @@ def main():
     guest_files = bg.build_pages(arts, card, nl_form)
     spec5 = importlib.util.spec_from_file_location("bs", "tools/build_start.py"); bs = importlib.util.module_from_spec(spec5); spec5.loader.exec_module(bs)
     start_files, guides = bs.build(arts, card, nl_form)
+    spec6 = importlib.util.spec_from_file_location("ba", "tools/build_audiences.py"); ba = importlib.util.module_from_spec(spec6); spec6.loader.exec_module(ba)
+    start_files += ba.build(bs, arts, card)
     tool_files = ["toolkit/" + f for f in sorted(os.listdir("toolkit")) if f.endswith(".html")] if os.path.isdir("toolkit") else []
     by_slug = {a["slug"]: a for a in arts}
     files = [p for p in PAGES if os.path.exists(p)] + ["episodes/" + f for f in sorted(os.listdir("episodes")) if f.endswith(".html")] \
@@ -128,7 +130,7 @@ def main():
         page = p.replace(".html", "")
         h = header.replace("{{root}}", root)
         for k in ["episode-guide", "articles", "about", "partners", "partner", "start", "toolkit", "ask", "stories"]:
-            cur = page == k or (k == "articles" and p.startswith(("episodes/", "news/"))) or (k == "start" and p.startswith(("start/", "guides/"))) \
+            cur = page == k or (k == "articles" and p.startswith(("episodes/", "news/"))) or (k == "start" and p.startswith(("start/", "guides/", "for/"))) \
                 or (k == "toolkit" and p.startswith("toolkit/")) or (k == "episode-guide" and p.startswith("guests/"))
             h = h.replace("{{cur:%s}}" % k, ' aria-current="page"' if cur else "")
         s = between(s, "SITE:HEADER", h.strip())
@@ -146,6 +148,7 @@ def main():
             if art and p.startswith("episodes/"): s = bm.apply(bg.apply_related(s, art, arts, guests), art)
         if p == "index.html": s = between(bs.home_blocks(between(s, "ARTICLES:LATEST", latest_html), guides), "NEWS:SECTION", news_html)
         if p == "index.html": s = between(s, "NEWSLETTER:FORM", nl_form.replace("{{id}}", "home"))
+        if p in ("index.html", "start/index.html"): s = between(s, "AUDIENCES:TILES", ba.home_tiles("" if p == "index.html" else "../"))
         if p == "articles.html": s = between(s, "ARTICLES:ALL", all_html)
         if p in ("index.html", "partner.html", "media-kit.html") and stats_html():
             cells, note = stats_html(full=(p != "index.html"))

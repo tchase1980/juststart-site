@@ -409,3 +409,16 @@ img { max-width: 100%; display: block; }
 }
 
 @media (max-width: 760px) { .home-stages { display: none; } }
+
+/* ---------- Who it's for (tools/build_audiences.py) ---------- */
+.who-tile .num { font-size: 13px; }
+.path { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; }
+.path a { display: flex; gap: 14px; align-items: flex-start; height: 100%; box-sizing: border-box; padding: 20px; border-radius: 16px; background: #fff; border: 1px solid var(--paper-edge); text-decoration: none; transition: border-color .15s ease, transform .15s ease; }
+.path a:hover { border-color: var(--navy); transform: translateY(-2px); }
+.path .step-n { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--flame-flat); color: #fff; font-family: var(--display); font-weight: 600; font-size: 18px; }
+.path strong { display: block; font-family: var(--serif); font-weight: 600; font-size: 21px; line-height: 1.2; color: var(--ink); margin-bottom: 4px; }
+.path span span { color: var(--muted); font-size: 15px; }
+.nl-note { flex-basis: 100%; width: 100%; margin: 6px 0 0; font-size: 13px; color: inherit; opacity: .75; }
+.nl-note a { color: inherit; }
+@media (max-width: 980px) { .path { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 560px) { .path { grid-template-columns: 1fr; } }
