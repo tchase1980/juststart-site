@@ -1,6 +1,29 @@
 {
   "guides": [
     {
+      "date": "2026-12-19",
+      "slug": "how-to-raise-your-prices",
+      "stage": "grow",
+      "title": "How to raise your prices without losing customers",
+      "summary": "Work out what a price rise is worth, check your contracts, show the full price, tell customers well and stay within CMA rules on price changes.",
+      "read_minutes": 7,
+      "stories": [
+        "ryan-sparrowhawk-favourite-failure-sacked"
+      ],
+      "tools": [
+        "break-even",
+        "one-page-plan"
+      ],
+      "sources": [
+        "https://assets.publishing.service.gov.uk/media/6a609329b00f3323bf1a23f3/unfair_contract_terms_guidance.pdf",
+        "https://assets.publishing.service.gov.uk/media/691b10065a253e2c40d705d9/Price_transparency_-_CMA209_.pdf",
+        "https://www.gov.uk/cartels-price-fixing/types-of-anticompetitive-activity",
+        "https://www.gov.uk/government/publications/price-fixing-guidance-for-online-sellers/price-fixing-guidance-for-online-sellers",
+        "https://www.gov.uk/government/consultations/consultation-on-the-implementation-of-the-new-subscription-contracts-regime/outcome/government-response-to-consultation-on-the-implementation-of-the-new-subscription-contracts-regime-web-accessible-version"
+      ],
+      "checked": "2026-12-19"
+    },
+    {
       "date": "2026-12-18",
       "slug": "how-to-apply-for-a-start-up-loan",
       "stage": "funding",
