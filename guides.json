@@ -1,6 +1,32 @@
 {
   "guides": [
     {
+      "date": "2026-12-20",
+      "slug": "when-to-quit-your-job-to-start-a-business",
+      "stage": "idea",
+      "title": "When to quit your job and go full time on your business",
+      "summary": "How to decide when to go full time on evidence, work out your runway, and leave your job without tripping over your contract or first tax bill.",
+      "read_minutes": 8,
+      "stories": [
+        "ryan-sparrowhawk-cancer-scare-start-business"
+      ],
+      "tools": [
+        "break-even",
+        "one-page-plan"
+      ],
+      "sources": [
+        "https://www.gov.uk/handing-in-your-notice/giving-notice",
+        "https://www.gov.uk/handing-in-your-notice/garden-leave",
+        "https://www.gov.uk/handing-in-your-notice/payment-during-your-notice-period",
+        "https://www.gov.uk/handing-in-your-notice/restrictive-covenants",
+        "https://www.acas.org.uk/page-print/1334",
+        "https://www.gov.uk/holiday-entitlement-rights/taking-holiday-before-leaving-a-job",
+        "https://www.gov.uk/self-employed-national-insurance-rates",
+        "https://www.gov.uk/understand-self-assessment-bill/payments-on-account"
+      ],
+      "checked": "2026-12-20"
+    },
+    {
       "date": "2026-12-19",
       "slug": "how-to-raise-your-prices",
       "stage": "grow",
