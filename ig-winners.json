@@ -1,27 +1,38 @@
 {
-  "_note": "Daily Instagram winner: the best-performing TikTok from the day before, posted to @timchasetc and @just.startpod. See WINNERS.md step 4.",
-  "winners": [
-    {
-      "date": "2026-12-19",
-      "account": "@brightonentrepren",
-      "tiktok_url": "https://www.tiktok.com/@brightonentrepren/video/7720619091773377831",
-      "views": 752,
-      "typical_views": 148,
-      "ratio": 5.08,
-      "project_id": "P3091617KPhp",
-      "clip_id": "FvAsNx7kDq",
-      "guest": "Daniel Gainsford"
-    },
-    {
-      "date": "2026-12-20",
-      "account": "@foundermotivation",
-      "tiktok_url": "https://www.tiktok.com/@foundermotivation/video/7721129073870753057",
-      "views": 669,
-      "typical_views": 222.5,
-      "ratio": 3.01,
-      "project_id": "P3091617Cx3a",
-      "clip_id": "cnbGsYKBGS",
-      "guest": "Sam Thomas"
-    }
-  ]
+ "_note": "Daily Instagram winner: the best-performing TikTok from the day before, posted to @timchasetc and @just.startpod. See WINNERS.md step 4.",
+ "winners": [
+  {
+   "date": "2026-12-19",
+   "account": "@brightonentrepren",
+   "tiktok_url": "https://www.tiktok.com/@brightonentrepren/video/7720619091773377831",
+   "views": 752,
+   "typical_views": 148,
+   "ratio": 5.08,
+   "project_id": "P3091617KPhp",
+   "clip_id": "FvAsNx7kDq",
+   "guest": "Daniel Gainsford"
+  },
+  {
+   "date": "2026-12-20",
+   "account": "@foundermotivation",
+   "tiktok_url": "https://www.tiktok.com/@foundermotivation/video/7721129073870753057",
+   "views": 669,
+   "typical_views": 222.5,
+   "ratio": 3.01,
+   "project_id": "P3091617Cx3a",
+   "clip_id": "cnbGsYKBGS",
+   "guest": "Sam Thomas"
+  },
+  {
+   "date": "2026-12-21",
+   "account": "@foundermotivation",
+   "tiktok_url": "https://www.tiktok.com/@foundermotivation/video/7721386756335095079",
+   "views": 671,
+   "typical_views": 369,
+   "ratio": 1.82,
+   "project_id": "P3091617IRZg",
+   "clip_id": "BhKChqquHE",
+   "guest": "Samu Mura"
+  }
+ ]
 }
