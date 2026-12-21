@@ -287,9 +287,12 @@
         "https://gov.uk/register-employer",
         "https://www.gov.uk/employers-liability-insurance",
         "https://www.gov.uk/claim-employment-allowance/eligibility",
-        "https://www.thepensionsregulator.gov.uk/business-advisers/automatic-enrolment-guide-for-business-advisers/automatic-enrolment-earnings-threshold"
+        "https://www.thepensionsregulator.gov.uk/business-advisers/automatic-enrolment-guide-for-business-advisers/automatic-enrolment-earnings-threshold",
+        "https://www.gov.uk/national-minimum-wage-rates",
+        "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027"
       ],
-      "checked": "2026-12-13"
+      "checked": "2026-12-21",
+      "updated": "2026-12-21"
     }
   ]
 }
