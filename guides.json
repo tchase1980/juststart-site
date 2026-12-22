@@ -316,6 +316,30 @@
         "https://ico.org.uk/about-the-ico/what-we-do/legislation-we-cover/data-use-and-access-act-2025/the-data-use-and-access-act-2025-what-does-it-mean-for-organisations"
       ],
       "checked": "2026-12-21"
+    },
+    {
+      "date": "2026-12-22",
+      "slug": "how-to-pay-yourself-from-a-limited-company",
+      "stage": "set-up",
+      "title": "How to pay yourself from a limited company in the UK",
+      "summary": "Salary through payroll, dividends from profits and director’s loans: how each works, the 2026/27 tax rates and thresholds, and the paperwork to keep.",
+      "read_minutes": 9,
+      "stories": [],
+      "tools": [
+        "break-even",
+        "launch-checklist"
+      ],
+      "sources": [
+        "https://www.gov.uk/running-a-limited-company/taking-money-out-of-a-limited-company",
+        "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027",
+        "https://www.gov.uk/government/publications/rates-and-allowances-income-tax/income-tax-rates-and-allowances-current-and-past",
+        "https://www.gov.uk/tax-on-dividends",
+        "https://www.gov.uk/tax-on-dividends/how-to-report-tax-on-dividends",
+        "https://www.gov.uk/directors-loans",
+        "https://www.gov.uk/directors-loans/you-owe-your-company-money",
+        "https://www.gov.uk/government/publications/fact-sheet-directors-loan-accounts/fact-sheet-directors-loan-accounts"
+      ],
+      "checked": "2026-12-22"
     }
   ]
 }
