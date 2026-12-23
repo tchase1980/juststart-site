@@ -340,6 +340,31 @@
         "https://www.gov.uk/government/publications/fact-sheet-directors-loan-accounts/fact-sheet-directors-loan-accounts"
       ],
       "checked": "2026-12-22"
+    },
+    {
+      "date": "2026-12-23",
+      "slug": "short-form-video-for-small-businesses",
+      "stage": "first-customers",
+      "title": "Short-form video for small businesses: how to use TikTok, Reels and Shorts",
+      "summary": "How to use TikTok, Reels and Shorts to win customers: what to film, a weekly routine, and the UK rules on ads, reviews, filming people and music.",
+      "read_minutes": 7,
+      "stories": [
+        "samu-mura-youtube-social-media-football-agent"
+      ],
+      "tools": [
+        "one-page-plan",
+        "break-even"
+      ],
+      "sources": [
+        "https://www.gov.uk/government/publications/social-media-endorsements-guidance-for-content-creators/social-media-endorsements-being-transparent-with-your-followers",
+        "https://www.gov.uk/government/publications/reviews-and-social-media-endorsements-guidance-for-businesses-and-brands/social-media-endorsements-guidance-for-brands",
+        "https://www.gov.uk/government/publications/reviews-and-social-media-endorsements-guidance-for-businesses-and-brands",
+        "https://assets.publishing.service.gov.uk/media/67eeb64fe9c76fa33048c790/CMA208_-_Fake_reviews_guidance.pdf",
+        "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/cctv-and-video-surveillance/guidance-on-video-surveillance-including-cctv/how-can-we-comply-with-the-data-protection-principles-when-using-surveillance-systems",
+        "https://www.gov.uk/using-somebody-elses-intellectual-property/copyright",
+        "https://www.gov.uk/creative-works-licence"
+      ],
+      "checked": "2026-12-23"
     }
   ]
 }
