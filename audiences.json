@@ -10,14 +10,44 @@
       "h1": "Never started a business before? Start here.",
       "lede": "You don't need a business degree or a big savings pot. You need to do the right things in the right order. This is the order.",
       "steps": [
-        ["Check the idea", "Score it honestly before you get attached to it.", "toolkit/idea-scorecard.html"],
-        ["Test it cheaply", "Find out if anyone will pay before you spend real money.", "guides/test-business-idea-before-spending-money.html"],
-        ["Make it official", "Sole trader or limited company, and the admin in order.", "guides/sole-trader-or-limited-company-uk.html"],
-        ["Win your first ten customers", "No ad budget needed.", "guides/get-your-first-10-customers.html"]
+        [
+          "Check the idea",
+          "Score it honestly before you get attached to it.",
+          "toolkit/idea-scorecard.html"
+        ],
+        [
+          "Test it cheaply",
+          "Find out if anyone will pay before you spend real money.",
+          "guides/test-business-idea-before-spending-money.html"
+        ],
+        [
+          "Make it official",
+          "Sole trader or limited company, and the admin in order.",
+          "guides/sole-trader-or-limited-company-uk.html"
+        ],
+        [
+          "Win your first ten customers",
+          "No ad budget needed.",
+          "guides/get-your-first-10-customers.html"
+        ]
       ],
-      "guides": ["is-my-business-idea-worth-it", "test-business-idea-before-spending-money", "sole-trader-or-limited-company-uk", "get-your-first-10-customers", "how-to-apply-for-a-start-up-loan"],
-      "tools": ["idea-scorecard", "one-page-plan", "launch-checklist"],
-      "stories": ["daniel-gainsford", "talia-lazarus-comparison-whats-meant-for-you", "ryan-sparrowhawk-cancer-scare-start-business"],
+      "guides": [
+        "is-my-business-idea-worth-it",
+        "test-business-idea-before-spending-money",
+        "sole-trader-or-limited-company-uk",
+        "get-your-first-10-customers",
+        "how-to-apply-for-a-start-up-loan"
+      ],
+      "tools": [
+        "idea-scorecard",
+        "one-page-plan",
+        "launch-checklist"
+      ],
+      "stories": [
+        "daniel-gainsford",
+        "talia-lazarus-comparison-whats-meant-for-you",
+        "ryan-sparrowhawk-cancer-scare-start-business"
+      ],
       "ask": "I've got an idea but no idea where to start. What should I do first?"
     },
     {
@@ -29,14 +59,44 @@
       "h1": "Got a job? You can still start.",
       "lede": "Most businesses start in evenings and weekends. Here's how to build yours around your job, get the tax and admin right, and work out when it's safe to go full time.",
       "steps": [
-        ["Make the time work", "How to start without quitting or burning out.", "guides/start-a-business-while-working-full-time.html"],
-        ["Run the numbers", "How many sales replace your salary?", "toolkit/break-even.html"],
-        ["Sort the set-up", "What to register and when.", "guides/sole-trader-or-limited-company-uk.html"],
-        ["Find paying customers", "Prove it before you go all in.", "guides/get-your-first-10-customers.html"]
+        [
+          "Make the time work",
+          "How to start without quitting or burning out.",
+          "guides/start-a-business-while-working-full-time.html"
+        ],
+        [
+          "Run the numbers",
+          "How many sales replace your salary?",
+          "toolkit/break-even.html"
+        ],
+        [
+          "Sort the set-up",
+          "What to register and when.",
+          "guides/sole-trader-or-limited-company-uk.html"
+        ],
+        [
+          "Find paying customers",
+          "Prove it before you go all in.",
+          "guides/get-your-first-10-customers.html"
+        ]
       ],
-      "guides": ["start-a-business-while-working-full-time", "when-to-quit-your-job-to-start-a-business", "is-my-business-idea-worth-it", "test-business-idea-before-spending-money", "sole-trader-or-limited-company-uk", "get-your-first-10-customers"],
-      "tools": ["break-even", "idea-scorecard"],
-      "stories": ["ryan-sparrowhawk-cancer-scare-start-business", "talia-lazarus-comparison-whats-meant-for-you", "daniel-gainsford"],
+      "guides": [
+        "start-a-business-while-working-full-time",
+        "when-to-quit-your-job-to-start-a-business",
+        "is-my-business-idea-worth-it",
+        "test-business-idea-before-spending-money",
+        "sole-trader-or-limited-company-uk",
+        "get-your-first-10-customers"
+      ],
+      "tools": [
+        "break-even",
+        "idea-scorecard"
+      ],
+      "stories": [
+        "ryan-sparrowhawk-cancer-scare-start-business",
+        "talia-lazarus-comparison-whats-meant-for-you",
+        "daniel-gainsford"
+      ],
       "ask": "I've got 15 paying customers from my side hustle. How do I know when it's safe to go full time?"
     },
     {
@@ -48,14 +108,43 @@
       "h1": "Thinking about life after playing?",
       "lede": "Careers end early and often suddenly. Tim founded Striver, built by footballers for fans, and has worked alongside professional footballers. Here's where to start if you want to build something of your own, now or after you hang up your boots.",
       "steps": [
-        ["Hear it from players", "Jérémie Aliadière on who he was after football.", "episodes/jeremie-aliadiere-life-after-football.html"],
-        ["Turn an interest into an idea", "Seven honest questions before you commit.", "guides/is-my-business-idea-worth-it.html"],
-        ["Set it up properly", "Keep your playing income and business separate.", "guides/sole-trader-or-limited-company-uk.html"],
-        ["Ask Tim privately", "Your name stays private unless you say otherwise.", "ask.html"]
+        [
+          "Hear it from players",
+          "Jérémie Aliadière on who he was after football.",
+          "episodes/jeremie-aliadiere-life-after-football.html"
+        ],
+        [
+          "Turn an interest into an idea",
+          "Seven honest questions before you commit.",
+          "guides/is-my-business-idea-worth-it.html"
+        ],
+        [
+          "Set it up properly",
+          "Keep your playing income and business separate.",
+          "guides/sole-trader-or-limited-company-uk.html"
+        ],
+        [
+          "Ask Tim privately",
+          "Your name stays private unless you say otherwise.",
+          "ask.html"
+        ]
       ],
-      "guides": ["is-my-business-idea-worth-it", "sole-trader-or-limited-company-uk", "how-to-fund-a-startup-uk", "how-to-use-linkedin-to-win-customers"],
-      "tools": ["idea-scorecard", "one-page-plan"],
-      "stories": ["jeremie-aliadiere-life-after-football", "samu-mura-football-agent-signing-players", "jeremie-aliadiere-arsene-wenger", "samu-mura-skills-good-football-agent"],
+      "guides": [
+        "is-my-business-idea-worth-it",
+        "sole-trader-or-limited-company-uk",
+        "how-to-fund-a-startup-uk",
+        "how-to-use-linkedin-to-win-customers"
+      ],
+      "tools": [
+        "idea-scorecard",
+        "one-page-plan"
+      ],
+      "stories": [
+        "jeremie-aliadiere-life-after-football",
+        "samu-mura-football-agent-signing-players",
+        "jeremie-aliadiere-arsene-wenger",
+        "samu-mura-skills-good-football-agent"
+      ],
       "ask": "I'm still playing but want to start something for when I retire. Where do I begin?"
     },
     {
@@ -67,14 +156,43 @@
       "h1": "Got an audience? Turn it into a business.",
       "lede": "Followers aren't income yet. Here's how creators can price what they offer, find paying customers, and set up properly so the money side doesn't catch them out.",
       "steps": [
-        ["Learn from a creator", "Samu Mura on how YouTube got him into football.", "episodes/samu-mura-youtube-social-media-football-agent.html"],
-        ["Price it properly", "What to charge, and how many sales you need.", "toolkit/break-even.html"],
-        ["Find buyers, not just viewers", "Your first ten paying customers.", "guides/get-your-first-10-customers.html"],
-        ["Set it up", "Sole trader or limited company.", "guides/sole-trader-or-limited-company-uk.html"]
+        [
+          "Learn from a creator",
+          "Samu Mura on how YouTube got him into football.",
+          "episodes/samu-mura-youtube-social-media-football-agent.html"
+        ],
+        [
+          "Price it properly",
+          "What to charge, and how many sales you need.",
+          "toolkit/break-even.html"
+        ],
+        [
+          "Find buyers, not just viewers",
+          "Your first ten paying customers.",
+          "guides/get-your-first-10-customers.html"
+        ],
+        [
+          "Set it up",
+          "Sole trader or limited company.",
+          "guides/sole-trader-or-limited-company-uk.html"
+        ]
       ],
-      "guides": ["get-your-first-10-customers", "how-to-raise-your-prices", "how-to-use-linkedin-to-win-customers", "sole-trader-or-limited-company-uk"],
-      "tools": ["break-even", "one-page-plan"],
-      "stories": ["samu-mura-youtube-social-media-football-agent", "talia-lazarus-comparison-whats-meant-for-you", "ryan-sparrowhawk-fifa-trading-lost-8-million-coins"],
+      "guides": [
+        "get-your-first-10-customers",
+        "short-form-video-for-small-businesses",
+        "how-to-raise-your-prices",
+        "how-to-use-linkedin-to-win-customers",
+        "sole-trader-or-limited-company-uk"
+      ],
+      "tools": [
+        "break-even",
+        "one-page-plan"
+      ],
+      "stories": [
+        "samu-mura-youtube-social-media-football-agent",
+        "talia-lazarus-comparison-whats-meant-for-you",
+        "ryan-sparrowhawk-fifa-trading-lost-8-million-coins"
+      ],
       "ask": "I've got 20,000 followers but I'm not making money from them. What should I sell?"
     },
     {
@@ -86,14 +204,43 @@
       "h1": "Building something for sport or fans?",
       "lede": "Tim built Striver, a social platform made by footballers for fans, so this is home turf. Here's how to test a sports product, fund it, and keep up with what's launching.",
       "steps": [
-        ["Talk to real users", "Customer interviews that tell you the truth.", "guides/how-to-run-customer-interviews.html"],
-        ["Test before you build", "Prove demand cheaply.", "guides/test-business-idea-before-spending-money.html"],
-        ["Fund it", "Every UK funding option explained.", "guides/how-to-fund-a-startup-uk.html"],
-        ["Keep up", "Sports tech launches and raises, in the news.", "articles.html#news"]
+        [
+          "Talk to real users",
+          "Customer interviews that tell you the truth.",
+          "guides/how-to-run-customer-interviews.html"
+        ],
+        [
+          "Test before you build",
+          "Prove demand cheaply.",
+          "guides/test-business-idea-before-spending-money.html"
+        ],
+        [
+          "Fund it",
+          "Every UK funding option explained.",
+          "guides/how-to-fund-a-startup-uk.html"
+        ],
+        [
+          "Keep up",
+          "Sports tech launches and raises, in the news.",
+          "articles.html#news"
+        ]
       ],
-      "guides": ["how-to-run-customer-interviews", "test-business-idea-before-spending-money", "how-to-build-a-landing-page-to-test-demand", "how-to-fund-a-startup-uk", "how-to-apply-for-a-start-up-loan"],
-      "tools": ["idea-scorecard", "one-page-plan"],
-      "stories": ["ryan-sparrowhawk-fifa-trading-lost-8-million-coins", "samu-mura-how-football-transfers-work", "samu-mura-football-agent-signing-players"],
+      "guides": [
+        "how-to-run-customer-interviews",
+        "test-business-idea-before-spending-money",
+        "how-to-build-a-landing-page-to-test-demand",
+        "how-to-fund-a-startup-uk",
+        "how-to-apply-for-a-start-up-loan"
+      ],
+      "tools": [
+        "idea-scorecard",
+        "one-page-plan"
+      ],
+      "stories": [
+        "ryan-sparrowhawk-fifa-trading-lost-8-million-coins",
+        "samu-mura-how-football-transfers-work",
+        "samu-mura-football-agent-signing-players"
+      ],
       "ask": "How do I get my first clubs or fans to try a sports app that isn't finished yet?"
     },
     {
@@ -105,14 +252,42 @@
       "h1": "Already up and running? Grow it.",
       "lede": "You've got customers and some income. Now it's about charging what you're worth, finding more customers, funding the next step and hiring without breaking anything.",
       "steps": [
-        ["Charge what you're worth", "Raise prices without losing customers.", "guides/how-to-raise-your-prices.html"],
-        ["Find more customers", "Use LinkedIn to win work.", "guides/how-to-use-linkedin-to-win-customers.html"],
-        ["Fund the next step", "Loans, grants and investors.", "guides/how-to-fund-a-startup-uk.html"],
-        ["Make your first hire", "What it costs and what you must do.", "guides/hiring-your-first-employee-uk.html"]
+        [
+          "Charge what you're worth",
+          "Raise prices without losing customers.",
+          "guides/how-to-raise-your-prices.html"
+        ],
+        [
+          "Find more customers",
+          "Use LinkedIn to win work.",
+          "guides/how-to-use-linkedin-to-win-customers.html"
+        ],
+        [
+          "Fund the next step",
+          "Loans, grants and investors.",
+          "guides/how-to-fund-a-startup-uk.html"
+        ],
+        [
+          "Make your first hire",
+          "What it costs and what you must do.",
+          "guides/hiring-your-first-employee-uk.html"
+        ]
       ],
-      "guides": ["how-to-raise-your-prices", "how-to-use-linkedin-to-win-customers", "how-to-fund-a-startup-uk", "hiring-your-first-employee-uk", "how-to-apply-for-a-start-up-loan"],
-      "tools": ["break-even"],
-      "stories": ["ryan-sparrowhawk-favourite-failure-sacked", "jeremie-aliadiere-arsene-wenger", "samu-mura-football-agent-signing-players"],
+      "guides": [
+        "how-to-raise-your-prices",
+        "how-to-use-linkedin-to-win-customers",
+        "how-to-fund-a-startup-uk",
+        "hiring-your-first-employee-uk",
+        "how-to-apply-for-a-start-up-loan"
+      ],
+      "tools": [
+        "break-even"
+      ],
+      "stories": [
+        "ryan-sparrowhawk-favourite-failure-sacked",
+        "jeremie-aliadiere-arsene-wenger",
+        "samu-mura-football-agent-signing-players"
+      ],
       "ask": "I'm busy but barely making a profit. Should I raise my prices?"
     }
   ]
