@@ -17,7 +17,7 @@ Account keys and where to read them (all in history.json):
   "videoCount" from the page HTML; views = sum of the grid's view counts after scrolling to the end.
 - Instagram (`ig-<handle>`: ig-striver_app, ig-striver.football, ig-striver.brasil (both added 18 Dec 2026), ig-timchasetc, ig-itseleanorhall, ig-just.startpod; reach key "@just.startpod"): open the profile, read "<n> posts" and "<n> followers" from the header; views = sum of view counts on /reels/.
 - LinkedIn: Tim's profile (`li-timchase`) "<n> followers"; Striver page (`li-striver`) at https://www.linkedin.com/company/108337330/admin/dashboard/ "<n> followers".
-- YouTube (`yt-tcchase`, `yt-strivertv`): fetch https://www.youtube.com/@<handle>/about and read "<n> subscribers", "<n> videos", "<n> views" from the HTML.
+- YouTube (`yt-tcchase`, `yt-strivertv`, `yt-juststartpodclips` = the Just Start Pod Shorts channel, added 24 Dec 2026): fetch https://www.youtube.com/@<handle>/about and read "<n> subscribers", "<n> videos", "<n> views" from the HTML. Take the channel totals from `subscriberCountText`, `videoCountText` and `viewCountText`: the page also lists view counts for single videos.
 - Spotify (`sp-juststart`): no longer collected or shown. Podcast downloads were removed from the dashboard at Tim's request; past readings stay in history.json.
 Eleanor's TikTok is `tt-itseleanorhall` (same handle as her Instagram, so in the "reach" JSON use "TikTok:@itseleanorhall" and "Instagram:@itseleanorhall").
 To add an account, add it to the latest snapshot in history.json with a new key, and to the collect task.

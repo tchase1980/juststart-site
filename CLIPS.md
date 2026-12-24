@@ -33,8 +33,9 @@ If OpusClip refuses a multi-clip call (some workspaces allow one clip per call),
 - Posts already scheduled count towards the target, including the pre-booked daily 14:00 batch (one clip to @juststartpodcastc, @timchaseclips,
   @foundermotivation and YouTube, booked to the end of April 2027). Check `opusclip_list_scheduled_posts` for the whole window (startAt/endAt)
   and only add enough to reach 3 a day per TikTok account and 2 a day per YouTube channel; drop the planned slot nearest to an existing post.
-  Keep 2 hours between any two posts on one account; move a slot if it clashes. `opusclip_list_scheduled_posts` may not tell accounts on the same
-  platform apart: if so, count from `clips-log.json` (field `account`).
+  Keep 2 hours between any two posts on one account; move a slot if it clashes. Count per account with `post_account_id` in
+  `opusclip_list_scheduled_posts` (every page), never per platform: the two YouTube channels are separate targets of 2 a day each. In the
+  week of 21 Dec 2026 Just Start Pod got 3 to 4 a day and Tim Chase 0 to 1. Only if that field is missing, count from `clips-log.json` (field `account`).
 - **Different clips per account:** each account's posts are its OWN clips. Never put the same clip on two TikTok accounts within 7 days of each other,
   and never on both YouTube channels within 7 days (the copies compete and can be treated as duplicate content).
 - **Aliadière launch week (17–24 Dec 2026):** at least 2 of the 3 TikToks on @juststartpodcastc and 1 of the 2 Shorts on each channel come from the
