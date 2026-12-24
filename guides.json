@@ -365,6 +365,28 @@
         "https://www.gov.uk/creative-works-licence"
       ],
       "checked": "2026-12-23"
+    },
+    {
+      "date": "2026-12-24",
+      "slug": "seis-advance-assurance-explained",
+      "stage": "funding",
+      "title": "SEIS advance assurance explained: what it is and how to apply",
+      "summary": "What SEIS advance assurance is, whether your company can use SEIS, what HMRC asks for, how to apply and what happens after you issue shares.",
+      "read_minutes": 6,
+      "stories": [],
+      "tools": [
+        "one-page-plan",
+        "break-even"
+      ],
+      "sources": [
+        "https://www.gov.uk/guidance/venture-capital-schemes-apply-to-use-the-seed-enterprise-investment-scheme",
+        "https://www.gov.uk/guidance/venture-capital-schemes-apply-for-advance-assurance",
+        "https://www.gov.uk/guidance/venture-capital-schemes-tax-relief-for-investors",
+        "https://www.gov.uk/hmrc-internal-manuals/venture-capital-schemes-manual/vcm60010",
+        "https://www.gov.uk/hmrc-internal-manuals/venture-capital-schemes-manual/vcm60210",
+        "https://www.gov.uk/hmrc-internal-manuals/venture-capital-schemes-manual/vcm60230"
+      ],
+      "checked": "2026-12-24"
     }
   ]
 }

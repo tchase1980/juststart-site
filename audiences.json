@@ -91,7 +91,7 @@
         ["Fund it", "Every UK funding option explained.", "guides/how-to-fund-a-startup-uk.html"],
         ["Keep up", "Sports tech launches and raises, in the news.", "articles.html#news"]
       ],
-      "guides": ["how-to-run-customer-interviews", "test-business-idea-before-spending-money", "how-to-build-a-landing-page-to-test-demand", "how-to-fund-a-startup-uk", "how-to-apply-for-a-start-up-loan"],
+      "guides": ["how-to-run-customer-interviews", "test-business-idea-before-spending-money", "how-to-build-a-landing-page-to-test-demand", "how-to-fund-a-startup-uk", "how-to-apply-for-a-start-up-loan", "seis-advance-assurance-explained"],
       "tools": ["idea-scorecard", "one-page-plan"],
       "stories": ["ryan-sparrowhawk-fifa-trading-lost-8-million-coins", "samu-mura-how-football-transfers-work", "samu-mura-football-agent-signing-players"],
       "ask": "How do I get my first clubs or fans to try a sports app that isn't finished yet?"
