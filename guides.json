@@ -387,6 +387,31 @@
         "https://www.gov.uk/hmrc-internal-manuals/venture-capital-schemes-manual/vcm60230"
       ],
       "checked": "2026-12-24"
+    },
+    {
+      "date": "2026-12-25",
+      "slug": "freelancer-or-employee-ir35",
+      "stage": "grow",
+      "title": "Freelancer or employee? Employment status and IR35 explained",
+      "summary": "How UK employment status works for freelancers, workers and employees, when IR35 applies to your business, and how to check with HMRC's CEST tool.",
+      "read_minutes": 8,
+      "stories": [],
+      "tools": [
+        "break-even",
+        "one-page-plan"
+      ],
+      "sources": [
+        "https://www.acas.org.uk/employment-status",
+        "https://www.acas.org.uk/employment-status/worker-employment-status",
+        "https://www.acas.org.uk/employment-status/self-employment",
+        "https://www.gov.uk/employment-status/employee",
+        "https://www.gov.uk/employment-status/selfemployed-contractor",
+        "https://www.gov.uk/guidance/check-employment-status-for-tax",
+        "https://www.gov.uk/guidance/off-payroll-working-for-clients",
+        "https://www.gov.uk/guidance/off-payroll-working-for-intermediaries-and-contractors-providing-services-to-small-clients-in-the-private-sector",
+        "https://www.gov.uk/hmrc-internal-manuals/employment-status-manual/esm10006a"
+      ],
+      "checked": "2026-12-25"
     }
   ]
 }
