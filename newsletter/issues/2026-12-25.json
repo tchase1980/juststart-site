@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-25",
+  "number": 3,
+  "title": "Petrichor's nine-week start, and TMRW Sports' $1.2bn bet on live golf",
+  "subject": "The Fan Line #3: Petrichor's fast start, Clean Slate's £4.8m, TMRW at $1.2bn",
+  "preview": "A Belgrade team that sold before it raised, a clinic that took treatment home, and the golf venture that just doubled its value.",
+  "intro": [
+    "Happy Christmas from Eleanor and me. It's a quiet week for news, as you'd expect, but a few founders still closed rounds in the run-up to the break, and the ones we liked best had something in common: they proved people wanted the thing before they asked anyone for money.",
+    "So this week: a small team in Belgrade that found its first customers through friends, a clinic that moved treatment into people's homes, a golf business that keeps adding new properties, and a running track in Cardiff that talks back to athletes. Short issue, one lesson each. Then go and eat something."
+  ],
+  "sections": [
+    {
+      "heading": "Just started",
+      "items": [
+        {
+          "title": "Petrichor raises €2.6m after selling first, raising second",
+          "body": [
+            "Belgrade start-up Petrichor, founded this year, has raised a €2.6m pre-seed round co-led by LAUNCHub Ventures and Day One Capital, EU-Startups reported, describing it as reportedly the largest pre-seed round in the Western Balkans. Its software pulls a sales team's CRM, emails, calls and meetings into one place, spots likely prospects and drafts outreach.",
+            "The founders, chief executive Igor Radošević (formerly of Native Teams), chief technology officer Viktor Vujičić (formerly of Microsoft) and Aleksa Lukić (formerly of JetBrains), said the company reached €280k in annual recurring revenue within nine weeks of launch. According to the report, the first customers came through the founders' own network, and 13 of the last 20 came through the product itself."
+          ],
+          "takeaway": "Your first customers will almost always come from people who already know you, so ask them before you build a marketing plan.",
+          "takeaway_label": "The lesson",
+          "source_name": "EU-Startups",
+          "source_url": "https://www.eu-startups.com/2026/12/ai-startup-petrichor-raises-e2-6-million-in-reportedly-record-breaking-western-balkan-pre-seed-round/"
+        },
+        {
+          "title": "Clean Slate Clinic raises £4.8m to grow at-home alcohol treatment",
+          "body": [
+            "Clean Slate Clinic, a doctor-led service that treats alcohol withdrawal and supports recovery in people's own homes, has raised a £4.8m Series A, Tech.eu reported, led by Giant Leap, Rubio Impact Ventures and No Brand Holdings. It started in Australia in 2020 and now also runs in the UK, where it is registered with the Care Quality Commission.",
+            "Co-founders Pia Clinton-Tarestad, a health economist who worked in the NHS, and addiction specialist Dr Chris Davis, a former NHS GP, have treated people in more than 5,000 homes, according to the report. It also won a £2.03m Innovate UK grant for a 500-person study of NHS referrals. The money is for UK growth, new markets and tools that let clinicians support more patients."
+          ],
+          "takeaway": "Look for the step in a service that only happens in a building because it always has, and ask whether you could move it to where your customer already is.",
+          "takeaway_label": "The lesson",
+          "source_name": "Tech.eu",
+          "source_url": "https://tech.eu/2026/12/21/clean-slate-clinic-raises-ps48m-to-expand-its-australian-model-for-at-home-alcohol-treatment/"
+        }
+      ]
+    },
+    {
+      "heading": "Sports tech watch",
+      "items": [
+        {
+          "title": "TMRW Sports, behind TGL, raises at a $1.2bn valuation",
+          "body": [
+            "TMRW Sports, the company founded in 2022 by chief executive Mike McCarley with Tiger Woods and Rory McIlroy, has closed a Series B round co-led by Bessemer Venture Partners and Dynasty Equity, the company announced on 21 December. It said the round values it at $1.2bn, more than double its value after its Series A in 2024. It did not say how much it raised.",
+            "TMRW runs TGL, the primetime team golf league built with the PGA Tour, and WTGL with the LPGA, which launched in November, and it is working with the NFL on a professional flag football league starting in Chicago in summer 2027. Existing backers include Lewis Hamilton, according to the announcement. Bessemer partner Byron Deeter said: \"As content becomes infinite, live sports command a premium.\""
+          ],
+          "takeaway": "Once one format works, the fastest way to grow can be running the same playbook with a new partner rather than starting again from scratch.",
+          "takeaway_label": "The lesson",
+          "source_name": "TMRW Sports announcement (PR Newswire)",
+          "source_url": "https://morningstar.com/news/pr-newswire/20261221ny24631/tmrw-sports-announces-series-b-funding-round-with-12-billion-valuation"
+        },
+        {
+          "title": "Feldspar's smart track gives sprinters feedback between runs",
+          "body": [
+            "A slightly older one, from earlier this month: Feldspar has installed its sensor-equipped running track at Cardiff Metropolitan University's National Indoor Athletics Centre for an 18-month trial, Nation.Cymru reported. A 20-metre stretch of the 60-metre track measures more than 50 aspects of each run, from foot landing to ground contact time, and feeds it back to athletes and coaches straight away.",
+            "Founder and chief executive Alvina Chen, a former athlete, says she hopes to see the technology at the 2036 Olympics. Welsh sprinter Jeremiah Azu told BBC Sport that normally you would have to wait a week to try a change again. Researchers will now test whether gains on the smart track carry over to ordinary tracks."
+          ],
+          "takeaway": "Put your product in front of real experts early and let them test it publicly: a trial with a university and a named athlete is proof most pitch decks can't buy.",
+          "takeaway_label": "The lesson",
+          "source_name": "Nation.Cymru",
+          "source_url": "https://nation.cymru/sport/welsh-sprinter-jeremiah-azu-hails-cardiffs-smart-track-as-a-secret-weapon/"
+        }
+      ]
+    }
+  ],
+  "action": {
+    "heading": "One thing to steal this week",
+    "text": "Before the new year, write a list of 20 people you already know who might pay for what you're building, and message five of them before 2 January. Petrichor got its first customers from its founders' network and raised once the revenue was there. You don't need a launch, a website or a round to find out whether people want it: you need five honest replies."
+  },
+  "from_the_show": {
+    "title": "Samu Mura: \u201cI literally got into the industry because of YouTube\u201d",
+    "url": "https://juststartpodcast.com/episodes/samu-mura-youtube-social-media-football-agent",
+    "text": "If messaging people you know feels awkward, the FIFA agent explains how sharing his journey online, in his own way, is what opened football's door for him."
+  },
+  "linkedin": "The best founders I read about this week sold before they raised.\n\nPetrichor, a small team in Belgrade, said it reached €280k in annual revenue nine weeks after launch, with its first customers coming from the founders' own network. Then it raised €2.6m, EU-Startups reported.\n\nIn sport, TMRW Sports, the company behind TGL with Tiger Woods and Rory McIlroy, said its new round values it at $1.2bn. Same playbook, new partners: golf with the PGA Tour, then the LPGA, next flag football with the NFL.\n\nEleanor and I pulled one lesson from each in this week's Fan Line, our free Friday email on people just starting things.\n\nRead it and sign up free: https://juststartpodcast.com/newsletter/2026-12-25?utm_source=linkedin&utm_medium=social&utm_campaign=newsletter\n\n#Startups #SportsTech #Founders"
+}
