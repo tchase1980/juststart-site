@@ -412,6 +412,31 @@
         "https://www.gov.uk/hmrc-internal-manuals/employment-status-manual/esm10006a"
       ],
       "checked": "2026-12-25"
+    },
+    {
+      "date": "2026-12-26",
+      "slug": "how-to-find-a-business-idea",
+      "stage": "idea",
+      "title": "How to find a business idea that suits you",
+      "summary": "Where good business ideas come from, how to shortlist and compare them honestly, and the UK basics to check before you get attached.",
+      "read_minutes": 7,
+      "stories": [
+        "daniel-gainsford",
+        "samu-mura-youtube-social-media-football-agent"
+      ],
+      "tools": [
+        "idea-scorecard",
+        "one-page-plan"
+      ],
+      "sources": [
+        "https://www.gov.uk/guidance/tax-free-allowances-on-property-and-trading-income",
+        "https://www.gov.uk/run-business-from-home",
+        "https://www.gov.uk/guidance/food-business-registration",
+        "https://www.gov.uk/guidance/starting-a-food-business",
+        "https://www.gov.uk/get-business-support",
+        "https://www.business.gov.uk/campaign/business-support-service/"
+      ],
+      "checked": "2026-12-26"
     }
   ]
 }

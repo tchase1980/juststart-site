@@ -15,7 +15,7 @@
         ["Make it official", "Sole trader or limited company, and the admin in order.", "guides/sole-trader-or-limited-company-uk.html"],
         ["Win your first ten customers", "No ad budget needed.", "guides/get-your-first-10-customers.html"]
       ],
-      "guides": ["is-my-business-idea-worth-it", "test-business-idea-before-spending-money", "sole-trader-or-limited-company-uk", "get-your-first-10-customers", "how-to-apply-for-a-start-up-loan"],
+      "guides": ["how-to-find-a-business-idea", "is-my-business-idea-worth-it", "test-business-idea-before-spending-money", "sole-trader-or-limited-company-uk", "get-your-first-10-customers", "how-to-apply-for-a-start-up-loan"],
       "tools": ["idea-scorecard", "one-page-plan", "launch-checklist"],
       "stories": ["daniel-gainsford", "talia-lazarus-comparison-whats-meant-for-you", "ryan-sparrowhawk-cancer-scare-start-business"],
       "ask": "I've got an idea but no idea where to start. What should I do first?"
@@ -53,7 +53,7 @@
         ["Set it up properly", "Keep your playing income and business separate.", "guides/sole-trader-or-limited-company-uk.html"],
         ["Ask Tim privately", "Your name stays private unless you say otherwise.", "ask.html"]
       ],
-      "guides": ["is-my-business-idea-worth-it", "sole-trader-or-limited-company-uk", "how-to-fund-a-startup-uk", "how-to-use-linkedin-to-win-customers"],
+      "guides": ["how-to-find-a-business-idea", "is-my-business-idea-worth-it", "sole-trader-or-limited-company-uk", "how-to-fund-a-startup-uk", "how-to-use-linkedin-to-win-customers"],
       "tools": ["idea-scorecard", "one-page-plan"],
       "stories": ["jeremie-aliadiere-life-after-football", "samu-mura-football-agent-signing-players", "jeremie-aliadiere-arsene-wenger", "samu-mura-skills-good-football-agent"],
       "ask": "I'm still playing but want to start something for when I retire. Where do I begin?"
@@ -72,7 +72,7 @@
         ["Find buyers, not just viewers", "Your first ten paying customers.", "guides/get-your-first-10-customers.html"],
         ["Set it up", "Sole trader or limited company.", "guides/sole-trader-or-limited-company-uk.html"]
       ],
-      "guides": ["get-your-first-10-customers", "short-form-video-for-small-businesses", "how-to-raise-your-prices", "how-to-use-linkedin-to-win-customers", "sole-trader-or-limited-company-uk"],
+      "guides": ["how-to-find-a-business-idea", "get-your-first-10-customers", "short-form-video-for-small-businesses", "how-to-raise-your-prices", "how-to-use-linkedin-to-win-customers", "sole-trader-or-limited-company-uk"],
       "tools": ["break-even", "one-page-plan"],
       "stories": ["samu-mura-youtube-social-media-football-agent", "talia-lazarus-comparison-whats-meant-for-you", "ryan-sparrowhawk-fifa-trading-lost-8-million-coins"],
       "ask": "I've got 20,000 followers but I'm not making money from them. What should I sell?"
