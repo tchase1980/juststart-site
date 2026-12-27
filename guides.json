@@ -437,6 +437,25 @@
         "https://www.business.gov.uk/campaign/business-support-service/"
       ],
       "checked": "2026-12-26"
+    },
+    {
+      "date": "2026-12-27",
+      "slug": "how-to-price-a-new-product-or-service",
+      "stage": "validate",
+      "title": "How to price a new product or service when you're just starting",
+      "summary": "Work out your cost floor, find what customers will pay, test a price with real buyers and follow the UK rules on showing prices.",
+      "read_minutes": 6,
+      "stories": [],
+      "tools": [
+        "break-even",
+        "one-page-plan"
+      ],
+      "sources": [
+        "https://www.gov.uk/government/publications/price-transparency-cma209/providing-clear-and-accurate-information-about-prices-summary",
+        "https://www.gov.uk/government/publications/price-marking-order-2004-government-guidance/price-marking-order-2004-government-guidance",
+        "https://www.gov.uk/how-vat-works"
+      ],
+      "checked": "2026-12-27"
     }
   ]
 }
