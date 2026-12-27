@@ -6,7 +6,7 @@ Usage: python3 tools/update_dashboard.py '<json>'
 Accounts not given keep yesterday's numbers. A follower count below 70% of the last one, or any views total
 lower than the last one, is treated as a bad read and ignored. A views total more than 1.5x the last one (and 5,000+ higher)
 is kept but marked "views_since": today, so the dashboard does not count the jump as growth -- unless it looks like a
-post going viral: posts unchanged and followers up by at least 10% (and 10+) since the last snapshot. Then the jump
+post going viral: no more than 10 new posts and followers up by at least 10% (and 10+) since the last snapshot. Then the jump
 counts as growth. Prints a short summary for the morning message.
 """
 import copy, datetime, json, sys
@@ -25,7 +25,8 @@ for a in snap["accounts"]:
     if not got: continue
     p = prev.get(a["key"], {})
     f_old, f_new = p.get("followers"), got.get("followers")
-    went_viral = (got.get("posts") is not None and got.get("posts") == p.get("posts")
+    p_old, p_new = p.get("posts"), got.get("posts")
+    went_viral = (p_old is not None and p_new is not None and 0 <= p_new - p_old <= 10
                   and f_old and f_new and f_new >= 1.1 * f_old and f_new - f_old >= 10)
     for field, val in got.items():
         if val is None: continue
