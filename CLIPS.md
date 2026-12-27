@@ -28,7 +28,8 @@ If OpusClip refuses a multi-clip call (some workspaces allow one clip per call),
   - @foundermotivation: 08:00, 16:00, 21:30 (founder and mindset clips suit it best)
   - @brightonentrepren: 07:30, 12:30, 18:30 (founder, business and mindset clips suit it best)
 - 2 YouTube Shorts a day on EACH YouTube channel (4 a day):
-  - Tim Chase channel: 13:00, 19:00
+  - Tim Chase channel: 16:30, 19:00 (Tim, 27 Dec 2026: was 13:00, 19:00. Shorts posted 16:00 to 19:00 had a median of about 920 views against about 270 around midday, 1-24 Dec.
+    Never fill a midday slot here. A pre-booked 14:00 Short that has not been moved to 16:30 still counts as one of the 2: then add only the 19:00.)
   - Just Start Pod: 11:00, 18:00
 - Posts already scheduled count towards the target, including the pre-booked daily 14:00 batch (one clip to @juststartpodcastc, @timchaseclips,
   @foundermotivation and YouTube, booked to the end of April 2027). Check `opusclip_list_scheduled_posts` for the whole window (startAt/endAt)
@@ -40,6 +41,10 @@ If OpusClip refuses a multi-clip call (some workspaces allow one clip per call),
   and never on both YouTube channels within 7 days (the copies compete and can be treated as duplicate content).
 - **Aliadière launch week (17–24 Dec 2026):** at least 2 of the 3 TikToks on @juststartpodcastc and 1 of the 2 Shorts on each channel come from the
   Aliadière project (P3091609OaIp). Each caption ends with "Full episode on YouTube now". From 17 Dec, Shorts descriptions also link juststartpodcast.com/guests/jeremie-aliadiere.
+- **@juststartpodcastc stall check (Tim, 27 Dec 2026), each week before planning:** in `tiktok-videos.json`, take this account's videos posted in the 10 days
+  before the latest `checked` date, leaving out those under 3 days old at that check. If there are at least 8 and half or more have under 300 views, plan 2 a day for this
+  account only (17:00 and 20:00) instead of 3, and say so in the summary with the count. Otherwise keep 3. If the data is older than 7 days or there are too few videos,
+  keep 3 and say the check could not be done. Never cancel posts already booked. The other three TikTok accounts stay at 3.
 - Review: Tim will review this posting strategy around 18 Jan 2027 (a scheduled review task compares views per post per account).
 
 ## Picking clips
@@ -49,6 +54,8 @@ Use only the podcast projects listed in ARTICLES.md. For each slot, choose the b
   have only been on @juststartpodcastc, so all of them are available for Shorts.
   Also skip any clip posted to the same platform in the last 14 days, so the same moment never appears twice in a fortnight on one account.
 - 25 to 90 seconds long, and clearly the guest speaking (read it with `opusclip_describe_clip`; skip clips that are mostly Tim asking a question).
+- **Strong opening (Tim, 27 Dec 2026):** read the first line of the clip's transcript. Between clips of similar rank, choose the one that opens on a surprising claim, a tension,
+  a number or a clear stake; pass over clips that open on small talk, filler or a slow set-up. Start the caption with the strongest line the guest actually says in the clip.
 - Prefer higher score, and clips Tim hearted (`favorited: true` in `opusclip_list_clips`). See "Using the whole library" below for the order to pick in.
 - Mix the guests: never two clips from the same guest back to back on one account, at most 2 a day per guest (launch week excepted), and spread each guest across the week.
 - **Signature question series:** any clip where the guest answers "What does that phrase just start mean to you?" (search clip transcripts
