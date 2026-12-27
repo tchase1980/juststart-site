@@ -63,6 +63,25 @@ Use only the podcast projects listed in ARTICLES.md. For each slot, choose the b
 - **Never post:** a clip that names a child, or gives a child's age, club or school; a clip whose hook is someone's injury, illness, death, abuse
   or a crime; a clip that only makes sense with context it doesn't include.
 
+## Hook and edit test, 28 Dec 2026 to 17 Jan 2027 (Tim, 27 Dec 2026)
+Tim wants the 18 Jan 2027 review to show which hooks and which edits work. So every new TikTok and Short queued in this period is tagged in its `clips-log.json` entry.
+Tag what is really in the clip (`opusclip_describe_clip` transcript and length, `opusclip_get_clip_tracks`); never guess. Leave a field out if it can't be read.
+- `"opening_line"`: the first sentence actually spoken in the clip.
+- `"hook_type"`: ONE of `bold-claim`, `personal-story`, `confession`, `question`, `number`, `conflict`, `advice`, `famous-name`, `slow-start` (filler or small talk first). Judge the first 3 seconds or so.
+- `"caption_hook_type"`: the same list, for the first line of the caption or title.
+- `"topic"`: ONE of `starting-up`, `failure`, `money`, `football-career`, `fatherhood`, `mental-health`, `mindset`, `other`.
+- `"length_sec"`: whole seconds.
+- `"screen_text"`: true if `opusclip_get_clip_tracks` lists `TextOverlayTrack`, otherwise false.
+**The edit test is on-screen text only (one change at a time).** On each TikTok account aim for about half the week's new clips with on-screen text and half without, spread evenly
+over guests, topics and time slots. Get there first by choosing clips that already have it or not. If an account is still short of clips with text, add it to at most 2 clips per account
+per week (8 in total): `opusclip_duplicate_clip`, then `opusclip_edit_clip_auto_headline` on the copy, never on the original. Log the copy with `"original_clip_id"` and `"edit_test": true`.
+Wait for the render, and check the text only uses the guest's meaning and passes every safety rule. If an edit fails, or needs extra credits or an upgrade, use the original clip and say so.
+Don't change caption style, emojis or layout in this period. Everything else in this file still applies: quality and safety come before balance.
+Add one line to the summary: clips queued with and without on-screen text per account, and the hook types used.
+
+**Playbook:** from 18 Jan 2027, if `PLAYBOOK.md` exists in the repo root, read it and follow it when choosing clips, openings and edits. It never overrides the safety rules, daily numbers or times.
+**Sunday 17 Jan 2027 run only:** queue Monday 18 Jan and nothing later. A one-off task on Monday 18 Jan at 18:12 queues 19 to 24 Jan, after the review, using the playbook.
+
 ## Captions
 - TikTok `title`: one hook line taken from what the guest actually says, then one short line of context, then 3–5 relevant hashtags including #juststartpodcast. Under 150 characters before the hashtags.
 - YouTube Short `title`: a hook from the guest's words, ending " #shorts", under 100 characters. `description`: 1–2 sentences on who the guest is, "Full episode and transcript: juststartpodcast.com/guests/<slug>", then 3 hashtags.
