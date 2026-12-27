@@ -80,7 +80,10 @@ Don't change caption style, emojis or layout in this period. Everything else in 
 Add one line to the summary: clips queued with and without on-screen text per account, and the hook types used.
 
 **Playbook:** from 18 Jan 2027, if `PLAYBOOK.md` exists in the repo root, read it and follow it when choosing clips, openings and edits. It never overrides the safety rules, daily numbers or times.
-**Sunday 17 Jan 2027 run only:** queue Monday 18 Jan and nothing later. A one-off task on Monday 18 Jan at 18:12 queues 19 to 24 Jan, after the review, using the playbook.
+**Sunday 17 Jan 2027 run:** check `list_triggers` for an enabled scheduled task called "Clips for 19-24 Jan (after review)". Only if it exists, queue Monday 18 Jan and nothing later,
+because that task fills 19 to 24 Jan using the playbook. If it doesn't exist, queue the normal full window.
+**18 Jan review:** make the same check before telling Tim about that evening's clip task. If it doesn't exist, say instead that the clips for 19 to 24 Jan were queued on Sunday, before the playbook,
+and that he can reply in chat to have them swapped.
 
 ## Captions
 - TikTok `title`: one hook line taken from what the guest actually says, then one short line of context, then 3–5 relevant hashtags including #juststartpodcast. Under 150 characters before the hashtags.
