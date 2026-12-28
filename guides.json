@@ -456,6 +456,23 @@
         "https://www.gov.uk/how-vat-works"
       ],
       "checked": "2026-12-27"
+    },
+    {
+      "date": "2026-12-28",
+      "slug": "how-to-write-a-sales-message-that-gets-replies",
+      "stage": "first-customers",
+      "title": "How to write a sales message that gets replies",
+      "summary": "The five parts of a sales email or DM people actually answer, an example you can adapt, when to follow up and how to track what works.",
+      "read_minutes": 6,
+      "stories": [
+        "ryan-sparrowhawk-favourite-failure-sacked",
+        "samu-mura-youtube-social-media-football-agent"
+      ],
+      "tools": [
+        "one-page-plan",
+        "break-even"
+      ],
+      "sources": []
     }
   ]
 }
