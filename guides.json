@@ -473,6 +473,32 @@
         "break-even"
       ],
       "sources": []
+    },
+    {
+      "date": "2026-12-29",
+      "slug": "do-i-need-to-register-for-vat",
+      "stage": "set-up",
+      "title": "Do I need to register for VAT? A plain-English guide for UK small businesses",
+      "summary": "The £90,000 rolling VAT threshold, the two 30-day rules, voluntary registration, the main VAT schemes and what changes once you're registered.",
+      "read_minutes": 8,
+      "stories": [],
+      "tools": [
+        "break-even",
+        "launch-checklist"
+      ],
+      "sources": [
+        "https://www.gov.uk/register-for-vat",
+        "https://www.gov.uk/how-vat-works/vat-thresholds",
+        "https://www.gov.uk/how-vat-works",
+        "https://www.gov.uk/vat-rates",
+        "https://www.gov.uk/charge-reclaim-record-vat",
+        "https://www.gov.uk/charge-reclaim-record-vat/reclaim-vat-business-expenses",
+        "https://www.gov.uk/vat-flat-rate-scheme",
+        "https://www.gov.uk/guidance/flat-rate-scheme-for-small-businesses-vat-notice-733--2",
+        "https://www.gov.uk/vat-cash-accounting-scheme",
+        "https://www.gov.uk/guidance/check-what-registering-for-vat-may-mean-for-your-business"
+      ],
+      "checked": "2026-12-29"
     }
   ]
 }
