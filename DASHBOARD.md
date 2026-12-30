@@ -5,17 +5,17 @@ Unlisted: noindex, not in the sitemap, disallowed in robots.txt. Anyone with the
 
 Data: `dashboard/history.json` (one snapshot per day). Page: built by `tools/build_dashboard.py` (run by `tools/build_site.py`).
 
-Daily flow (every day around lunchtime, UK time; needs Tim's computer on with Chrome open):
-1. "Daily socials: collect" (Tim's computer, Chrome, 12:36 UK time) reads every account and fires "Daily socials: publish" with
+Daily flow (every day just after 9:00, UK time; needs Tim's computer on with Chrome open):
+1. "Daily socials: collect" (Tim's computer, Chrome, 9:06 UK time) reads every account and fires "Daily socials: publish" with
    a JSON message: {"reach": {...handle: [videos, views]...}, "dashboard": {...account key: {followers, likes, posts, views}...}}.
 2. "Daily socials: publish" (cloud) runs `python3 tools/update_stats.py '<reach>'`, `python3 tools/update_dashboard.py '<dashboard>'`,
-   `python3 tools/build_site.py`, commits "Daily socials update" and pushes. Its summary (sent to Tim's phone shortly after collection, usually before 1pm) gives the
+   `python3 tools/build_site.py`, commits "Daily socials update" and pushes. Its summary (sent to Tim's phone shortly after collection) gives the
    headline numbers and changes and the dashboard link.
 
 Account keys and where to read them (all in history.json):
 - TikTok (`tt-<handle>`): fetch https://www.tiktok.com/@<handle> in a TikTok tab and read "followerCount", "heartCount" (likes),
   "videoCount" from the page HTML; views = sum of the grid's view counts after scrolling to the end.
-- Instagram (`ig-<handle>`: ig-striver_app, ig-striver.football, ig-striver.brasil (both added 18 Dec 2026), ig-timchasetc, ig-itseleanorhall, ig-just.startpod; reach key "@just.startpod"): open the profile, read "<n> posts" and "<n> followers" from the header; views = sum of view counts on /reels/.
+- Instagram (`ig-<handle>`: ig-striver_app, ig-striver.football, ig-striver.brasil (both added 18 Dec 2026), ig-timchasetc, ig-itseleanorhall, ig-just.startpod; reach key "@just.startpod"): open the profile, read "<n> posts" and "<n> followers" from the header; views = sum of view counts on /reels/. ig-striver_app has about 1,260 reels and takes 6 to 10 minutes to scroll: allow 15, or its views stay frozen (they did from 11 to 30 Dec 2026).
 - LinkedIn: Tim's profile (`li-timchase`) "<n> followers"; Striver page (`li-striver`) at https://www.linkedin.com/company/108337330/admin/dashboard/ "<n> followers".
 - YouTube (`yt-tcchase`, `yt-strivertv`, `yt-juststartpodclips` = the Just Start Pod Shorts channel, added 24 Dec 2026): fetch https://www.youtube.com/@<handle>/about and read "<n> subscribers", "<n> videos", "<n> views" from the HTML. Take the channel totals from `subscriberCountText`, `videoCountText` and `viewCountText`: the page also lists view counts for single videos.
 - Spotify (`sp-juststart`): no longer collected or shown. Podcast downloads were removed from the dashboard at Tim's request; past readings stay in history.json.
