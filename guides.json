@@ -499,6 +499,31 @@
         "https://www.gov.uk/guidance/check-what-registering-for-vat-may-mean-for-your-business"
       ],
       "checked": "2026-12-29"
+    },
+    {
+      "date": "2026-12-30",
+      "slug": "how-to-pitch-to-angel-investors",
+      "stage": "funding",
+      "title": "How to pitch to angel investors: a guide for UK founders",
+      "summary": "What angel investors look for, what goes in a pitch deck, how to approach investors and the UK financial promotion rules to know before you pitch.",
+      "read_minutes": 7,
+      "stories": [
+        "ryan-sparrowhawk-favourite-failure-sacked"
+      ],
+      "tools": [
+        "one-page-plan",
+        "break-even"
+      ],
+      "sources": [
+        "https://www.british-business-bank.co.uk/businesses/start-your-journey/finance-finder/angel-investment",
+        "https://www.british-business-bank.co.uk/businesses/business-guidance/guidance-articles/finance/your-journey-to-angel-investment",
+        "https://www.british-business-bank.co.uk/businesses/business-guidance/guidance-articles/finance/angel-checklist",
+        "https://www.british-business-bank.co.uk/businesses/business-guidance/guidance-articles/business-essentials/how-to-pitch-to-an-investor",
+        "https://www.british-business-bank.co.uk/businesses/business-guidance/guidance-articles/business-essentials/how-to-approach-investor",
+        "https://www.fca.org.uk/news/statements/changes-financial-promotions-order",
+        "https://www.legislation.gov.uk/uksi/2024/301/pdfs/uksiem_20240301_en_001.pdf"
+      ],
+      "checked": "2026-12-30"
     }
   ]
 }
