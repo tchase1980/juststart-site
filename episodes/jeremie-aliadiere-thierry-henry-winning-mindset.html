@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jérémie Aliadière on Thierry Henry's winning mindset | Just Start Podcast</title>
+<title>Jérémie Aliadière on Thierry Henry's winning mindset</title>
 <meta name="description" content="Former Arsenal striker Jérémie Aliadière on Thierry Henry's winning mindset, head tennis after the Champions League, and why legends never cut corners.">
 <meta name="keywords" content="Jérémie Aliadière, Thierry Henry, winning mindset, Arsenal training, head tennis, Invincibles, Arsenal, Tim Chase, Just Start Podcast">
 <link rel="canonical" href="https://juststartpodcast.com/episodes/jeremie-aliadiere-thierry-henry-winning-mindset">
@@ -124,6 +124,31 @@ gtag('js', new Date());
 gtag('config', 'G-BXKBD9HYJM');
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BXKBD9HYJM"></script>
+
+<script>
+/* Named results in Google Analytics (see TRACKING.md). Nothing typed into a form is ever sent. */
+(function () {
+  var send = function (name, data) { data.page = location.pathname; gtag('event', name, data); };
+  document.addEventListener('submit', function (e) {
+    var name = e.target.getAttribute && e.target.getAttribute('name');
+    var ev = { newsletter: 'newsletter_signup', ask: 'ask_tim_question', partner: 'partner_enquiry' }[name];
+    if (ev) send(ev, { form: name });
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href], [data-net], [data-copy], [data-native]');
+    if (!a) return;
+    if (a.closest('[data-share]')) {
+      send('share_article', { method: a.getAttribute('data-net') || (a.hasAttribute('data-copy') ? 'copy_link' : 'phone_share') });
+      return;
+    }
+    var h = a.href || '';
+    var listen = /open\.spotify\.com/.test(h) ? 'spotify' : /youtube\.com|youtu\.be/.test(h) ? 'youtube' : /audible\./.test(h) ? 'audible' : /podcasts\.apple\.com/.test(h) ? 'apple' : '';
+    var social = /tiktok\.com/.test(h) ? 'tiktok' : /instagram\.com/.test(h) ? 'instagram' : /linkedin\.com/.test(h) ? 'linkedin' : '';
+    if (listen) send('listen_click', { platform: listen });
+    else if (social) send('social_click', { platform: social });
+  });
+})();
+</script>
 <!-- /SITE:ANALYTICS -->
 </head>
 <body class="read">
@@ -132,7 +157,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="../index.html">
+    <a class="brand" href="../">
       <img src="../logo-mark.png" alt="Just Start Podcast logo" width="44" height="44">
       <span>Just Start<small>PODCAST</small></span>
     </a>
@@ -140,11 +165,11 @@ gtag('config', 'G-BXKBD9HYJM');
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <a href="../start/">Start here</a>
       <a href="../toolkit/">Free tools</a>
-      <a href="../ask.html">Ask Tim</a>
-      <a href="../stories.html">Founder stories</a>
-      <a href="../episode-guide.html">Podcast</a>
-      <a href="../partner.html">Partner with us</a>
-      <a class="btn flame" href="../index.html#listen">Listen</a>
+      <a href="../ask">Ask Tim</a>
+      <a href="../stories">Founder stories</a>
+      <a href="../episode-guide">Podcast</a>
+      <a href="../partner">Partner with us</a>
+      <a class="btn flame" href="../#listen">Listen</a>
     </nav>
   </div>
 </header>
@@ -152,7 +177,7 @@ gtag('config', 'G-BXKBD9HYJM');
 
 <section class="story-hero">
   <div class="story-hero-inner">
-    <div class="crumbs"><a href="../index.html">Just Start</a><span>/</span><span>Football</span><span>/</span><span>Jérémie Aliadière</span></div>
+    <div class="crumbs"><a href="../">Just Start</a><span>/</span><span>Football</span><span>/</span><span>Jérémie Aliadière</span></div>
     <h1>Jérémie Aliadière: “I've never seen someone who's got the desire to win at everything he does”</h1>
     <p class="dek">Asked which Arsenal team-mate he looked up to most, Jérémie Aliadière chose Thierry Henry. Not for the goals, but for a game of head tennis the day after the Champions League.</p>
     <div class="byline">
@@ -201,14 +226,14 @@ gtag('config', 'G-BXKBD9HYJM');
 <!-- /SITE:CLIP -->
 
     <h2>Who is Jérémie Aliadière?</h2>
-    <p>Jérémie Aliadière is a French former striker who came through France's Clairefontaine academy and signed for Arsenal at 16, ahead of the 1999–2000 season. He won a Premier League winners' medal with the club in 2003–04, the season of <a href="jeremie-aliadiere-first-premier-league-start-anfield.html">his first Premier League start, at Anfield</a>, and joined Middlesbrough in 2007. He has already told the Just Start Podcast about <a href="jeremie-aliadiere-arsene-wenger-phone-call.html">the phone call from Arsène Wenger that brought him to Arsenal</a>.</p>
+    <p>Jérémie Aliadière is a French former striker who came through France's Clairefontaine academy and signed for Arsenal at 16, ahead of the 1999–2000 season. He won a Premier League winners' medal with the club in 2003–04, the season of <a href="jeremie-aliadiere-first-premier-league-start-anfield">his first Premier League start, at Anfield</a>, and joined Middlesbrough in 2007. He has already told the Just Start Podcast about <a href="jeremie-aliadiere-arsene-wenger-phone-call">the phone call from Arsène Wenger that brought him to Arsenal</a>.</p>
     <p>Later in the same conversation, Tim Chase asked him something more specific. Out of all the players he trained with at Arsenal, who did he look up to most? Whose path did he want to follow? Jérémie did not take long to answer, and the reason he gave says a great deal about what separates the very best from everyone else.</p>
 
     <h2>Training harder than the matches</h2>
     <p>The question grew out of a point Tim had heard from players of Arsenal's Invincibles era: they trained as if they were playing a match, and the toughest game they had was often on the training ground, not in the Premier League. Jérémie agrees without hesitation.</p>
     <blockquote>“100%, it was. And that's why just getting in that team, in the squad for the weekend, was already an achievement.”<cite>Jérémie Aliadière</cite></blockquote>
     <p>He explains why. At the time there were no seven or eight substitutes on the bench and no five changes. There were four places on the bench, one of them for a goalkeeper, and only three players could come on. Simply being named in the squad meant something.</p>
-    <p>Training could be fierce. He has described <a href="jeremie-aliadiere-arsene-wenger.html">the demanding first-team dressing room he walked into at 17</a>, where Martin Keown and Jens Lehmann would row on the pitch and then joke together afterwards. Everyone pushed each other, and everyone played for the same badge.</p>
+    <p>Training could be fierce. He has described <a href="jeremie-aliadiere-arsene-wenger">the demanding first-team dressing room he walked into at 17</a>, where Martin Keown and Jens Lehmann would row on the pitch and then joke together afterwards. Everyone pushed each other, and everyone played for the same badge.</p>
 
 <!-- SITE:STILL1 -->
 <figure class="still"><img src="../media/jeremie-aliadiere-thierry-henry-winning-mindset/still-1.jpg" alt="Jérémie Aliadière talking to Tim Chase on the Just Start Podcast" width="720" height="720" loading="lazy"></figure>
@@ -286,20 +311,20 @@ gtag('config', 'G-BXKBD9HYJM');
     <p>See Jérémie Aliadière explain what made Thierry Henry different in the original clip, and catch new clips from every Just Start episode on TikTok.</p>
     <div class="hero-actions">
       <a class="btn flame" href="https://www.tiktok.com/@juststartpodcastc/video/7688328819807243553">Watch on TikTok ↗</a>
-      <a class="btn light" href="../index.html#signup">Get new episodes by email</a>
+      <a class="btn light" href="../#signup">Get new episodes by email</a>
     </div>
   </div>
 <!-- SITE:RELATED -->
   <div class="related">
     <h2>More from Jérémie Aliadière</h2>
-    <a href="../episodes/jeremie-aliadiere-first-premier-league-start-anfield.html"><span>Football</span><strong>Jérémie Aliadière: “I didn&#x27;t even feel joy. I just felt scared”</strong></a>
-    <a href="../episodes/jeremie-aliadiere-life-after-football.html"><span>Mental fitness</span><strong>Jérémie Aliadière: “The person I&#x27;ve been all my career is not really the person I am”</strong></a>
-    <a href="../episodes/jeremie-aliadiere-arsene-wenger-phone-call.html"><span>Football</span><strong>Jérémie Aliadière: “That was Arsène Wenger”</strong></a>
-    <a href="../episodes/jeremie-aliadiere-dad-son.html"><span>Fatherhood</span><strong>Jérémie Aliadière: “What I want with my son, which I never had with my dad”</strong></a>
-    <a href="../guests/jeremie-aliadiere.html"><span>Guest page</span><strong>All 6 stories with Jérémie Aliadière, and the full episode</strong></a>
+    <a href="../episodes/jeremie-aliadiere-first-premier-league-start-anfield"><span>Football</span><strong>Jérémie Aliadière: “I didn&#x27;t even feel joy. I just felt scared”</strong></a>
+    <a href="../episodes/jeremie-aliadiere-life-after-football"><span>Mental fitness</span><strong>Jérémie Aliadière: “The person I&#x27;ve been all my career is not really the person I am”</strong></a>
+    <a href="../episodes/jeremie-aliadiere-arsene-wenger-phone-call"><span>Football</span><strong>Jérémie Aliadière: “That was Arsène Wenger”</strong></a>
+    <a href="../episodes/jeremie-aliadiere-dad-son"><span>Fatherhood</span><strong>Jérémie Aliadière: “What I want with my son, which I never had with my dad”</strong></a>
+    <a href="../guests/jeremie-aliadiere"><span>Guest page</span><strong>All 6 stories with Jérémie Aliadière, and the full episode</strong></a>
     <h2>More from Just Start</h2>
-    <a href="../episodes/samu-mura-agent-influence-money-transfers.html"><span>Football · Samu Mura</span><strong>Samu Mura: “No, it&#x27;s not only money”</strong></a>
-    <a href="../episodes/ryan-sparrowhawk-striveaid-charity-match-gilberto-silva.html"><span>Founders · Ryan Sparrowhawk</span><strong>Ryan Sparrowhawk: “No one can ever take that away from you”</strong></a>
+    <a href="../episodes/samu-mura-agent-influence-money-transfers"><span>Football · Samu Mura</span><strong>Samu Mura: “No, it&#x27;s not only money”</strong></a>
+    <a href="../episodes/ryan-sparrowhawk-striveaid-charity-match-gilberto-silva"><span>Founders · Ryan Sparrowhawk</span><strong>Ryan Sparrowhawk: “No one can ever take that away from you”</strong></a>
   </div>
 <!-- /SITE:RELATED -->
 </section>
@@ -342,7 +367,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <footer class="site-footer">
   <div class="wrap">
     <div>
-      <a class="brand" href="../index.html">
+      <a class="brand" href="../">
         <img src="../logo-mark.png" alt="" width="44" height="44">
         <span>Just Start<small>PODCAST</small></span>
       </a>
@@ -355,21 +380,21 @@ gtag('config', 'G-BXKBD9HYJM');
         <li><a href="../for/">Who it's for</a></li>
         <li><a href="../guides/">All founder guides</a></li>
         <li><a href="../toolkit/">Free tools</a></li>
-        <li><a href="../ask.html">Ask Tim</a></li>
-        <li><a href="../stories.html">Founder stories</a></li>
+        <li><a href="../ask">Ask Tim</a></li>
+        <li><a href="../stories">Founder stories</a></li>
       </ul>
     </div>
     <div>
       <h4>Explore</h4>
       <ul>
-        <li><a href="../episode-guide.html">Episodes</a></li>
-        <li><a href="../articles.html">Articles</a></li>
+        <li><a href="../episode-guide">Episodes</a></li>
+        <li><a href="../articles">Articles</a></li>
         <li><a href="../guests/">Guests</a></li>
         <li><a href="../newsletter/">The Fan Line newsletter</a></li>
-        <li><a href="../about.html">About Tim and Eleanor</a></li>
-        <li><a href="../partners.html">Our partners</a></li>
-        <li><a href="../partner.html">Partner with us</a></li>
-        <li><a href="../editorial-standards.html">Editorial standards</a></li>
+        <li><a href="../about">About Tim and Eleanor</a></li>
+        <li><a href="../partners">Our partners</a></li>
+        <li><a href="../partner">Partner with us</a></li>
+        <li><a href="../editorial-standards">Editorial standards</a></li>
       </ul>
     </div>
     <div>
@@ -390,8 +415,8 @@ gtag('config', 'G-BXKBD9HYJM');
       </ul>
     </div>
     <div class="legal">
-      <span>© Tim Chase and Eleanor Hall · Just Start Podcast · <a href="../privacy.html">Privacy</a></span>
-      <span>Proudly partnered by <a href="../partners.html">Alloy Collectors</a></span>
+      <span>© Tim Chase and Eleanor Hall · Just Start Podcast · <a href="../privacy">Privacy</a></span>
+      <span>Proudly partnered by <a href="../partners">Alloy Collectors</a></span>
     </div>
   </div>
 </footer>
@@ -405,7 +430,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <!-- /SITE:FOOTER -->
 <!-- SITE:CONSENT -->
 <div class="consent" id="consent" hidden>
-  <p>We use analytics cookies to see which articles and episodes people read, so we can make more of what you like. <a href="../privacy.html">Privacy</a></p>
+  <p>We use analytics cookies to see which articles and episodes people read, so we can make more of what you like. <a href="../privacy">Privacy</a></p>
   <div><button type="button" class="btn cream" data-c="yes">Accept</button><button type="button" class="btn ghost" data-c="no">Decline</button></div>
 </div>
 <script>

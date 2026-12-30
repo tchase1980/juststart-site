@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How to register a limited company in the UK, step by step | Just Start</title>
+<title>How to register a limited company in the UK, step by step</title>
 <meta name="description" content="How to register a limited company in the UK: the £100 Companies House fee, identity verification, names, registered office and what to file every year.">
 <meta name="keywords" content="how to register a limited company, set up a limited company UK, Companies House registration, identity verification Companies House, registered office address, confirmation statement">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -151,6 +151,31 @@ gtag('js', new Date());
 gtag('config', 'G-BXKBD9HYJM');
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BXKBD9HYJM"></script>
+
+<script>
+/* Named results in Google Analytics (see TRACKING.md). Nothing typed into a form is ever sent. */
+(function () {
+  var send = function (name, data) { data.page = location.pathname; gtag('event', name, data); };
+  document.addEventListener('submit', function (e) {
+    var name = e.target.getAttribute && e.target.getAttribute('name');
+    var ev = { newsletter: 'newsletter_signup', ask: 'ask_tim_question', partner: 'partner_enquiry' }[name];
+    if (ev) send(ev, { form: name });
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href], [data-net], [data-copy], [data-native]');
+    if (!a) return;
+    if (a.closest('[data-share]')) {
+      send('share_article', { method: a.getAttribute('data-net') || (a.hasAttribute('data-copy') ? 'copy_link' : 'phone_share') });
+      return;
+    }
+    var h = a.href || '';
+    var listen = /open\.spotify\.com/.test(h) ? 'spotify' : /youtube\.com|youtu\.be/.test(h) ? 'youtube' : /audible\./.test(h) ? 'audible' : /podcasts\.apple\.com/.test(h) ? 'apple' : '';
+    var social = /tiktok\.com/.test(h) ? 'tiktok' : /instagram\.com/.test(h) ? 'instagram' : /linkedin\.com/.test(h) ? 'linkedin' : '';
+    if (listen) send('listen_click', { platform: listen });
+    else if (social) send('social_click', { platform: social });
+  });
+})();
+</script>
 <!-- /SITE:ANALYTICS -->
 </head>
 <body class="read">
@@ -158,7 +183,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="../index.html">
+    <a class="brand" href="../">
       <img src="../logo-mark.png" alt="Just Start Podcast logo" width="44" height="44">
       <span>Just Start<small>PODCAST</small></span>
     </a>
@@ -166,11 +191,11 @@ gtag('config', 'G-BXKBD9HYJM');
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <a href="../start/" aria-current="page">Start here</a>
       <a href="../toolkit/">Free tools</a>
-      <a href="../ask.html">Ask Tim</a>
-      <a href="../stories.html">Founder stories</a>
-      <a href="../episode-guide.html">Podcast</a>
-      <a href="../partner.html">Partner with us</a>
-      <a class="btn flame" href="../index.html#listen">Listen</a>
+      <a href="../ask">Ask Tim</a>
+      <a href="../stories">Founder stories</a>
+      <a href="../episode-guide">Podcast</a>
+      <a href="../partner">Partner with us</a>
+      <a class="btn flame" href="../#listen">Listen</a>
     </nav>
   </div>
 </header>
@@ -178,12 +203,12 @@ gtag('config', 'G-BXKBD9HYJM');
 
 <section class="story-hero">
   <div class="story-hero-inner">
-    <div class="crumbs"><a href="../index.html">Just Start</a><span>/</span><a href="../start/">Start here</a><span>/</span><a href="../start/set-up.html">Stage 3: Set it up</a></div>
+    <div class="crumbs"><a href="../">Just Start</a><span>/</span><a href="../start/">Start here</a><span>/</span><a href="../start/set-up">Stage 3: Set it up</a></div>
     <h1>How to register a limited company in the UK, step by step</h1>
     <p class="dek">Registering a company yourself takes an afternoon and costs £100 online. Here&#x27;s what to prepare, the new identity checks, and the yearly jobs that follow.</p>
     <div class="byline">
       <img src="../logo.jpg" alt="" width="40" height="40">
-      <span>By <a href="../editorial-standards.html" style="color:inherit"><strong>the Just Start team</strong></a></span>
+      <span>By <a href="../editorial-standards" style="color:inherit"><strong>the Just Start team</strong></a></span>
       <time class="dot" datetime="2026-12-16">16 December 2026</time>
       <span class="dot">7 min read</span>
     </div>
@@ -220,7 +245,7 @@ gtag('config', 'G-BXKBD9HYJM');
 
     <p class="disclaimer">This guide is general information for people setting up a company in England, Wales, Scotland or Northern Ireland, checked against GOV.UK on 16 December 2026. It isn&#x27;t legal or tax advice. Rules change, so check GOV.UK or speak to an accountant about your own situation.</p>
 
-    <p>You&#x27;ve decided a limited company is the right structure. (If you haven&#x27;t yet, start with our guide on <a href="sole-trader-or-limited-company-uk.html">sole trader or limited company</a>.) The good news is that registering one yourself is quick, cheap and done online in an afternoon. The bit that catches people out is the preparation, so this guide walks through what to get ready first, then the registration itself, then what happens afterwards.</p>
+    <p>You&#x27;ve decided a limited company is the right structure. (If you haven&#x27;t yet, start with our guide on <a href="sole-trader-or-limited-company-uk">sole trader or limited company</a>.) The good news is that registering one yourself is quick, cheap and done online in an afternoon. The bit that catches people out is the preparation, so this guide walks through what to get ready first, then the registration itself, then what happens afterwards.</p>
 
     <h2>Before you start: what you&#x27;ll need</h2>
     <p>Get these sorted before you open the form. It saves you abandoning it halfway through.</p>
@@ -268,7 +293,7 @@ gtag('config', 'G-BXKBD9HYJM');
 
     <h2>Step 5: Corporation Tax and payroll</h2>
     <p>When you register online you&#x27;ll usually be set up for Corporation Tax at the same time, unless the company is dormant. If you weren&#x27;t, you add Corporation Tax services to your business tax account when you start to do business. GOV.UK says that includes buying, selling, advertising, renting a property and employing someone. HMRC then posts you an activation code. Even if the company makes a loss or owes no tax, it still has to file a Company Tax Return.</p>
-    <p>If you plan to pay yourself or anyone else a salary, you&#x27;ll need to register for PAYE as an employer, and you can do that through the same registration service. Our guide to <a href="hiring-your-first-employee-uk.html">hiring your first employee</a> covers what that involves.</p>
+    <p>If you plan to pay yourself or anyone else a salary, you&#x27;ll need to register for PAYE as an employer, and you can do that through the same registration service. Our guide to <a href="hiring-your-first-employee-uk">hiring your first employee</a> covers what that involves.</p>
 
     <h2>After you&#x27;re registered: the jobs that come every year</h2>
     <p>Registration is the easy part. Running a company comes with regular filing, and missing it can be expensive.</p>
@@ -283,7 +308,7 @@ gtag('config', 'G-BXKBD9HYJM');
     <p>The total cost of doing it yourself online is the £100 registration fee, and you can do it yourself without an adviser. Where a professional earns their money is in the decisions around it: how to split shares with a co-founder, how to pay yourself, and keeping on top of the filing. If you&#x27;re unsure on any of those, one conversation with an accountant before you register is usually money well spent.</p>
 
     <h2>What to do next</h2>
-    <p>Work through every set-up job in order with our free <a href="../toolkit/launch-checklist.html">UK launch checklist</a>, and if you&#x27;re still working out what to charge, try the <a href="../toolkit/break-even.html">pricing and break-even calculator</a>. When the company&#x27;s ready, head to <a href="../start/first-customers.html">Stage 4: First customers</a>, or read <a href="how-to-fund-a-startup-uk.html">how to fund a startup in the UK</a> if you need money to get going.</p>
+    <p>Work through every set-up job in order with our free <a href="../toolkit/launch-checklist">UK launch checklist</a>, and if you&#x27;re still working out what to charge, try the <a href="../toolkit/break-even">pricing and break-even calculator</a>. When the company&#x27;s ready, head to <a href="../start/first-customers">Stage 4: First customers</a>, or read <a href="how-to-fund-a-startup-uk">how to fund a startup in the UK</a> if you need money to get going.</p>
 
     <h2>Frequently asked questions</h2>
     <div class="faq">
@@ -342,23 +367,23 @@ gtag('config', 'G-BXKBD9HYJM');
     <h2>Got a question this guide didn't answer?</h2>
     <p>Send it to Tim. The best questions get answered in a new guide or on the Just Start Podcast, without your name unless you want it.</p>
     <div class="hero-actions">
-      <a class="btn flame" href="../ask.html">Ask Tim</a>
+      <a class="btn flame" href="../ask">Ask Tim</a>
       <a class="btn light" href="../start/">See all six stages</a>
     </div>
   </div>
 <!-- GUIDE:NEXT -->
   <div class="related">
     <h2>Free tools</h2>
-    <a href="../toolkit/launch-checklist.html"><span>Free tool</span><strong>UK launch checklist: every set-up job for a UK business in order: tick them off as you go.</strong></a>
-    <a href="../toolkit/break-even.html"><span>Free tool</span><strong>Pricing and break-even calculator: work out what to charge and how many sales you need to cover your costs.</strong></a>
+    <a href="../toolkit/launch-checklist"><span>Free tool</span><strong>UK launch checklist: every set-up job for a UK business in order: tick them off as you go.</strong></a>
+    <a href="../toolkit/break-even"><span>Free tool</span><strong>Pricing and break-even calculator: work out what to charge and how many sales you need to cover your costs.</strong></a>
     <h2>More on set it up</h2>
-    <a href="do-i-need-to-register-for-vat.html"><span>Guide · Set it up</span><strong>Do I need to register for VAT? A plain-English guide for UK small businesses</strong></a>
-    <a href="how-to-pay-yourself-from-a-limited-company.html"><span>Guide · Set it up</span><strong>How to pay yourself from a limited company in the UK</strong></a>
-    <a href="sole-trader-or-limited-company-uk.html"><span>Guide · Set it up</span><strong>Sole trader or limited company? How to set up a business in the UK</strong></a>
+    <a href="do-i-need-to-register-for-vat"><span>Guide · Set it up</span><strong>Do I need to register for VAT? A plain-English guide for UK small businesses</strong></a>
+    <a href="how-to-pay-yourself-from-a-limited-company"><span>Guide · Set it up</span><strong>How to pay yourself from a limited company in the UK</strong></a>
+    <a href="sole-trader-or-limited-company-uk"><span>Guide · Set it up</span><strong>Sole trader or limited company? How to set up a business in the UK</strong></a>
     <h2>Where next</h2>
-    <a href="../start/set-up.html"><span>Stage 3 of 6</span><strong>Everything for “Set it up”</strong></a>
-    <a href="../start/first-customers.html"><span>Next stage</span><strong>Stage 4: First customers</strong></a>
-    <a href="../ask.html"><span>Ask Tim</span><strong>Still stuck? Send Tim your question</strong></a>
+    <a href="../start/set-up"><span>Stage 3 of 6</span><strong>Everything for “Set it up”</strong></a>
+    <a href="../start/first-customers"><span>Next stage</span><strong>Stage 4: First customers</strong></a>
+    <a href="../ask"><span>Ask Tim</span><strong>Still stuck? Send Tim your question</strong></a>
   </div>
 <!-- /GUIDE:NEXT -->
 </section>
@@ -400,7 +425,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <footer class="site-footer">
   <div class="wrap">
     <div>
-      <a class="brand" href="../index.html">
+      <a class="brand" href="../">
         <img src="../logo-mark.png" alt="" width="44" height="44">
         <span>Just Start<small>PODCAST</small></span>
       </a>
@@ -413,21 +438,21 @@ gtag('config', 'G-BXKBD9HYJM');
         <li><a href="../for/">Who it's for</a></li>
         <li><a href="../guides/">All founder guides</a></li>
         <li><a href="../toolkit/">Free tools</a></li>
-        <li><a href="../ask.html">Ask Tim</a></li>
-        <li><a href="../stories.html">Founder stories</a></li>
+        <li><a href="../ask">Ask Tim</a></li>
+        <li><a href="../stories">Founder stories</a></li>
       </ul>
     </div>
     <div>
       <h4>Explore</h4>
       <ul>
-        <li><a href="../episode-guide.html">Episodes</a></li>
-        <li><a href="../articles.html">Articles</a></li>
+        <li><a href="../episode-guide">Episodes</a></li>
+        <li><a href="../articles">Articles</a></li>
         <li><a href="../guests/">Guests</a></li>
         <li><a href="../newsletter/">The Fan Line newsletter</a></li>
-        <li><a href="../about.html">About Tim and Eleanor</a></li>
-        <li><a href="../partners.html">Our partners</a></li>
-        <li><a href="../partner.html">Partner with us</a></li>
-        <li><a href="../editorial-standards.html">Editorial standards</a></li>
+        <li><a href="../about">About Tim and Eleanor</a></li>
+        <li><a href="../partners">Our partners</a></li>
+        <li><a href="../partner">Partner with us</a></li>
+        <li><a href="../editorial-standards">Editorial standards</a></li>
       </ul>
     </div>
     <div>
@@ -448,8 +473,8 @@ gtag('config', 'G-BXKBD9HYJM');
       </ul>
     </div>
     <div class="legal">
-      <span>© Tim Chase and Eleanor Hall · Just Start Podcast · <a href="../privacy.html">Privacy</a></span>
-      <span>Proudly partnered by <a href="../partners.html">Alloy Collectors</a></span>
+      <span>© Tim Chase and Eleanor Hall · Just Start Podcast · <a href="../privacy">Privacy</a></span>
+      <span>Proudly partnered by <a href="../partners">Alloy Collectors</a></span>
     </div>
   </div>
 </footer>
@@ -463,7 +488,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <!-- /SITE:FOOTER -->
 <!-- SITE:CONSENT -->
 <div class="consent" id="consent" hidden>
-  <p>We use analytics cookies to see which articles and episodes people read, so we can make more of what you like. <a href="../privacy.html">Privacy</a></p>
+  <p>We use analytics cookies to see which articles and episodes people read, so we can make more of what you like. <a href="../privacy">Privacy</a></p>
   <div><button type="button" class="btn cream" data-c="yes">Accept</button><button type="button" class="btn ghost" data-c="no">Decline</button></div>
 </div>
 <script>

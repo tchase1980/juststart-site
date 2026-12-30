@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SEIS advance assurance explained: how to apply in the UK (2026) | Just Start</title>
+<title>SEIS advance assurance explained: how to apply (UK 2026)</title>
 <meta name="description" content="What SEIS advance assurance is, who can use the Seed Enterprise Investment Scheme, what HMRC asks for and how to apply, checked against GOV.UK for 2026/27.">
 <meta name="keywords" content="SEIS advance assurance, Seed Enterprise Investment Scheme, how to apply for SEIS, SEIS1, SEIS3, angel investors UK">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -147,6 +147,31 @@ gtag('js', new Date());
 gtag('config', 'G-BXKBD9HYJM');
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BXKBD9HYJM"></script>
+
+<script>
+/* Named results in Google Analytics (see TRACKING.md). Nothing typed into a form is ever sent. */
+(function () {
+  var send = function (name, data) { data.page = location.pathname; gtag('event', name, data); };
+  document.addEventListener('submit', function (e) {
+    var name = e.target.getAttribute && e.target.getAttribute('name');
+    var ev = { newsletter: 'newsletter_signup', ask: 'ask_tim_question', partner: 'partner_enquiry' }[name];
+    if (ev) send(ev, { form: name });
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href], [data-net], [data-copy], [data-native]');
+    if (!a) return;
+    if (a.closest('[data-share]')) {
+      send('share_article', { method: a.getAttribute('data-net') || (a.hasAttribute('data-copy') ? 'copy_link' : 'phone_share') });
+      return;
+    }
+    var h = a.href || '';
+    var listen = /open\.spotify\.com/.test(h) ? 'spotify' : /youtube\.com|youtu\.be/.test(h) ? 'youtube' : /audible\./.test(h) ? 'audible' : /podcasts\.apple\.com/.test(h) ? 'apple' : '';
+    var social = /tiktok\.com/.test(h) ? 'tiktok' : /instagram\.com/.test(h) ? 'instagram' : /linkedin\.com/.test(h) ? 'linkedin' : '';
+    if (listen) send('listen_click', { platform: listen });
+    else if (social) send('social_click', { platform: social });
+  });
+})();
+</script>
 <!-- /SITE:ANALYTICS -->
 </head>
 <body class="read">
@@ -154,7 +179,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="../index.html">
+    <a class="brand" href="../">
       <img src="../logo-mark.png" alt="Just Start Podcast logo" width="44" height="44">
       <span>Just Start<small>PODCAST</small></span>
     </a>
@@ -162,11 +187,11 @@ gtag('config', 'G-BXKBD9HYJM');
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <a href="../start/" aria-current="page">Start here</a>
       <a href="../toolkit/">Free tools</a>
-      <a href="../ask.html">Ask Tim</a>
-      <a href="../stories.html">Founder stories</a>
-      <a href="../episode-guide.html">Podcast</a>
-      <a href="../partner.html">Partner with us</a>
-      <a class="btn flame" href="../index.html#listen">Listen</a>
+      <a href="../ask">Ask Tim</a>
+      <a href="../stories">Founder stories</a>
+      <a href="../episode-guide">Podcast</a>
+      <a href="../partner">Partner with us</a>
+      <a class="btn flame" href="../#listen">Listen</a>
     </nav>
   </div>
 </header>
@@ -174,12 +199,12 @@ gtag('config', 'G-BXKBD9HYJM');
 
 <section class="story-hero">
   <div class="story-hero-inner">
-    <div class="crumbs"><a href="../index.html">Just Start</a><span>/</span><a href="../start/">Start here</a><span>/</span><a href="../start/funding.html">Stage 5: Fund it</a></div>
+    <div class="crumbs"><a href="../">Just Start</a><span>/</span><a href="../start/">Start here</a><span>/</span><a href="../start/funding">Stage 5: Fund it</a></div>
     <h1>SEIS advance assurance explained: what it is and how to apply</h1>
     <p class="dek">Angel investors will ask about SEIS early on. Here&#x27;s what the scheme offers them, what HMRC&#x27;s advance assurance does and doesn&#x27;t mean, and how to get your application right first time.</p>
     <div class="byline">
       <img src="../logo.jpg" alt="" width="40" height="40">
-      <span>By <a href="../editorial-standards.html" style="color:inherit"><strong>the Just Start team</strong></a></span>
+      <span>By <a href="../editorial-standards" style="color:inherit"><strong>the Just Start team</strong></a></span>
       <time class="dot" datetime="2026-12-24">24 December 2026</time>
       <span class="dot">6 min read</span>
     </div>
@@ -216,7 +241,7 @@ gtag('config', 'G-BXKBD9HYJM');
 
     <p class="disclaimer">This guide is general information for UK founders, checked against GOV.UK and HMRC guidance on 24 December 2026. It isn't tax, legal or investment advice. The SEIS rules are detailed and a mistake can cost your investors their relief, so check GOV.UK and speak to an accountant or solicitor about your own round.</p>
 
-    <p>If you're raising your first money from angel investors in the UK, you'll hear "Are you SEIS approved?" early in the conversation. Strictly, there's no such thing as approval in advance. What founders mean is advance assurance: a letter from HMRC saying your planned share issue looks likely to qualify for the Seed Enterprise Investment Scheme. This guide explains what SEIS is, what advance assurance does and doesn't do, and how to apply. For where SEIS fits alongside loans, grants and bootstrapping, start with our <a href="how-to-fund-a-startup-uk.html">guide to funding a startup in the UK</a>.</p>
+    <p>If you're raising your first money from angel investors in the UK, you'll hear "Are you SEIS approved?" early in the conversation. Strictly, there's no such thing as approval in advance. What founders mean is advance assurance: a letter from HMRC saying your planned share issue looks likely to qualify for the Seed Enterprise Investment Scheme. This guide explains what SEIS is, what advance assurance does and doesn't do, and how to apply. For where SEIS fits alongside loans, grants and bootstrapping, start with our <a href="how-to-fund-a-startup-uk">guide to funding a startup in the UK</a>.</p>
 
     <h2>What SEIS is, in plain words</h2>
     <p>The Seed Enterprise Investment Scheme is a government tax relief designed to make backing a very early-stage company less risky for investors. The company doesn't get the tax relief: its investors do. That's why it matters so much when you're raising.</p>
@@ -264,7 +289,7 @@ gtag('config', 'G-BXKBD9HYJM');
 
     <h2>The investor list: where most applications trip up</h2>
     <p>HMRC won't give advance assurance on speculative applications from companies that have never raised under one of the schemes. You have to show a serious expectation that the people you name will invest the amount you're raising. Naming one or two people who might put in a small part of it isn't enough. If you're raising through a fund or crowdfunding platform, HMRC asks for evidence, such as a letter or email, that it has agreed to take you on.</p>
-    <p>So the order matters. Line up interest first, then apply. A clear, short plan helps here: our <a href="../toolkit/one-page-plan.html">one-page business plan</a> is a good starting point for the summary investors and HMRC both read.</p>
+    <p>So the order matters. Line up interest first, then apply. A clear, short plan helps here: our <a href="../toolkit/one-page-plan">one-page business plan</a> is a good starting point for the summary investors and HMRC both read.</p>
 
     <h2>How long it takes, and what happens next</h2>
     <p>GOV.UK doesn't publish a fixed response time: it says HMRC will contact you when it has made a decision. If your application is incomplete, HMRC says it won't give feedback, so a missing document can cost you time. Apply well before you plan to close your round, and remember you can't apply once the shares have been issued.</p>
@@ -277,7 +302,7 @@ gtag('config', 'G-BXKBD9HYJM');
     </ol>
 
     <h2>What to do next</h2>
-    <p>Work out how much you actually need with the <a href="../toolkit/break-even.html">break-even calculator</a> before you decide on £250,000 because it's the limit. If debt suits you better than selling shares, compare this with <a href="how-to-apply-for-a-start-up-loan.html">applying for a Start Up Loan</a>. And if you haven't formed a company yet, SEIS needs one: see <a href="how-to-register-a-limited-company.html">how to register a limited company</a>. Everything else on raising money is on <a href="../start/funding.html">Stage 5: Fund it</a>.</p>
+    <p>Work out how much you actually need with the <a href="../toolkit/break-even">break-even calculator</a> before you decide on £250,000 because it's the limit. If debt suits you better than selling shares, compare this with <a href="how-to-apply-for-a-start-up-loan">applying for a Start Up Loan</a>. And if you haven't formed a company yet, SEIS needs one: see <a href="how-to-register-a-limited-company">how to register a limited company</a>. Everything else on raising money is on <a href="../start/funding">Stage 5: Fund it</a>.</p>
 
     <h2>Frequently asked questions</h2>
     <div class="faq">
@@ -332,23 +357,23 @@ gtag('config', 'G-BXKBD9HYJM');
     <h2>Got a question this guide didn't answer?</h2>
     <p>Send it to Tim. The best questions get answered in a new guide or on the Just Start Podcast, without your name unless you want it.</p>
     <div class="hero-actions">
-      <a class="btn flame" href="../ask.html">Ask Tim</a>
+      <a class="btn flame" href="../ask">Ask Tim</a>
       <a class="btn light" href="../start/">See all six stages</a>
     </div>
   </div>
 <!-- GUIDE:NEXT -->
   <div class="related">
     <h2>Free tools</h2>
-    <a href="../toolkit/one-page-plan.html"><span>Free tool</span><strong>One-page business plan: fill in a plan that fits on one page. Save it, print it or share it.</strong></a>
-    <a href="../toolkit/break-even.html"><span>Free tool</span><strong>Pricing and break-even calculator: work out what to charge and how many sales you need to cover your costs.</strong></a>
+    <a href="../toolkit/one-page-plan"><span>Free tool</span><strong>One-page business plan: fill in a plan that fits on one page. Save it, print it or share it.</strong></a>
+    <a href="../toolkit/break-even"><span>Free tool</span><strong>Pricing and break-even calculator: work out what to charge and how many sales you need to cover your costs.</strong></a>
     <h2>More on fund it</h2>
-    <a href="how-to-pitch-to-angel-investors.html"><span>Guide · Fund it</span><strong>How to pitch to angel investors: a guide for UK founders</strong></a>
-    <a href="how-to-apply-for-a-start-up-loan.html"><span>Guide · Fund it</span><strong>How to apply for a Start Up Loan in the UK, step by step</strong></a>
-    <a href="how-to-fund-a-startup-uk.html"><span>Guide · Fund it</span><strong>How to fund a startup in the UK: every option explained</strong></a>
+    <a href="how-to-pitch-to-angel-investors"><span>Guide · Fund it</span><strong>How to pitch to angel investors: a guide for UK founders</strong></a>
+    <a href="how-to-apply-for-a-start-up-loan"><span>Guide · Fund it</span><strong>How to apply for a Start Up Loan in the UK, step by step</strong></a>
+    <a href="how-to-fund-a-startup-uk"><span>Guide · Fund it</span><strong>How to fund a startup in the UK: every option explained</strong></a>
     <h2>Where next</h2>
-    <a href="../start/funding.html"><span>Stage 5 of 6</span><strong>Everything for “Fund it”</strong></a>
-    <a href="../start/grow.html"><span>Next stage</span><strong>Stage 6: Grow it</strong></a>
-    <a href="../ask.html"><span>Ask Tim</span><strong>Still stuck? Send Tim your question</strong></a>
+    <a href="../start/funding"><span>Stage 5 of 6</span><strong>Everything for “Fund it”</strong></a>
+    <a href="../start/grow"><span>Next stage</span><strong>Stage 6: Grow it</strong></a>
+    <a href="../ask"><span>Ask Tim</span><strong>Still stuck? Send Tim your question</strong></a>
   </div>
 <!-- /GUIDE:NEXT -->
 </section>
@@ -390,7 +415,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <footer class="site-footer">
   <div class="wrap">
     <div>
-      <a class="brand" href="../index.html">
+      <a class="brand" href="../">
         <img src="../logo-mark.png" alt="" width="44" height="44">
         <span>Just Start<small>PODCAST</small></span>
       </a>
@@ -403,21 +428,21 @@ gtag('config', 'G-BXKBD9HYJM');
         <li><a href="../for/">Who it's for</a></li>
         <li><a href="../guides/">All founder guides</a></li>
         <li><a href="../toolkit/">Free tools</a></li>
-        <li><a href="../ask.html">Ask Tim</a></li>
-        <li><a href="../stories.html">Founder stories</a></li>
+        <li><a href="../ask">Ask Tim</a></li>
+        <li><a href="../stories">Founder stories</a></li>
       </ul>
     </div>
     <div>
       <h4>Explore</h4>
       <ul>
-        <li><a href="../episode-guide.html">Episodes</a></li>
-        <li><a href="../articles.html">Articles</a></li>
+        <li><a href="../episode-guide">Episodes</a></li>
+        <li><a href="../articles">Articles</a></li>
         <li><a href="../guests/">Guests</a></li>
         <li><a href="../newsletter/">The Fan Line newsletter</a></li>
-        <li><a href="../about.html">About Tim and Eleanor</a></li>
-        <li><a href="../partners.html">Our partners</a></li>
-        <li><a href="../partner.html">Partner with us</a></li>
-        <li><a href="../editorial-standards.html">Editorial standards</a></li>
+        <li><a href="../about">About Tim and Eleanor</a></li>
+        <li><a href="../partners">Our partners</a></li>
+        <li><a href="../partner">Partner with us</a></li>
+        <li><a href="../editorial-standards">Editorial standards</a></li>
       </ul>
     </div>
     <div>
@@ -438,8 +463,8 @@ gtag('config', 'G-BXKBD9HYJM');
       </ul>
     </div>
     <div class="legal">
-      <span>© Tim Chase and Eleanor Hall · Just Start Podcast · <a href="../privacy.html">Privacy</a></span>
-      <span>Proudly partnered by <a href="../partners.html">Alloy Collectors</a></span>
+      <span>© Tim Chase and Eleanor Hall · Just Start Podcast · <a href="../privacy">Privacy</a></span>
+      <span>Proudly partnered by <a href="../partners">Alloy Collectors</a></span>
     </div>
   </div>
 </footer>
@@ -453,7 +478,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <!-- /SITE:FOOTER -->
 <!-- SITE:CONSENT -->
 <div class="consent" id="consent" hidden>
-  <p>We use analytics cookies to see which articles and episodes people read, so we can make more of what you like. <a href="../privacy.html">Privacy</a></p>
+  <p>We use analytics cookies to see which articles and episodes people read, so we can make more of what you like. <a href="../privacy">Privacy</a></p>
   <div><button type="button" class="btn cream" data-c="yes">Accept</button><button type="button" class="btn ghost" data-c="no">Decline</button></div>
 </div>
 <script>

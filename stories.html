@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Founder stories: real lessons from people who started | Just Start Podcast</title>
+<title>Founder stories: real lessons from people who started</title>
 <meta name="description" content="Founders, athletes and creators on starting before they were ready, failing, backing their judgement and learning in the deep end.">
 <link rel="canonical" href="https://juststartpodcast.com/stories">
 <meta property="og:type" content="website">
@@ -94,6 +94,31 @@ gtag('js', new Date());
 gtag('config', 'G-BXKBD9HYJM');
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BXKBD9HYJM"></script>
+
+<script>
+/* Named results in Google Analytics (see TRACKING.md). Nothing typed into a form is ever sent. */
+(function () {
+  var send = function (name, data) { data.page = location.pathname; gtag('event', name, data); };
+  document.addEventListener('submit', function (e) {
+    var name = e.target.getAttribute && e.target.getAttribute('name');
+    var ev = { newsletter: 'newsletter_signup', ask: 'ask_tim_question', partner: 'partner_enquiry' }[name];
+    if (ev) send(ev, { form: name });
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href], [data-net], [data-copy], [data-native]');
+    if (!a) return;
+    if (a.closest('[data-share]')) {
+      send('share_article', { method: a.getAttribute('data-net') || (a.hasAttribute('data-copy') ? 'copy_link' : 'phone_share') });
+      return;
+    }
+    var h = a.href || '';
+    var listen = /open\.spotify\.com/.test(h) ? 'spotify' : /youtube\.com|youtu\.be/.test(h) ? 'youtube' : /audible\./.test(h) ? 'audible' : /podcasts\.apple\.com/.test(h) ? 'apple' : '';
+    var social = /tiktok\.com/.test(h) ? 'tiktok' : /instagram\.com/.test(h) ? 'instagram' : /linkedin\.com/.test(h) ? 'linkedin' : '';
+    if (listen) send('listen_click', { platform: listen });
+    else if (social) send('social_click', { platform: social });
+  });
+})();
+</script>
 <!-- /SITE:ANALYTICS -->
 </head>
 <body>
@@ -101,7 +126,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="index.html">
+    <a class="brand" href="./">
       <img src="logo-mark.png" alt="Just Start Podcast logo" width="44" height="44">
       <span>Just Start<small>PODCAST</small></span>
     </a>
@@ -109,11 +134,11 @@ gtag('config', 'G-BXKBD9HYJM');
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <a href="start/">Start here</a>
       <a href="toolkit/">Free tools</a>
-      <a href="ask.html">Ask Tim</a>
-      <a href="stories.html" aria-current="page">Founder stories</a>
-      <a href="episode-guide.html">Podcast</a>
-      <a href="partner.html">Partner with us</a>
-      <a class="btn flame" href="index.html#listen">Listen</a>
+      <a href="ask">Ask Tim</a>
+      <a href="stories" aria-current="page">Founder stories</a>
+      <a href="episode-guide">Podcast</a>
+      <a href="partner">Partner with us</a>
+      <a class="btn flame" href="./#listen">Listen</a>
     </nav>
   </div>
 </header>
@@ -126,7 +151,7 @@ gtag('config', 'G-BXKBD9HYJM');
       <span class="eyebrow">Founder stories</span>
       <h1 class="h-xl">Lessons from people who started</h1>
       <p class="lede">The Just Start conversations, sorted by the lesson rather than the guest. Honest stories you can use in your own business.</p>
-      <div class="btn-row"><a class="btn flame" href="start/">Start here</a><a class="btn light" href="index.html#listen">Listen to the podcast</a></div>
+      <div class="btn-row"><a class="btn flame" href="start/">Start here</a><a class="btn light" href="./#listen">Listen to the podcast</a></div>
     </div>
   </div>
 </section>
@@ -134,9 +159,9 @@ gtag('config', 'G-BXKBD9HYJM');
   <div class="wrap">
     <div class="section-head"><div><span class="eyebrow">Lesson</span><h2 class="h-lg">Starting before you&#x27;re ready</h2><p class="lede" style="font-size:18px">Founders on the moment they stopped waiting, and how they made the leap without being reckless.</p></div></div>
     <div class="cards">
-<a class="card" href="episodes/ryan-sparrowhawk-levelledup-hobby-to-business.html" data-cat="founders"><span class="cat">Founders · Ryan Sparrowhawk</span><div><h3>Ryan Sparrowhawk: “If you help good people and they grow, they&#x27;ll help you back”</h3><p>LevelledUp founder Ryan Sparrowhawk on the hobby his wife told him to take seriously, the partner who fills his gaps, and building long-term relationships.</p></div><span class="foot"><span>28 Dec 2026</span><span>· 6 min read</span></span></a>
-<a class="card" href="episodes/ryan-sparrowhawk-cancer-scare-start-business.html" data-cat="founders"><span class="cat">Founders · Ryan Sparrowhawk</span><div><h3>Ryan Sparrowhawk: “If I don&#x27;t change anything now, I never will”</h3><p>The LevelledUp founder on the cancer scare that made him go all in on his business, and why he still made a plan before leaving the bank.</p></div><span class="foot"><span>11 Dec 2026</span><span>· 6 min read</span></span></a>
-<a class="card" href="episodes/daniel-gainsford.html" data-cat="mental-fitness"><span class="cat">Mental fitness · Daniel Gainsford</span><div><h3>Daniel Gainsford: why men need “prehab” for their minds</h3><p>The founder of The Way of the Viking on loss, starting before he felt ready, and building a place where men actually talk.</p></div><span class="foot"><span>7 Dec 2026</span><span>· 7 min read</span></span></a>
+<a class="card" href="episodes/ryan-sparrowhawk-levelledup-hobby-to-business" data-cat="founders"><span class="cat">Founders · Ryan Sparrowhawk</span><div><h3>Ryan Sparrowhawk: “If you help good people and they grow, they&#x27;ll help you back”</h3><p>LevelledUp founder Ryan Sparrowhawk on the hobby his wife told him to take seriously, the partner who fills his gaps, and building long-term relationships.</p></div><span class="foot"><span>28 Dec 2026</span><span>· 6 min read</span></span></a>
+<a class="card" href="episodes/ryan-sparrowhawk-cancer-scare-start-business" data-cat="founders"><span class="cat">Founders · Ryan Sparrowhawk</span><div><h3>Ryan Sparrowhawk: “If I don&#x27;t change anything now, I never will”</h3><p>The LevelledUp founder on the cancer scare that made him go all in on his business, and why he still made a plan before leaving the bank.</p></div><span class="foot"><span>11 Dec 2026</span><span>· 6 min read</span></span></a>
+<a class="card" href="episodes/daniel-gainsford" data-cat="mental-fitness"><span class="cat">Mental fitness · Daniel Gainsford</span><div><h3>Daniel Gainsford: why men need “prehab” for their minds</h3><p>The founder of The Way of the Viking on loss, starting before he felt ready, and building a place where men actually talk.</p></div><span class="foot"><span>7 Dec 2026</span><span>· 7 min read</span></span></a>
     </div>
   </div>
 </section>
@@ -144,10 +169,10 @@ gtag('config', 'G-BXKBD9HYJM');
   <div class="wrap">
     <div class="section-head"><div><span class="eyebrow">Lesson</span><h2 class="h-lg">Failure, rejection and bouncing back</h2><p class="lede" style="font-size:18px">What getting it wrong taught them, and why the setbacks mattered more than the wins.</p></div></div>
     <div class="cards">
-<a class="card" href="episodes/ryan-sparrowhawk-striveaid-charity-match-gilberto-silva.html" data-cat="founders"><span class="cat">Founders · Ryan Sparrowhawk</span><div><h3>Ryan Sparrowhawk: “No one can ever take that away from you”</h3><p>Ryan Sparrowhawk on the StriveAid charity match: an idea first parked for timing, six frantic weeks, and the day his dad met Gilberto Silva.</p></div><span class="foot"><span>28 Dec 2026</span><span>· 7 min read</span></span></a>
-<a class="card" href="episodes/ryan-sparrowhawk-fifa-trading-lost-8-million-coins.html" data-cat="founders"><span class="cat">Founders · Ryan Sparrowhawk</span><div><h3>Ryan Sparrowhawk: “If you don&#x27;t make the losses, you don&#x27;t make the profits”</h3><p>The LevelledUp founder explains how EA Sports FC trading works, why he teaches budgeting, and the weekend he lost 8 million coins in two hours.</p></div><span class="foot"><span>18 Dec 2026</span><span>· 8 min read</span></span></a>
-<a class="card" href="episodes/ryan-sparrowhawk-favourite-failure-sacked.html" data-cat="founders"><span class="cat">Founders · Ryan Sparrowhawk</span><div><h3>Ryan Sparrowhawk: “The world doesn&#x27;t owe you a favour”</h3><p>The LevelledUp founder on being sacked within 24 hours of his first job, and Tim Chase on the round of golf that cost him his.</p></div><span class="foot"><span>13 Dec 2026</span><span>· 7 min read</span></span></a>
-<a class="card" href="episodes/talia-lazarus-comparison-whats-meant-for-you.html" data-cat="mental-fitness"><span class="cat">Mental fitness · Talia Lazarus</span><div><h3>Talia Lazarus: “Whatever&#x27;s meant to be for you will never pass you”</h3><p>The presenter on why comparison holds us back, quitting a job she hated at 21, and why whatever is meant for you will never pass you.</p></div><span class="foot"><span>12 Dec 2026</span><span>· 7 min read</span></span></a>
+<a class="card" href="episodes/ryan-sparrowhawk-striveaid-charity-match-gilberto-silva" data-cat="founders"><span class="cat">Founders · Ryan Sparrowhawk</span><div><h3>Ryan Sparrowhawk: “No one can ever take that away from you”</h3><p>Ryan Sparrowhawk on the StriveAid charity match: an idea first parked for timing, six frantic weeks, and the day his dad met Gilberto Silva.</p></div><span class="foot"><span>28 Dec 2026</span><span>· 7 min read</span></span></a>
+<a class="card" href="episodes/ryan-sparrowhawk-fifa-trading-lost-8-million-coins" data-cat="founders"><span class="cat">Founders · Ryan Sparrowhawk</span><div><h3>Ryan Sparrowhawk: “If you don&#x27;t make the losses, you don&#x27;t make the profits”</h3><p>The LevelledUp founder explains how EA Sports FC trading works, why he teaches budgeting, and the weekend he lost 8 million coins in two hours.</p></div><span class="foot"><span>18 Dec 2026</span><span>· 8 min read</span></span></a>
+<a class="card" href="episodes/ryan-sparrowhawk-favourite-failure-sacked" data-cat="founders"><span class="cat">Founders · Ryan Sparrowhawk</span><div><h3>Ryan Sparrowhawk: “The world doesn&#x27;t owe you a favour”</h3><p>The LevelledUp founder on being sacked within 24 hours of his first job, and Tim Chase on the round of golf that cost him his.</p></div><span class="foot"><span>13 Dec 2026</span><span>· 7 min read</span></span></a>
+<a class="card" href="episodes/talia-lazarus-comparison-whats-meant-for-you" data-cat="mental-fitness"><span class="cat">Mental fitness · Talia Lazarus</span><div><h3>Talia Lazarus: “Whatever&#x27;s meant to be for you will never pass you”</h3><p>The presenter on why comparison holds us back, quitting a job she hated at 21, and why whatever is meant for you will never pass you.</p></div><span class="foot"><span>12 Dec 2026</span><span>· 7 min read</span></span></a>
     </div>
   </div>
 </section>
@@ -155,8 +180,8 @@ gtag('config', 'G-BXKBD9HYJM');
   <div class="wrap">
     <div class="section-head"><div><span class="eyebrow">Lesson</span><h2 class="h-lg">Backing your own judgement</h2><p class="lede" style="font-size:18px">Choosing who to work with, saying no, and trusting your instinct when the numbers only tell half the story.</p></div></div>
     <div class="cards">
-<a class="card" href="episodes/samu-mura-football-agent-signing-players.html" data-cat="football"><span class="cat">Football · Samu Mura</span><div><h3>Samu Mura: “I just want to represent the ones I really believe in”</h3><p>How a semi-pro footballer turned salesman became a FIFA agent, and why he signs only a few players he truly believes in.</p></div><span class="foot"><span class="news">In the news: FIFA reports $1.33bn paid to agents</span><span>18 Dec 2026</span><span>· 6 min read</span></span></a>
-<a class="card" href="episodes/jeremie-aliadiere-arsene-wenger-phone-call.html" data-cat="football"><span class="cat">Football · Jérémie Aliadière</span><div><h3>Jérémie Aliadière: “That was Arsène Wenger”</h3><p>How Arsenal found him at Clairefontaine, why his family refused to sign early, and the Friday night Arsène Wenger rang the landline.</p></div><span class="foot"><span>9 Dec 2026</span><span>· 6 min read</span></span></a>
+<a class="card" href="episodes/samu-mura-football-agent-signing-players" data-cat="football"><span class="cat">Football · Samu Mura</span><div><h3>Samu Mura: “I just want to represent the ones I really believe in”</h3><p>How a semi-pro footballer turned salesman became a FIFA agent, and why he signs only a few players he truly believes in.</p></div><span class="foot"><span class="news">In the news: FIFA reports $1.33bn paid to agents</span><span>18 Dec 2026</span><span>· 6 min read</span></span></a>
+<a class="card" href="episodes/jeremie-aliadiere-arsene-wenger-phone-call" data-cat="football"><span class="cat">Football · Jérémie Aliadière</span><div><h3>Jérémie Aliadière: “That was Arsène Wenger”</h3><p>How Arsenal found him at Clairefontaine, why his family refused to sign early, and the Friday night Arsène Wenger rang the landline.</p></div><span class="foot"><span>9 Dec 2026</span><span>· 6 min read</span></span></a>
     </div>
   </div>
 </section>
@@ -164,14 +189,14 @@ gtag('config', 'G-BXKBD9HYJM');
   <div class="wrap">
     <div class="section-head"><div><span class="eyebrow">Lesson</span><h2 class="h-lg">Learning in the deep end</h2><p class="lede" style="font-size:18px">Being thrown in before you feel ready, and how people learned fastest when nobody held their hand.</p></div></div>
     <div class="cards">
-<a class="card" href="episodes/jeremie-aliadiere-first-premier-league-start-anfield.html" data-cat="football"><span class="cat">Football · Jérémie Aliadière</span><div><h3>Jérémie Aliadière: “I didn&#x27;t even feel joy. I just felt scared”</h3><p>Jérémie Aliadière on his first Premier League start, at Anfield in 2003: finding out hours before, feeling scared instead of proud, and Jens Lehmann&#x27;s vote of confidence.</p></div><span class="foot"><span>28 Dec 2026</span><span>· 6 min read</span></span></a>
-<a class="card" href="episodes/jeremie-aliadiere-arsene-wenger.html" data-cat="football"><span class="cat">Football · Jérémie Aliadière</span><div><h3>Jérémie Aliadière: “He needed me to become English”</h3><p>Arriving at Arsenal alone at 16, the cold shoulder he overcame, and why Arsène Wenger deliberately threw him in the deep end.</p></div><span class="foot"><span>7 Dec 2026</span><span>· 7 min read</span></span></a>
+<a class="card" href="episodes/jeremie-aliadiere-first-premier-league-start-anfield" data-cat="football"><span class="cat">Football · Jérémie Aliadière</span><div><h3>Jérémie Aliadière: “I didn&#x27;t even feel joy. I just felt scared”</h3><p>Jérémie Aliadière on his first Premier League start, at Anfield in 2003: finding out hours before, feeling scared instead of proud, and Jens Lehmann&#x27;s vote of confidence.</p></div><span class="foot"><span>28 Dec 2026</span><span>· 6 min read</span></span></a>
+<a class="card" href="episodes/jeremie-aliadiere-arsene-wenger" data-cat="football"><span class="cat">Football · Jérémie Aliadière</span><div><h3>Jérémie Aliadière: “He needed me to become English”</h3><p>Arriving at Arsenal alone at 16, the cold shoulder he overcame, and why Arsène Wenger deliberately threw him in the deep end.</p></div><span class="foot"><span>7 Dec 2026</span><span>· 7 min read</span></span></a>
     </div>
   </div>
 </section>
 <section class="section tight">
   <div class="wrap">
-    <p class="lede"><a href="guests/">Every guest</a> · <a href="episode-guide.html">Episode guide</a> · <a href="articles.html">All articles</a></p>
+    <p class="lede"><a href="guests/">Every guest</a> · <a href="episode-guide">Episode guide</a> · <a href="articles">All articles</a></p>
   </div>
 </section>
 </main>
@@ -180,7 +205,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <footer class="site-footer">
   <div class="wrap">
     <div>
-      <a class="brand" href="index.html">
+      <a class="brand" href="./">
         <img src="logo-mark.png" alt="" width="44" height="44">
         <span>Just Start<small>PODCAST</small></span>
       </a>
@@ -193,21 +218,21 @@ gtag('config', 'G-BXKBD9HYJM');
         <li><a href="for/">Who it's for</a></li>
         <li><a href="guides/">All founder guides</a></li>
         <li><a href="toolkit/">Free tools</a></li>
-        <li><a href="ask.html">Ask Tim</a></li>
-        <li><a href="stories.html">Founder stories</a></li>
+        <li><a href="ask">Ask Tim</a></li>
+        <li><a href="stories">Founder stories</a></li>
       </ul>
     </div>
     <div>
       <h4>Explore</h4>
       <ul>
-        <li><a href="episode-guide.html">Episodes</a></li>
-        <li><a href="articles.html">Articles</a></li>
+        <li><a href="episode-guide">Episodes</a></li>
+        <li><a href="articles">Articles</a></li>
         <li><a href="guests/">Guests</a></li>
         <li><a href="newsletter/">The Fan Line newsletter</a></li>
-        <li><a href="about.html">About Tim and Eleanor</a></li>
-        <li><a href="partners.html">Our partners</a></li>
-        <li><a href="partner.html">Partner with us</a></li>
-        <li><a href="editorial-standards.html">Editorial standards</a></li>
+        <li><a href="about">About Tim and Eleanor</a></li>
+        <li><a href="partners">Our partners</a></li>
+        <li><a href="partner">Partner with us</a></li>
+        <li><a href="editorial-standards">Editorial standards</a></li>
       </ul>
     </div>
     <div>
@@ -228,8 +253,8 @@ gtag('config', 'G-BXKBD9HYJM');
       </ul>
     </div>
     <div class="legal">
-      <span>© Tim Chase and Eleanor Hall · Just Start Podcast · <a href="privacy.html">Privacy</a></span>
-      <span>Proudly partnered by <a href="partners.html">Alloy Collectors</a></span>
+      <span>© Tim Chase and Eleanor Hall · Just Start Podcast · <a href="privacy">Privacy</a></span>
+      <span>Proudly partnered by <a href="partners">Alloy Collectors</a></span>
     </div>
   </div>
 </footer>
@@ -243,7 +268,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <!-- /SITE:FOOTER -->
 <!-- SITE:CONSENT -->
 <div class="consent" id="consent" hidden>
-  <p>We use analytics cookies to see which articles and episodes people read, so we can make more of what you like. <a href="privacy.html">Privacy</a></p>
+  <p>We use analytics cookies to see which articles and episodes people read, so we can make more of what you like. <a href="privacy">Privacy</a></p>
   <div><button type="button" class="btn cream" data-c="yes">Accept</button><button type="button" class="btn ghost" data-c="no">Decline</button></div>
 </div>
 <script>

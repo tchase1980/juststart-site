@@ -148,6 +148,31 @@ gtag('js', new Date());
 gtag('config', 'G-BXKBD9HYJM');
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BXKBD9HYJM"></script>
+
+<script>
+/* Named results in Google Analytics (see TRACKING.md). Nothing typed into a form is ever sent. */
+(function () {
+  var send = function (name, data) { data.page = location.pathname; gtag('event', name, data); };
+  document.addEventListener('submit', function (e) {
+    var name = e.target.getAttribute && e.target.getAttribute('name');
+    var ev = { newsletter: 'newsletter_signup', ask: 'ask_tim_question', partner: 'partner_enquiry' }[name];
+    if (ev) send(ev, { form: name });
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href], [data-net], [data-copy], [data-native]');
+    if (!a) return;
+    if (a.closest('[data-share]')) {
+      send('share_article', { method: a.getAttribute('data-net') || (a.hasAttribute('data-copy') ? 'copy_link' : 'phone_share') });
+      return;
+    }
+    var h = a.href || '';
+    var listen = /open\.spotify\.com/.test(h) ? 'spotify' : /youtube\.com|youtu\.be/.test(h) ? 'youtube' : /audible\./.test(h) ? 'audible' : /podcasts\.apple\.com/.test(h) ? 'apple' : '';
+    var social = /tiktok\.com/.test(h) ? 'tiktok' : /instagram\.com/.test(h) ? 'instagram' : /linkedin\.com/.test(h) ? 'linkedin' : '';
+    if (listen) send('listen_click', { platform: listen });
+    else if (social) send('social_click', { platform: social });
+  });
+})();
+</script>
 <!-- /SITE:ANALYTICS -->
 </head>
 <body class="read">
@@ -155,7 +180,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="../index.html">
+    <a class="brand" href="../">
       <img src="../logo-mark.png" alt="Just Start Podcast logo" width="44" height="44">
       <span>Just Start<small>PODCAST</small></span>
     </a>
@@ -163,11 +188,11 @@ gtag('config', 'G-BXKBD9HYJM');
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <a href="../start/" aria-current="page">Start here</a>
       <a href="../toolkit/">Free tools</a>
-      <a href="../ask.html">Ask Tim</a>
-      <a href="../stories.html">Founder stories</a>
-      <a href="../episode-guide.html">Podcast</a>
-      <a href="../partner.html">Partner with us</a>
-      <a class="btn flame" href="../index.html#listen">Listen</a>
+      <a href="../ask">Ask Tim</a>
+      <a href="../stories">Founder stories</a>
+      <a href="../episode-guide">Podcast</a>
+      <a href="../partner">Partner with us</a>
+      <a class="btn flame" href="../#listen">Listen</a>
     </nav>
   </div>
 </header>
@@ -175,12 +200,12 @@ gtag('config', 'G-BXKBD9HYJM');
 
 <section class="story-hero">
   <div class="story-hero-inner">
-    <div class="crumbs"><a href="../index.html">Just Start</a><span>/</span><a href="../start/">Start here</a><span>/</span><a href="../start/funding.html">Stage 5: Fund it</a></div>
+    <div class="crumbs"><a href="../">Just Start</a><span>/</span><a href="../start/">Start here</a><span>/</span><a href="../start/funding">Stage 5: Fund it</a></div>
     <h1>How to pitch to angel investors: a guide for UK founders</h1>
     <p class="dek">Angels back people as much as ideas. Here&#x27;s what to put in your pitch deck, how to find and approach investors, and the rules on promoting your shares that catch out first-time founders.</p>
     <div class="byline">
       <img src="../logo.jpg" alt="" width="40" height="40">
-      <span>By <a href="../editorial-standards.html" style="color:inherit"><strong>the Just Start team</strong></a></span>
+      <span>By <a href="../editorial-standards" style="color:inherit"><strong>the Just Start team</strong></a></span>
       <time class="dot" datetime="2026-12-30">30 December 2026</time>
       <span class="dot">7 min read</span>
     </div>
@@ -218,7 +243,7 @@ gtag('config', 'G-BXKBD9HYJM');
     <p class="disclaimer">This guide is general information for founders in the UK, checked against the British Business Bank, the FCA and legislation.gov.uk on 30 December 2026. It isn't legal, tax or investment advice. Raising money from investors is regulated, so speak to a solicitor or accountant about your own situation before you pitch.</p>
 
     <p>Pitching to an angel investor can feel daunting, but most of what angels want to see is work you should be doing anyway: knowing your customer, your numbers and what you'd do with the money.</p>
-    <p>If you're still weighing up whether equity is right for you at all, start with our guide to <a href="how-to-fund-a-startup-uk.html">funding a startup in the UK</a>. If you've decided angels are the route, here's how to give yourself the best chance.</p>
+    <p>If you're still weighing up whether equity is right for you at all, start with our guide to <a href="how-to-fund-a-startup-uk">funding a startup in the UK</a>. If you've decided angels are the route, here's how to give yourself the best chance.</p>
 
     <h2>What an angel investor actually is</h2>
     <p>The British Business Bank describes angels as individuals who invest their own money in exchange for a minority share of the business, typically between 10% and 25%. Individual angels put in sums from around £5,000 to £500,000 in any one business, and angels often club together in syndicates, which can invest up to £2 million.</p>
@@ -232,7 +257,7 @@ gtag('config', 'G-BXKBD9HYJM');
       <li>growing, or with clear plans to grow;</li>
       <li>willing to give up a share of the business.</li>
     </ul>
-    <p>Most investors also want proof of concept: evidence that customers want what you're building. That could be paying customers, a waiting list, pilots or letters of intent. Our guide to <a href="get-your-first-10-customers.html">winning your first 10 customers</a> is the groundwork for this.</p>
+    <p>Most investors also want proof of concept: evidence that customers want what you're building. That could be paying customers, a waiting list, pilots or letters of intent. Our guide to <a href="get-your-first-10-customers">winning your first 10 customers</a> is the groundwork for this.</p>
     <p>Timing matters too. The British Business Bank says a deal usually takes around six months, and investors prefer to be approached while you're growing rather than when the money is running out. Start the conversations while you still have runway.</p>
 
     <h2>What to put in your pitch deck</h2>
@@ -258,12 +283,12 @@ gtag('config', 'G-BXKBD9HYJM');
     <p>Expect questions on cash burn, margins and how much it costs you to win a customer compared with what that customer is worth over time. Above all, be honest. Optimistic forecasts are expected; numbers you can't explain are not.</p>
 
     <h2>Finding angels and making the first approach</h2>
-    <p>A warm introduction, through someone who knows both of you, is usually the better route. LinkedIn, local networks, pitch days and events are all ways to find those links (see our guide to <a href="how-to-use-linkedin-to-win-customers.html">using LinkedIn</a>). The British Business Bank also points founders to the UK Business Angels Association, the trade body for angel investing.</p>
+    <p>A warm introduction, through someone who knows both of you, is usually the better route. LinkedIn, local networks, pitch days and events are all ways to find those links (see our guide to <a href="how-to-use-linkedin-to-win-customers">using LinkedIn</a>). The British Business Bank also points founders to the UK Business Angels Association, the trade body for angel investing.</p>
     <p>Do your homework on each investor: what they've backed before, which sectors they know and what they look for. If you do approach someone cold, keep the email short, show you've researched them, and never overstate where you are. Many angels won't invest until there's some commercial traction, so lead with yours.</p>
 
     <h2>In the room: tell a story</h2>
     <p>The British Business Bank's guidance, written with the UK Business Angels Association, keeps coming back to the person. Angels invest in you as much as your business, so tell the story of the problem, show why you care, be clear on what you need and back it with evidence.</p>
-    <p>Prepare for the hardest question you could be asked. On Just Start, Tim Chase, who founded Striver, described an early sales pitch to a huge sports team that ended with a simple question he couldn't answer: why pay for this when they could post on YouTube for free? It forced a rethink of the revenue model, and he calls it his "favourite and most important failure". <a href="../episodes/ryan-sparrowhawk-favourite-failure-sacked.html">Read the full conversation</a>. Investors will ask the same kind of question, so rehearse your answer.</p>
+    <p>Prepare for the hardest question you could be asked. On Just Start, Tim Chase, who founded Striver, described an early sales pitch to a huge sports team that ended with a simple question he couldn't answer: why pay for this when they could post on YouTube for free? It forced a rethink of the revenue model, and he calls it his "favourite and most important failure". <a href="../episodes/ryan-sparrowhawk-favourite-failure-sacked">Read the full conversation</a>. Investors will ask the same kind of question, so rehearse your answer.</p>
 
     <h2>The rules on promoting your shares</h2>
     <p>This is the part many first-time founders don't know about. Under section 21 of the Financial Services and Markets Act 2000, a business must not, in the course of business, communicate an invitation or inducement to engage in investment activity unless it's authorised by the FCA, the content is approved by an authorised person, or an exemption applies. A pitch deck inviting someone to buy shares can be a financial promotion.</p>
@@ -273,16 +298,16 @@ gtag('config', 'G-BXKBD9HYJM');
       <li><strong>Self-certified sophisticated investors:</strong> the criteria include having made two or more investments in an unlisted company in the previous two years, or being a director of a company with turnover of at least £1 million in the last two years.</li>
     </ul>
     <p>In both cases the investor must complete and sign a statement in the set format. Statements in the format of the short-lived 2023 rules stopped being valid after 30 January 2025, so if you're using an old template, check it. Because the details matter, get legal advice before you send your deck to people you don't know, post it publicly or use a fundraising platform.</p>
-    <p>Angels will also ask early whether your company qualifies for SEIS or EIS, which give investors tax relief. The British Business Bank recommends checking eligibility up front. Our guide to <a href="seis-advance-assurance-explained.html">SEIS advance assurance</a> explains how.</p>
+    <p>Angels will also ask early whether your company qualifies for SEIS or EIS, which give investors tax relief. The British Business Bank recommends checking eligibility up front. Our guide to <a href="seis-advance-assurance-explained">SEIS advance assurance</a> explains how.</p>
 
     <h2>Choosing the right angel</h2>
     <p>You're picking a partner for years, so do your own checks: compare the offer with their past deals, ask whether they expect a board seat and what help they'll give beyond money, and check your growth plans match. And ask the simplest question: do you get on?</p>
 
     <h2>What to do next</h2>
     <ul>
-      <li>Get your story and numbers on one page with the <a href="../toolkit/one-page-plan.html">one-page business plan</a>.</li>
-      <li>Check your margins and break-even point with the <a href="../toolkit/break-even.html">pricing and break-even calculator</a>.</li>
-      <li>See every guide for raising money on the <a href="../start/funding.html">Fund it</a> stage page, including <a href="how-to-apply-for-a-start-up-loan.html">Start Up Loans</a> if equity isn't right yet.</li>
+      <li>Get your story and numbers on one page with the <a href="../toolkit/one-page-plan">one-page business plan</a>.</li>
+      <li>Check your margins and break-even point with the <a href="../toolkit/break-even">pricing and break-even calculator</a>.</li>
+      <li>See every guide for raising money on the <a href="../start/funding">Fund it</a> stage page, including <a href="how-to-apply-for-a-start-up-loan">Start Up Loans</a> if equity isn't right yet.</li>
     </ul>
 
     <h2>Frequently asked questions</h2>
@@ -339,25 +364,25 @@ gtag('config', 'G-BXKBD9HYJM');
     <h2>Got a question this guide didn't answer?</h2>
     <p>Send it to Tim. The best questions get answered in a new guide or on the Just Start Podcast, without your name unless you want it.</p>
     <div class="hero-actions">
-      <a class="btn flame" href="../ask.html">Ask Tim</a>
+      <a class="btn flame" href="../ask">Ask Tim</a>
       <a class="btn light" href="../start/">See all six stages</a>
     </div>
   </div>
 <!-- GUIDE:NEXT -->
   <div class="related">
     <h2>Free tools</h2>
-    <a href="../toolkit/one-page-plan.html"><span>Free tool</span><strong>One-page business plan: fill in a plan that fits on one page. Save it, print it or share it.</strong></a>
-    <a href="../toolkit/break-even.html"><span>Free tool</span><strong>Pricing and break-even calculator: work out what to charge and how many sales you need to cover your costs.</strong></a>
+    <a href="../toolkit/one-page-plan"><span>Free tool</span><strong>One-page business plan: fill in a plan that fits on one page. Save it, print it or share it.</strong></a>
+    <a href="../toolkit/break-even"><span>Free tool</span><strong>Pricing and break-even calculator: work out what to charge and how many sales you need to cover your costs.</strong></a>
     <h2>From the podcast</h2>
-    <a href="../episodes/ryan-sparrowhawk-favourite-failure-sacked.html"><span>Founder story · Ryan Sparrowhawk</span><strong>Ryan Sparrowhawk: “The world doesn&#x27;t owe you a favour”</strong></a>
+    <a href="../episodes/ryan-sparrowhawk-favourite-failure-sacked"><span>Founder story · Ryan Sparrowhawk</span><strong>Ryan Sparrowhawk: “The world doesn&#x27;t owe you a favour”</strong></a>
     <h2>More on fund it</h2>
-    <a href="seis-advance-assurance-explained.html"><span>Guide · Fund it</span><strong>SEIS advance assurance explained: what it is and how to apply</strong></a>
-    <a href="how-to-apply-for-a-start-up-loan.html"><span>Guide · Fund it</span><strong>How to apply for a Start Up Loan in the UK, step by step</strong></a>
-    <a href="how-to-fund-a-startup-uk.html"><span>Guide · Fund it</span><strong>How to fund a startup in the UK: every option explained</strong></a>
+    <a href="seis-advance-assurance-explained"><span>Guide · Fund it</span><strong>SEIS advance assurance explained: what it is and how to apply</strong></a>
+    <a href="how-to-apply-for-a-start-up-loan"><span>Guide · Fund it</span><strong>How to apply for a Start Up Loan in the UK, step by step</strong></a>
+    <a href="how-to-fund-a-startup-uk"><span>Guide · Fund it</span><strong>How to fund a startup in the UK: every option explained</strong></a>
     <h2>Where next</h2>
-    <a href="../start/funding.html"><span>Stage 5 of 6</span><strong>Everything for “Fund it”</strong></a>
-    <a href="../start/grow.html"><span>Next stage</span><strong>Stage 6: Grow it</strong></a>
-    <a href="../ask.html"><span>Ask Tim</span><strong>Still stuck? Send Tim your question</strong></a>
+    <a href="../start/funding"><span>Stage 5 of 6</span><strong>Everything for “Fund it”</strong></a>
+    <a href="../start/grow"><span>Next stage</span><strong>Stage 6: Grow it</strong></a>
+    <a href="../ask"><span>Ask Tim</span><strong>Still stuck? Send Tim your question</strong></a>
   </div>
 <!-- /GUIDE:NEXT -->
 </section>
@@ -399,7 +424,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <footer class="site-footer">
   <div class="wrap">
     <div>
-      <a class="brand" href="../index.html">
+      <a class="brand" href="../">
         <img src="../logo-mark.png" alt="" width="44" height="44">
         <span>Just Start<small>PODCAST</small></span>
       </a>
@@ -412,21 +437,21 @@ gtag('config', 'G-BXKBD9HYJM');
         <li><a href="../for/">Who it's for</a></li>
         <li><a href="../guides/">All founder guides</a></li>
         <li><a href="../toolkit/">Free tools</a></li>
-        <li><a href="../ask.html">Ask Tim</a></li>
-        <li><a href="../stories.html">Founder stories</a></li>
+        <li><a href="../ask">Ask Tim</a></li>
+        <li><a href="../stories">Founder stories</a></li>
       </ul>
     </div>
     <div>
       <h4>Explore</h4>
       <ul>
-        <li><a href="../episode-guide.html">Episodes</a></li>
-        <li><a href="../articles.html">Articles</a></li>
+        <li><a href="../episode-guide">Episodes</a></li>
+        <li><a href="../articles">Articles</a></li>
         <li><a href="../guests/">Guests</a></li>
         <li><a href="../newsletter/">The Fan Line newsletter</a></li>
-        <li><a href="../about.html">About Tim and Eleanor</a></li>
-        <li><a href="../partners.html">Our partners</a></li>
-        <li><a href="../partner.html">Partner with us</a></li>
-        <li><a href="../editorial-standards.html">Editorial standards</a></li>
+        <li><a href="../about">About Tim and Eleanor</a></li>
+        <li><a href="../partners">Our partners</a></li>
+        <li><a href="../partner">Partner with us</a></li>
+        <li><a href="../editorial-standards">Editorial standards</a></li>
       </ul>
     </div>
     <div>
@@ -447,8 +472,8 @@ gtag('config', 'G-BXKBD9HYJM');
       </ul>
     </div>
     <div class="legal">
-      <span>© Tim Chase and Eleanor Hall · Just Start Podcast · <a href="../privacy.html">Privacy</a></span>
-      <span>Proudly partnered by <a href="../partners.html">Alloy Collectors</a></span>
+      <span>© Tim Chase and Eleanor Hall · Just Start Podcast · <a href="../privacy">Privacy</a></span>
+      <span>Proudly partnered by <a href="../partners">Alloy Collectors</a></span>
     </div>
   </div>
 </footer>
@@ -462,7 +487,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <!-- /SITE:FOOTER -->
 <!-- SITE:CONSENT -->
 <div class="consent" id="consent" hidden>
-  <p>We use analytics cookies to see which articles and episodes people read, so we can make more of what you like. <a href="../privacy.html">Privacy</a></p>
+  <p>We use analytics cookies to see which articles and episodes people read, so we can make more of what you like. <a href="../privacy">Privacy</a></p>
   <div><button type="button" class="btn cream" data-c="yes">Accept</button><button type="button" class="btn ghost" data-c="no">Decline</button></div>
 </div>
 <script>

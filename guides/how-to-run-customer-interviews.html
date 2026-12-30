@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How to run customer interviews that tell you the truth | Just Start</title>
+<title>How to run customer interviews that tell you the truth</title>
 <meta name="description" content="How to run customer interviews that give honest answers: who to talk to, questions that work, the signals that matter and how to handle notes and recordings.">
 <meta name="keywords" content="customer interviews, customer discovery questions, how to validate a business idea, talk to customers, market research UK">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -145,6 +145,31 @@ gtag('js', new Date());
 gtag('config', 'G-BXKBD9HYJM');
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BXKBD9HYJM"></script>
+
+<script>
+/* Named results in Google Analytics (see TRACKING.md). Nothing typed into a form is ever sent. */
+(function () {
+  var send = function (name, data) { data.page = location.pathname; gtag('event', name, data); };
+  document.addEventListener('submit', function (e) {
+    var name = e.target.getAttribute && e.target.getAttribute('name');
+    var ev = { newsletter: 'newsletter_signup', ask: 'ask_tim_question', partner: 'partner_enquiry' }[name];
+    if (ev) send(ev, { form: name });
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href], [data-net], [data-copy], [data-native]');
+    if (!a) return;
+    if (a.closest('[data-share]')) {
+      send('share_article', { method: a.getAttribute('data-net') || (a.hasAttribute('data-copy') ? 'copy_link' : 'phone_share') });
+      return;
+    }
+    var h = a.href || '';
+    var listen = /open\.spotify\.com/.test(h) ? 'spotify' : /youtube\.com|youtu\.be/.test(h) ? 'youtube' : /audible\./.test(h) ? 'audible' : /podcasts\.apple\.com/.test(h) ? 'apple' : '';
+    var social = /tiktok\.com/.test(h) ? 'tiktok' : /instagram\.com/.test(h) ? 'instagram' : /linkedin\.com/.test(h) ? 'linkedin' : '';
+    if (listen) send('listen_click', { platform: listen });
+    else if (social) send('social_click', { platform: social });
+  });
+})();
+</script>
 <!-- /SITE:ANALYTICS -->
 </head>
 <body class="read">
@@ -152,7 +177,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="../index.html">
+    <a class="brand" href="../">
       <img src="../logo-mark.png" alt="Just Start Podcast logo" width="44" height="44">
       <span>Just Start<small>PODCAST</small></span>
     </a>
@@ -160,11 +185,11 @@ gtag('config', 'G-BXKBD9HYJM');
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <a href="../start/" aria-current="page">Start here</a>
       <a href="../toolkit/">Free tools</a>
-      <a href="../ask.html">Ask Tim</a>
-      <a href="../stories.html">Founder stories</a>
-      <a href="../episode-guide.html">Podcast</a>
-      <a href="../partner.html">Partner with us</a>
-      <a class="btn flame" href="../index.html#listen">Listen</a>
+      <a href="../ask">Ask Tim</a>
+      <a href="../stories">Founder stories</a>
+      <a href="../episode-guide">Podcast</a>
+      <a href="../partner">Partner with us</a>
+      <a class="btn flame" href="../#listen">Listen</a>
     </nav>
   </div>
 </header>
@@ -172,12 +197,12 @@ gtag('config', 'G-BXKBD9HYJM');
 
 <section class="story-hero">
   <div class="story-hero-inner">
-    <div class="crumbs"><a href="../index.html">Just Start</a><span>/</span><a href="../start/">Start here</a><span>/</span><a href="../start/validate.html">Stage 2: Test it</a></div>
+    <div class="crumbs"><a href="../">Just Start</a><span>/</span><a href="../start/">Start here</a><span>/</span><a href="../start/validate">Stage 2: Test it</a></div>
     <h1>How to run customer interviews that tell you the truth</h1>
     <p class="dek">People are kind about your idea and honest about their lives. Here&#x27;s how to find the right people, ask the right questions and tell a real signal from a polite one.</p>
     <div class="byline">
       <img src="../logo.jpg" alt="" width="40" height="40">
-      <span>By <a href="../editorial-standards.html" style="color:inherit"><strong>the Just Start team</strong></a></span>
+      <span>By <a href="../editorial-standards" style="color:inherit"><strong>the Just Start team</strong></a></span>
       <time class="dot" datetime="2026-12-15">15 December 2026</time>
       <span class="dot">8 min read</span>
     </div>
@@ -215,11 +240,11 @@ gtag('config', 'G-BXKBD9HYJM');
     <p class="disclaimer">This guide is general information for people testing a business idea in the UK. The data protection section was checked against ICO guidance on 15 December 2026. It isn&#x27;t legal advice, so check the ICO website for the latest position on your own situation.</p>
 
     <p>Customer interviews are the cheapest research you&#x27;ll ever do. Twenty minutes with the right person can tell you more than a month of building. The catch is that people are lovely. Ask “would you buy this?” and most will say yes, because it&#x27;s kind and it costs them nothing.</p>
-    <p>Our guide to <a href="test-business-idea-before-spending-money.html">testing a business idea before you spend real money</a> covers the wider toolkit. This one goes deep on the conversation itself: who to talk to, what to ask, and how to tell a real signal from a polite one.</p>
+    <p>Our guide to <a href="test-business-idea-before-spending-money">testing a business idea before you spend real money</a> covers the wider toolkit. This one goes deep on the conversation itself: who to talk to, what to ask, and how to tell a real signal from a polite one.</p>
 
     <h2>Why people tell you what you want to hear</h2>
     <p>Most bad interviews fail for the same reason: they ask people to predict their own future. “Would you use an app that…?” invites a guess, and guesses lean positive. People also don&#x27;t want to hurt your feelings, especially if they can see how much you care.</p>
-    <p>Honest answers tend to come when someone has a real decision in front of them. On Just Start, Tim described the early days of Striver, the business he founded. The plan was to charge a brand around 10 grand for a platform where fans film their own videos. In one pitch, the response was simple: why pay a startup when they could post it on YouTube for free? A big YouTuber asked the same question. Tim said “the whole business model was shot to bits”, but because the feedback was honest and constructive, it pushed him to change the business for the better. <a href="../guests/sam-thomas.html">Hear the full conversation with Sam Thomas</a>.</p>
+    <p>Honest answers tend to come when someone has a real decision in front of them. On Just Start, Tim described the early days of Striver, the business he founded. The plan was to charge a brand around 10 grand for a platform where fans film their own videos. In one pitch, the response was simple: why pay a startup when they could post it on YouTube for free? A big YouTuber asked the same question. Tim said “the whole business model was shot to bits”, but because the feedback was honest and constructive, it pushed him to change the business for the better. <a href="../guests/sam-thomas">Hear the full conversation with Sam Thomas</a>.</p>
     <p>The lesson for interviews: you want that honesty before you&#x27;ve built anything, not after. Good questions get you there.</p>
 
     <h2>Who to talk to</h2>
@@ -277,7 +302,7 @@ gtag('config', 'G-BXKBD9HYJM');
       <li>How strongly they feel about it, on a scale of 1 to 5</li>
       <li>Any commitment they made</li>
     </ul>
-    <p>After about ten, read them side by side. Do the same problem and the same words keep coming up? Did anyone commit to anything? Compare the results with the pass mark you set before you started (if you didn&#x27;t set one, do it now for the next round). Then run the idea through our free <a href="../toolkit/idea-scorecard.html">idea scorecard</a>, and if price came up, test the sums with the <a href="../toolkit/break-even.html">break-even calculator</a>.</p>
+    <p>After about ten, read them side by side. Do the same problem and the same words keep coming up? Did anyone commit to anything? Compare the results with the pass mark you set before you started (if you didn&#x27;t set one, do it now for the next round). Then run the idea through our free <a href="../toolkit/idea-scorecard">idea scorecard</a>, and if price came up, test the sums with the <a href="../toolkit/break-even">break-even calculator</a>.</p>
 
     <h2>Notes, recordings and data protection</h2>
     <p>If you record calls, or keep notes with names, email addresses or anything else that identifies someone, that&#x27;s personal data under UK data protection law. The ICO&#x27;s guidance boils down to a few habits that suit interviews well:</p>
@@ -290,7 +315,7 @@ gtag('config', 'G-BXKBD9HYJM');
     <p>The ICO says some of its guidance is under review following the Data (Use and Access) Act 2025, so check its website for the latest version.</p>
 
     <h2>What to do next</h2>
-    <p>Book your first five interviews this week. If the pattern is strong, move on to the next tests in our <a href="test-business-idea-before-spending-money.html">validation guide</a>, such as a one-page site or a paid pilot. If people are already asking to buy, our guide to <a href="get-your-first-10-customers.html">getting your first 10 customers</a> is the next step. And if the interviews have made you doubt the idea itself, go back to <a href="is-my-business-idea-worth-it.html">the seven honest questions</a>. Everything for this stage is on the <a href="../start/validate.html">Test it</a> page.</p>
+    <p>Book your first five interviews this week. If the pattern is strong, move on to the next tests in our <a href="test-business-idea-before-spending-money">validation guide</a>, such as a one-page site or a paid pilot. If people are already asking to buy, our guide to <a href="get-your-first-10-customers">getting your first 10 customers</a> is the next step. And if the interviews have made you doubt the idea itself, go back to <a href="is-my-business-idea-worth-it">the seven honest questions</a>. Everything for this stage is on the <a href="../start/validate">Test it</a> page.</p>
 
     <h2>Frequently asked questions</h2>
     <div class="faq">
@@ -343,23 +368,23 @@ gtag('config', 'G-BXKBD9HYJM');
     <h2>Got a question this guide didn't answer?</h2>
     <p>Send it to Tim. The best questions get answered in a new guide or on the Just Start Podcast, without your name unless you want it.</p>
     <div class="hero-actions">
-      <a class="btn flame" href="../ask.html">Ask Tim</a>
+      <a class="btn flame" href="../ask">Ask Tim</a>
       <a class="btn light" href="../start/">See all six stages</a>
     </div>
   </div>
 <!-- GUIDE:NEXT -->
   <div class="related">
     <h2>Free tools</h2>
-    <a href="../toolkit/idea-scorecard.html"><span>Free tool</span><strong>Idea scorecard: score your business idea on ten questions in five minutes, and see where it&#x27;s weak.</strong></a>
-    <a href="../toolkit/break-even.html"><span>Free tool</span><strong>Pricing and break-even calculator: work out what to charge and how many sales you need to cover your costs.</strong></a>
+    <a href="../toolkit/idea-scorecard"><span>Free tool</span><strong>Idea scorecard: score your business idea on ten questions in five minutes, and see where it&#x27;s weak.</strong></a>
+    <a href="../toolkit/break-even"><span>Free tool</span><strong>Pricing and break-even calculator: work out what to charge and how many sales you need to cover your costs.</strong></a>
     <h2>More on test it</h2>
-    <a href="how-to-price-a-new-product-or-service.html"><span>Guide · Test it</span><strong>How to price a new product or service when you&#x27;re just starting</strong></a>
-    <a href="how-to-build-a-landing-page-to-test-demand.html"><span>Guide · Test it</span><strong>How to build a landing page that tells you if people really want your idea</strong></a>
-    <a href="test-business-idea-before-spending-money.html"><span>Guide · Test it</span><strong>How to test a business idea before you spend any real money</strong></a>
+    <a href="how-to-price-a-new-product-or-service"><span>Guide · Test it</span><strong>How to price a new product or service when you&#x27;re just starting</strong></a>
+    <a href="how-to-build-a-landing-page-to-test-demand"><span>Guide · Test it</span><strong>How to build a landing page that tells you if people really want your idea</strong></a>
+    <a href="test-business-idea-before-spending-money"><span>Guide · Test it</span><strong>How to test a business idea before you spend any real money</strong></a>
     <h2>Where next</h2>
-    <a href="../start/validate.html"><span>Stage 2 of 6</span><strong>Everything for “Test it”</strong></a>
-    <a href="../start/set-up.html"><span>Next stage</span><strong>Stage 3: Set it up</strong></a>
-    <a href="../ask.html"><span>Ask Tim</span><strong>Still stuck? Send Tim your question</strong></a>
+    <a href="../start/validate"><span>Stage 2 of 6</span><strong>Everything for “Test it”</strong></a>
+    <a href="../start/set-up"><span>Next stage</span><strong>Stage 3: Set it up</strong></a>
+    <a href="../ask"><span>Ask Tim</span><strong>Still stuck? Send Tim your question</strong></a>
   </div>
 <!-- /GUIDE:NEXT -->
 </section>
@@ -401,7 +426,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <footer class="site-footer">
   <div class="wrap">
     <div>
-      <a class="brand" href="../index.html">
+      <a class="brand" href="../">
         <img src="../logo-mark.png" alt="" width="44" height="44">
         <span>Just Start<small>PODCAST</small></span>
       </a>
@@ -414,21 +439,21 @@ gtag('config', 'G-BXKBD9HYJM');
         <li><a href="../for/">Who it's for</a></li>
         <li><a href="../guides/">All founder guides</a></li>
         <li><a href="../toolkit/">Free tools</a></li>
-        <li><a href="../ask.html">Ask Tim</a></li>
-        <li><a href="../stories.html">Founder stories</a></li>
+        <li><a href="../ask">Ask Tim</a></li>
+        <li><a href="../stories">Founder stories</a></li>
       </ul>
     </div>
     <div>
       <h4>Explore</h4>
       <ul>
-        <li><a href="../episode-guide.html">Episodes</a></li>
-        <li><a href="../articles.html">Articles</a></li>
+        <li><a href="../episode-guide">Episodes</a></li>
+        <li><a href="../articles">Articles</a></li>
         <li><a href="../guests/">Guests</a></li>
         <li><a href="../newsletter/">The Fan Line newsletter</a></li>
-        <li><a href="../about.html">About Tim and Eleanor</a></li>
-        <li><a href="../partners.html">Our partners</a></li>
-        <li><a href="../partner.html">Partner with us</a></li>
-        <li><a href="../editorial-standards.html">Editorial standards</a></li>
+        <li><a href="../about">About Tim and Eleanor</a></li>
+        <li><a href="../partners">Our partners</a></li>
+        <li><a href="../partner">Partner with us</a></li>
+        <li><a href="../editorial-standards">Editorial standards</a></li>
       </ul>
     </div>
     <div>
@@ -449,8 +474,8 @@ gtag('config', 'G-BXKBD9HYJM');
       </ul>
     </div>
     <div class="legal">
-      <span>© Tim Chase and Eleanor Hall · Just Start Podcast · <a href="../privacy.html">Privacy</a></span>
-      <span>Proudly partnered by <a href="../partners.html">Alloy Collectors</a></span>
+      <span>© Tim Chase and Eleanor Hall · Just Start Podcast · <a href="../privacy">Privacy</a></span>
+      <span>Proudly partnered by <a href="../partners">Alloy Collectors</a></span>
     </div>
   </div>
 </footer>
@@ -464,7 +489,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <!-- /SITE:FOOTER -->
 <!-- SITE:CONSENT -->
 <div class="consent" id="consent" hidden>
-  <p>We use analytics cookies to see which articles and episodes people read, so we can make more of what you like. <a href="../privacy.html">Privacy</a></p>
+  <p>We use analytics cookies to see which articles and episodes people read, so we can make more of what you like. <a href="../privacy">Privacy</a></p>
   <div><button type="button" class="btn cream" data-c="yes">Accept</button><button type="button" class="btn ghost" data-c="no">Decline</button></div>
 </div>
 <script>

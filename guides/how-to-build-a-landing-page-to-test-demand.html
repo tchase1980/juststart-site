@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How to build a landing page to test demand for your idea | Just Start</title>
+<title>How to build a landing page to test demand for your idea</title>
 <meta name="description" content="How to build a simple landing page to test demand for a business idea: what to write, how to set a pass mark, and the UK rules for collecting email sign-ups.">
 <meta name="keywords" content="landing page to test demand, test business idea, waiting list, validate startup idea UK, email sign-up consent, PECR">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -146,6 +146,31 @@ gtag('js', new Date());
 gtag('config', 'G-BXKBD9HYJM');
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BXKBD9HYJM"></script>
+
+<script>
+/* Named results in Google Analytics (see TRACKING.md). Nothing typed into a form is ever sent. */
+(function () {
+  var send = function (name, data) { data.page = location.pathname; gtag('event', name, data); };
+  document.addEventListener('submit', function (e) {
+    var name = e.target.getAttribute && e.target.getAttribute('name');
+    var ev = { newsletter: 'newsletter_signup', ask: 'ask_tim_question', partner: 'partner_enquiry' }[name];
+    if (ev) send(ev, { form: name });
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href], [data-net], [data-copy], [data-native]');
+    if (!a) return;
+    if (a.closest('[data-share]')) {
+      send('share_article', { method: a.getAttribute('data-net') || (a.hasAttribute('data-copy') ? 'copy_link' : 'phone_share') });
+      return;
+    }
+    var h = a.href || '';
+    var listen = /open\.spotify\.com/.test(h) ? 'spotify' : /youtube\.com|youtu\.be/.test(h) ? 'youtube' : /audible\./.test(h) ? 'audible' : /podcasts\.apple\.com/.test(h) ? 'apple' : '';
+    var social = /tiktok\.com/.test(h) ? 'tiktok' : /instagram\.com/.test(h) ? 'instagram' : /linkedin\.com/.test(h) ? 'linkedin' : '';
+    if (listen) send('listen_click', { platform: listen });
+    else if (social) send('social_click', { platform: social });
+  });
+})();
+</script>
 <!-- /SITE:ANALYTICS -->
 </head>
 <body class="read">
@@ -153,7 +178,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="../index.html">
+    <a class="brand" href="../">
       <img src="../logo-mark.png" alt="Just Start Podcast logo" width="44" height="44">
       <span>Just Start<small>PODCAST</small></span>
     </a>
@@ -161,11 +186,11 @@ gtag('config', 'G-BXKBD9HYJM');
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <a href="../start/" aria-current="page">Start here</a>
       <a href="../toolkit/">Free tools</a>
-      <a href="../ask.html">Ask Tim</a>
-      <a href="../stories.html">Founder stories</a>
-      <a href="../episode-guide.html">Podcast</a>
-      <a href="../partner.html">Partner with us</a>
-      <a class="btn flame" href="../index.html#listen">Listen</a>
+      <a href="../ask">Ask Tim</a>
+      <a href="../stories">Founder stories</a>
+      <a href="../episode-guide">Podcast</a>
+      <a href="../partner">Partner with us</a>
+      <a class="btn flame" href="../#listen">Listen</a>
     </nav>
   </div>
 </header>
@@ -173,12 +198,12 @@ gtag('config', 'G-BXKBD9HYJM');
 
 <section class="story-hero">
   <div class="story-hero-inner">
-    <div class="crumbs"><a href="../index.html">Just Start</a><span>/</span><a href="../start/">Start here</a><span>/</span><a href="../start/validate.html">Stage 2: Test it</a></div>
+    <div class="crumbs"><a href="../">Just Start</a><span>/</span><a href="../start/">Start here</a><span>/</span><a href="../start/validate">Stage 2: Test it</a></div>
     <h1>How to build a landing page that tells you if people really want your idea</h1>
     <p class="dek">Before you build the product, build the page. Here&#x27;s how to write a one-page test, get the right people to it, collect sign-ups properly and read the results honestly.</p>
     <div class="byline">
       <img src="../logo.jpg" alt="" width="40" height="40">
-      <span>By <a href="../editorial-standards.html" style="color:inherit"><strong>the Just Start team</strong></a></span>
+      <span>By <a href="../editorial-standards" style="color:inherit"><strong>the Just Start team</strong></a></span>
       <time class="dot" datetime="2026-12-21">21 December 2026</time>
       <span class="dot">7 min read</span>
     </div>
@@ -225,11 +250,11 @@ gtag('config', 'G-BXKBD9HYJM');
       <li>Will they still sign up when they can see the price?</li>
       <li>Which of two audiences (say, Sunday league players or their coaches) responds more?</li>
     </ul>
-    <p>If you try to test everything at once, you won't know which part made the difference. If you haven't yet spoken to potential customers, start there: our guide to <a href="how-to-run-customer-interviews.html">customer interviews that tell you the truth</a> will give you the words they use, which is exactly what your page needs.</p>
+    <p>If you try to test everything at once, you won't know which part made the difference. If you haven't yet spoken to potential customers, start there: our guide to <a href="how-to-run-customer-interviews">customer interviews that tell you the truth</a> will give you the words they use, which is exactly what your page needs.</p>
 
     <h2>Step 2: Set your pass mark now</h2>
     <p>Before the page goes live, write down what result would make you carry on, and what would make you stop or change course. There's no official benchmark, and anyone quoting a &ldquo;normal&rdquo; conversion rate is guessing about a business that isn't yours. Work it out from your own numbers instead.</p>
-    <p>Say your plan needs 40 paying customers to break even, and you expect around one in four people on a waiting list to buy when you launch. You'd want at least 160 sign-ups from the people you can realistically reach. Our <a href="../toolkit/break-even.html">break-even calculator</a> helps you find the first number. Writing the target down first stops you moving the goalposts when the results come in.</p>
+    <p>Say your plan needs 40 paying customers to break even, and you expect around one in four people on a waiting list to buy when you launch. You'd want at least 160 sign-ups from the people you can realistically reach. Our <a href="../toolkit/break-even">break-even calculator</a> helps you find the first number. Writing the target down first stops you moving the goalposts when the results come in.</p>
 
     <h2>Step 3: Write the page</h2>
     <p>Keep it short. Most good test pages have five parts:</p>
@@ -260,7 +285,7 @@ gtag('config', 'G-BXKBD9HYJM');
     <h2>Step 5: Send the right people to it</h2>
     <p>A landing page with no visitors tells you nothing, and a page visited only by your mates tells you even less. Go where your customers already are: the forums, groups, club WhatsApps, LinkedIn feeds or TikTok niches you found in your interviews. Post the problem, not just the link, and invite people to take a look.</p>
     <p>Keep a simple tally of where each visitor came from (most website builders and analytics tools show this), because the best audience is often not the one you expected. If you try paid ads, set a small budget limit in advance and treat it as part of the test.</p>
-    <p>Small numbers still count. On Just Start, Daniel Gainsford described starting The Way of the Viking with four or five men. By the time of his episode, around 30 were taking part. <a href="../episodes/daniel-gainsford.html">Read Daniel's story</a>.</p>
+    <p>Small numbers still count. On Just Start, Daniel Gainsford described starting The Way of the Viking with four or five men. By the time of his episode, around 30 were taking part. <a href="../episodes/daniel-gainsford">Read Daniel's story</a>.</p>
 
     <h2>Step 6: Read the results honestly</h2>
     <p>After a week or two, compare what happened with your pass mark:</p>
@@ -269,10 +294,10 @@ gtag('config', 'G-BXKBD9HYJM');
       <li><strong>Few visits.</strong> You haven't tested the idea yet, only your reach. Find more of the right people before you judge it.</li>
       <li><strong>Plenty of sign-ups.</strong> Good. Now email them, ask why they joined, and invite the keenest to a call.</li>
     </ul>
-    <p>Then raise the bar. Sign-ups cost people nothing, so the strongest test is asking for money: a founding-member price, a deposit or a paid pilot, with a clear delivery date and a full refund if you don't go ahead. Our guide to <a href="test-business-idea-before-spending-money.html">testing an idea before you spend real money</a> covers pre-sales and pilots in more detail.</p>
+    <p>Then raise the bar. Sign-ups cost people nothing, so the strongest test is asking for money: a founding-member price, a deposit or a paid pilot, with a clear delivery date and a full refund if you don't go ahead. Our guide to <a href="test-business-idea-before-spending-money">testing an idea before you spend real money</a> covers pre-sales and pilots in more detail.</p>
 
     <h2>What to do next</h2>
-    <p>Score the idea again with our free <a href="../toolkit/idea-scorecard.html">idea scorecard</a> once the results are in. If the page passed, the people on your list are your first customers in waiting: read <a href="get-your-first-10-customers.html">how to get your first 10 customers</a>. For everything else in this stage, go back to <a href="../start/validate.html">Stage 2: Test it</a>.</p>
+    <p>Score the idea again with our free <a href="../toolkit/idea-scorecard">idea scorecard</a> once the results are in. If the page passed, the people on your list are your first customers in waiting: read <a href="get-your-first-10-customers">how to get your first 10 customers</a>. For everything else in this stage, go back to <a href="../start/validate">Stage 2: Test it</a>.</p>
 
     <h2>Frequently asked questions</h2>
     <div class="faq">
@@ -326,25 +351,25 @@ gtag('config', 'G-BXKBD9HYJM');
     <h2>Got a question this guide didn't answer?</h2>
     <p>Send it to Tim. The best questions get answered in a new guide or on the Just Start Podcast, without your name unless you want it.</p>
     <div class="hero-actions">
-      <a class="btn flame" href="../ask.html">Ask Tim</a>
+      <a class="btn flame" href="../ask">Ask Tim</a>
       <a class="btn light" href="../start/">See all six stages</a>
     </div>
   </div>
 <!-- GUIDE:NEXT -->
   <div class="related">
     <h2>Free tools</h2>
-    <a href="../toolkit/idea-scorecard.html"><span>Free tool</span><strong>Idea scorecard: score your business idea on ten questions in five minutes, and see where it&#x27;s weak.</strong></a>
-    <a href="../toolkit/break-even.html"><span>Free tool</span><strong>Pricing and break-even calculator: work out what to charge and how many sales you need to cover your costs.</strong></a>
+    <a href="../toolkit/idea-scorecard"><span>Free tool</span><strong>Idea scorecard: score your business idea on ten questions in five minutes, and see where it&#x27;s weak.</strong></a>
+    <a href="../toolkit/break-even"><span>Free tool</span><strong>Pricing and break-even calculator: work out what to charge and how many sales you need to cover your costs.</strong></a>
     <h2>From the podcast</h2>
-    <a href="../episodes/daniel-gainsford.html"><span>Founder story · Daniel Gainsford</span><strong>Daniel Gainsford: why men need “prehab” for their minds</strong></a>
+    <a href="../episodes/daniel-gainsford"><span>Founder story · Daniel Gainsford</span><strong>Daniel Gainsford: why men need “prehab” for their minds</strong></a>
     <h2>More on test it</h2>
-    <a href="how-to-price-a-new-product-or-service.html"><span>Guide · Test it</span><strong>How to price a new product or service when you&#x27;re just starting</strong></a>
-    <a href="how-to-run-customer-interviews.html"><span>Guide · Test it</span><strong>How to run customer interviews that tell you the truth</strong></a>
-    <a href="test-business-idea-before-spending-money.html"><span>Guide · Test it</span><strong>How to test a business idea before you spend any real money</strong></a>
+    <a href="how-to-price-a-new-product-or-service"><span>Guide · Test it</span><strong>How to price a new product or service when you&#x27;re just starting</strong></a>
+    <a href="how-to-run-customer-interviews"><span>Guide · Test it</span><strong>How to run customer interviews that tell you the truth</strong></a>
+    <a href="test-business-idea-before-spending-money"><span>Guide · Test it</span><strong>How to test a business idea before you spend any real money</strong></a>
     <h2>Where next</h2>
-    <a href="../start/validate.html"><span>Stage 2 of 6</span><strong>Everything for “Test it”</strong></a>
-    <a href="../start/set-up.html"><span>Next stage</span><strong>Stage 3: Set it up</strong></a>
-    <a href="../ask.html"><span>Ask Tim</span><strong>Still stuck? Send Tim your question</strong></a>
+    <a href="../start/validate"><span>Stage 2 of 6</span><strong>Everything for “Test it”</strong></a>
+    <a href="../start/set-up"><span>Next stage</span><strong>Stage 3: Set it up</strong></a>
+    <a href="../ask"><span>Ask Tim</span><strong>Still stuck? Send Tim your question</strong></a>
   </div>
 <!-- /GUIDE:NEXT -->
 </section>
@@ -386,7 +411,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <footer class="site-footer">
   <div class="wrap">
     <div>
-      <a class="brand" href="../index.html">
+      <a class="brand" href="../">
         <img src="../logo-mark.png" alt="" width="44" height="44">
         <span>Just Start<small>PODCAST</small></span>
       </a>
@@ -399,21 +424,21 @@ gtag('config', 'G-BXKBD9HYJM');
         <li><a href="../for/">Who it's for</a></li>
         <li><a href="../guides/">All founder guides</a></li>
         <li><a href="../toolkit/">Free tools</a></li>
-        <li><a href="../ask.html">Ask Tim</a></li>
-        <li><a href="../stories.html">Founder stories</a></li>
+        <li><a href="../ask">Ask Tim</a></li>
+        <li><a href="../stories">Founder stories</a></li>
       </ul>
     </div>
     <div>
       <h4>Explore</h4>
       <ul>
-        <li><a href="../episode-guide.html">Episodes</a></li>
-        <li><a href="../articles.html">Articles</a></li>
+        <li><a href="../episode-guide">Episodes</a></li>
+        <li><a href="../articles">Articles</a></li>
         <li><a href="../guests/">Guests</a></li>
         <li><a href="../newsletter/">The Fan Line newsletter</a></li>
-        <li><a href="../about.html">About Tim and Eleanor</a></li>
-        <li><a href="../partners.html">Our partners</a></li>
-        <li><a href="../partner.html">Partner with us</a></li>
-        <li><a href="../editorial-standards.html">Editorial standards</a></li>
+        <li><a href="../about">About Tim and Eleanor</a></li>
+        <li><a href="../partners">Our partners</a></li>
+        <li><a href="../partner">Partner with us</a></li>
+        <li><a href="../editorial-standards">Editorial standards</a></li>
       </ul>
     </div>
     <div>
@@ -434,8 +459,8 @@ gtag('config', 'G-BXKBD9HYJM');
       </ul>
     </div>
     <div class="legal">
-      <span>© Tim Chase and Eleanor Hall · Just Start Podcast · <a href="../privacy.html">Privacy</a></span>
-      <span>Proudly partnered by <a href="../partners.html">Alloy Collectors</a></span>
+      <span>© Tim Chase and Eleanor Hall · Just Start Podcast · <a href="../privacy">Privacy</a></span>
+      <span>Proudly partnered by <a href="../partners">Alloy Collectors</a></span>
     </div>
   </div>
 </footer>
@@ -449,7 +474,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <!-- /SITE:FOOTER -->
 <!-- SITE:CONSENT -->
 <div class="consent" id="consent" hidden>
-  <p>We use analytics cookies to see which articles and episodes people read, so we can make more of what you like. <a href="../privacy.html">Privacy</a></p>
+  <p>We use analytics cookies to see which articles and episodes people read, so we can make more of what you like. <a href="../privacy">Privacy</a></p>
   <div><button type="button" class="btn cream" data-c="yes">Accept</button><button type="button" class="btn ghost" data-c="no">Decline</button></div>
 </div>
 <script>

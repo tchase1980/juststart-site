@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sam Thomas on unconditional love, success and the freedom to try | Just Start Podcast</title>
+<title>Sam Thomas on unconditional love and the freedom to try</title>
 <meta name="description" content="Sam Thomas, founder of Firm Balls and host of Different Hats, on how unconditional love gave him the freedom to try, fail and keep starting businesses.">
 <meta name="keywords" content="Sam Thomas, Different Hats podcast, Firm Balls, County Business Clubs, SBT, unconditional love, parenting and success, reframing success, Little Lunchbox Letters, Just Start Podcast">
 <link rel="canonical" href="https://juststartpodcast.com/episodes/sam-thomas-unconditional-love-success">
@@ -120,6 +120,31 @@ gtag('js', new Date());
 gtag('config', 'G-BXKBD9HYJM');
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BXKBD9HYJM"></script>
+
+<script>
+/* Named results in Google Analytics (see TRACKING.md). Nothing typed into a form is ever sent. */
+(function () {
+  var send = function (name, data) { data.page = location.pathname; gtag('event', name, data); };
+  document.addEventListener('submit', function (e) {
+    var name = e.target.getAttribute && e.target.getAttribute('name');
+    var ev = { newsletter: 'newsletter_signup', ask: 'ask_tim_question', partner: 'partner_enquiry' }[name];
+    if (ev) send(ev, { form: name });
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href], [data-net], [data-copy], [data-native]');
+    if (!a) return;
+    if (a.closest('[data-share]')) {
+      send('share_article', { method: a.getAttribute('data-net') || (a.hasAttribute('data-copy') ? 'copy_link' : 'phone_share') });
+      return;
+    }
+    var h = a.href || '';
+    var listen = /open\.spotify\.com/.test(h) ? 'spotify' : /youtube\.com|youtu\.be/.test(h) ? 'youtube' : /audible\./.test(h) ? 'audible' : /podcasts\.apple\.com/.test(h) ? 'apple' : '';
+    var social = /tiktok\.com/.test(h) ? 'tiktok' : /instagram\.com/.test(h) ? 'instagram' : /linkedin\.com/.test(h) ? 'linkedin' : '';
+    if (listen) send('listen_click', { platform: listen });
+    else if (social) send('social_click', { platform: social });
+  });
+})();
+</script>
 <!-- /SITE:ANALYTICS -->
 </head>
 <body class="read">
@@ -128,7 +153,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="../index.html">
+    <a class="brand" href="../">
       <img src="../logo-mark.png" alt="Just Start Podcast logo" width="44" height="44">
       <span>Just Start<small>PODCAST</small></span>
     </a>
@@ -136,11 +161,11 @@ gtag('config', 'G-BXKBD9HYJM');
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <a href="../start/">Start here</a>
       <a href="../toolkit/">Free tools</a>
-      <a href="../ask.html">Ask Tim</a>
-      <a href="../stories.html">Founder stories</a>
-      <a href="../episode-guide.html">Podcast</a>
-      <a href="../partner.html">Partner with us</a>
-      <a class="btn flame" href="../index.html#listen">Listen</a>
+      <a href="../ask">Ask Tim</a>
+      <a href="../stories">Founder stories</a>
+      <a href="../episode-guide">Podcast</a>
+      <a href="../partner">Partner with us</a>
+      <a class="btn flame" href="../#listen">Listen</a>
     </nav>
   </div>
 </header>
@@ -148,7 +173,7 @@ gtag('config', 'G-BXKBD9HYJM');
 
 <section class="story-hero">
   <div class="story-hero-inner">
-    <div class="crumbs"><a href="../index.html">Just Start</a><span>/</span><span>Fatherhood</span><span>/</span><span>Sam Thomas</span></div>
+    <div class="crumbs"><a href="../">Just Start</a><span>/</span><span>Fatherhood</span><span>/</span><span>Sam Thomas</span></div>
     <h1>Sam Thomas: “No matter what, you're loved”</h1>
     <p class="dek">Sam Thomas has run a salon, a football business, a business club and a podcast more than 100 episodes deep. Asked by Tim Chase what gave him the freedom to keep trying, he points not to a skill but to a feeling he grew up with: that he was loved, whatever happened.</p>
     <div class="byline">
@@ -226,7 +251,7 @@ gtag('config', 'G-BXKBD9HYJM');
     <blockquote>“That only comes from being loved myself and feeling that I'm enough. No matter what's happened in my life, and some tough times that I have been through and some dark places I've been in, that's what's got me through. The fact that I'm surrounded by so much love.”<cite>Sam Thomas</cite></blockquote>
     <p>Then came the line that resonated on TikTok.</p>
     <blockquote>“The message that parents can give to their kids is: follow your dreams, believe in yourself, but no matter what, you're loved. It's not about achievement. It's not about ticking off these lists and these goals that you've got. Just, you are loved, and do things that light you up.”<cite>Sam Thomas</cite></blockquote>
-    <p>Live in line with those values, he said, and “you're winning”. It echoes what <a href="jeremie-aliadiere-dad-son.html">Jérémie Aliadière wants to give his son that he never had from his own dad</a>.</p>
+    <p>Live in line with those values, he said, and “you're winning”. It echoes what <a href="jeremie-aliadiere-dad-son">Jérémie Aliadière wants to give his son that he never had from his own dad</a>.</p>
 
 <!-- SITE:STILL2 -->
 <figure class="still"><img src="../media/sam-thomas-unconditional-love-success/still-2.jpg" alt="Sam Thomas talking to Tim Chase on the Just Start Podcast" width="720" height="720" loading="lazy"></figure>
@@ -284,16 +309,16 @@ gtag('config', 'G-BXKBD9HYJM');
     <p>See Sam Thomas tell Tim Chase why the most important message parents can give is “you are loved” in the original clip, and catch new clips from every Just Start episode on TikTok.</p>
     <div class="hero-actions">
       <a class="btn flame" href="https://www.tiktok.com/@foundermotivation/video/7721129073870753057">Watch on TikTok ↗</a>
-      <a class="btn light" href="../index.html#signup">Get new episodes by email</a>
+      <a class="btn light" href="../#signup">Get new episodes by email</a>
     </div>
   </div>
 <!-- SITE:RELATED -->
   <div class="related">
     <h2>More from Sam Thomas</h2>
-    <a href="../guests/sam-thomas.html"><span>Guest page</span><strong>All 1 story with Sam Thomas, and the full episode</strong></a>
+    <a href="../guests/sam-thomas"><span>Guest page</span><strong>All 1 story with Sam Thomas, and the full episode</strong></a>
     <h2>More from Just Start</h2>
-    <a href="../episodes/jeremie-aliadiere-dad-son.html"><span>Fatherhood · Jérémie Aliadière</span><strong>Jérémie Aliadière: “What I want with my son, which I never had with my dad”</strong></a>
-    <a href="../episodes/ryan-sparrowhawk-striveaid-charity-match-gilberto-silva.html"><span>Founders · Ryan Sparrowhawk</span><strong>Ryan Sparrowhawk: “No one can ever take that away from you”</strong></a>
+    <a href="../episodes/jeremie-aliadiere-dad-son"><span>Fatherhood · Jérémie Aliadière</span><strong>Jérémie Aliadière: “What I want with my son, which I never had with my dad”</strong></a>
+    <a href="../episodes/ryan-sparrowhawk-striveaid-charity-match-gilberto-silva"><span>Founders · Ryan Sparrowhawk</span><strong>Ryan Sparrowhawk: “No one can ever take that away from you”</strong></a>
   </div>
 <!-- /SITE:RELATED -->
 </section>
@@ -335,7 +360,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <footer class="site-footer">
   <div class="wrap">
     <div>
-      <a class="brand" href="../index.html">
+      <a class="brand" href="../">
         <img src="../logo-mark.png" alt="" width="44" height="44">
         <span>Just Start<small>PODCAST</small></span>
       </a>
@@ -348,21 +373,21 @@ gtag('config', 'G-BXKBD9HYJM');
         <li><a href="../for/">Who it's for</a></li>
         <li><a href="../guides/">All founder guides</a></li>
         <li><a href="../toolkit/">Free tools</a></li>
-        <li><a href="../ask.html">Ask Tim</a></li>
-        <li><a href="../stories.html">Founder stories</a></li>
+        <li><a href="../ask">Ask Tim</a></li>
+        <li><a href="../stories">Founder stories</a></li>
       </ul>
     </div>
     <div>
       <h4>Explore</h4>
       <ul>
-        <li><a href="../episode-guide.html">Episodes</a></li>
-        <li><a href="../articles.html">Articles</a></li>
+        <li><a href="../episode-guide">Episodes</a></li>
+        <li><a href="../articles">Articles</a></li>
         <li><a href="../guests/">Guests</a></li>
         <li><a href="../newsletter/">The Fan Line newsletter</a></li>
-        <li><a href="../about.html">About Tim and Eleanor</a></li>
-        <li><a href="../partners.html">Our partners</a></li>
-        <li><a href="../partner.html">Partner with us</a></li>
-        <li><a href="../editorial-standards.html">Editorial standards</a></li>
+        <li><a href="../about">About Tim and Eleanor</a></li>
+        <li><a href="../partners">Our partners</a></li>
+        <li><a href="../partner">Partner with us</a></li>
+        <li><a href="../editorial-standards">Editorial standards</a></li>
       </ul>
     </div>
     <div>
@@ -383,8 +408,8 @@ gtag('config', 'G-BXKBD9HYJM');
       </ul>
     </div>
     <div class="legal">
-      <span>© Tim Chase and Eleanor Hall · Just Start Podcast · <a href="../privacy.html">Privacy</a></span>
-      <span>Proudly partnered by <a href="../partners.html">Alloy Collectors</a></span>
+      <span>© Tim Chase and Eleanor Hall · Just Start Podcast · <a href="../privacy">Privacy</a></span>
+      <span>Proudly partnered by <a href="../partners">Alloy Collectors</a></span>
     </div>
   </div>
 </footer>
@@ -398,7 +423,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <!-- /SITE:FOOTER -->
 <!-- SITE:CONSENT -->
 <div class="consent" id="consent" hidden>
-  <p>We use analytics cookies to see which articles and episodes people read, so we can make more of what you like. <a href="../privacy.html">Privacy</a></p>
+  <p>We use analytics cookies to see which articles and episodes people read, so we can make more of what you like. <a href="../privacy">Privacy</a></p>
   <div><button type="button" class="btn cream" data-c="yes">Accept</button><button type="button" class="btn ghost" data-c="no">Decline</button></div>
 </div>
 <script>

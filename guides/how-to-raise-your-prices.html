@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How to raise your prices without losing customers | Just Start</title>
+<title>How to raise your prices without losing customers</title>
 <meta name="description" content="How to raise your prices in the UK: work out what a rise is worth, tell customers well, and follow CMA rules on price changes, fees and price fixing.">
 <meta name="keywords" content="how to raise prices, price increase letter, raising prices small business, price increase UK law, consumer contracts price change, CMA price fixing">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -146,6 +146,31 @@ gtag('js', new Date());
 gtag('config', 'G-BXKBD9HYJM');
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BXKBD9HYJM"></script>
+
+<script>
+/* Named results in Google Analytics (see TRACKING.md). Nothing typed into a form is ever sent. */
+(function () {
+  var send = function (name, data) { data.page = location.pathname; gtag('event', name, data); };
+  document.addEventListener('submit', function (e) {
+    var name = e.target.getAttribute && e.target.getAttribute('name');
+    var ev = { newsletter: 'newsletter_signup', ask: 'ask_tim_question', partner: 'partner_enquiry' }[name];
+    if (ev) send(ev, { form: name });
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href], [data-net], [data-copy], [data-native]');
+    if (!a) return;
+    if (a.closest('[data-share]')) {
+      send('share_article', { method: a.getAttribute('data-net') || (a.hasAttribute('data-copy') ? 'copy_link' : 'phone_share') });
+      return;
+    }
+    var h = a.href || '';
+    var listen = /open\.spotify\.com/.test(h) ? 'spotify' : /youtube\.com|youtu\.be/.test(h) ? 'youtube' : /audible\./.test(h) ? 'audible' : /podcasts\.apple\.com/.test(h) ? 'apple' : '';
+    var social = /tiktok\.com/.test(h) ? 'tiktok' : /instagram\.com/.test(h) ? 'instagram' : /linkedin\.com/.test(h) ? 'linkedin' : '';
+    if (listen) send('listen_click', { platform: listen });
+    else if (social) send('social_click', { platform: social });
+  });
+})();
+</script>
 <!-- /SITE:ANALYTICS -->
 </head>
 <body class="read">
@@ -153,7 +178,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="../index.html">
+    <a class="brand" href="../">
       <img src="../logo-mark.png" alt="Just Start Podcast logo" width="44" height="44">
       <span>Just Start<small>PODCAST</small></span>
     </a>
@@ -161,11 +186,11 @@ gtag('config', 'G-BXKBD9HYJM');
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <a href="../start/" aria-current="page">Start here</a>
       <a href="../toolkit/">Free tools</a>
-      <a href="../ask.html">Ask Tim</a>
-      <a href="../stories.html">Founder stories</a>
-      <a href="../episode-guide.html">Podcast</a>
-      <a href="../partner.html">Partner with us</a>
-      <a class="btn flame" href="../index.html#listen">Listen</a>
+      <a href="../ask">Ask Tim</a>
+      <a href="../stories">Founder stories</a>
+      <a href="../episode-guide">Podcast</a>
+      <a href="../partner">Partner with us</a>
+      <a class="btn flame" href="../#listen">Listen</a>
     </nav>
   </div>
 </header>
@@ -173,12 +198,12 @@ gtag('config', 'G-BXKBD9HYJM');
 
 <section class="story-hero">
   <div class="story-hero-inner">
-    <div class="crumbs"><a href="../index.html">Just Start</a><span>/</span><a href="../start/">Start here</a><span>/</span><a href="../start/grow.html">Stage 6: Grow it</a></div>
+    <div class="crumbs"><a href="../">Just Start</a><span>/</span><a href="../start/">Start here</a><span>/</span><a href="../start/grow">Stage 6: Grow it</a></div>
     <h1>How to raise your prices without losing customers</h1>
     <p class="dek">Most small businesses wait too long to put their prices up, then do it in a panic. Here&#x27;s how to work out the numbers, tell customers properly and stay on the right side of UK consumer and competition law.</p>
     <div class="byline">
       <img src="../logo.jpg" alt="" width="40" height="40">
-      <span>By <a href="../editorial-standards.html" style="color:inherit"><strong>the Just Start team</strong></a></span>
+      <span>By <a href="../editorial-standards" style="color:inherit"><strong>the Just Start team</strong></a></span>
       <time class="dot" datetime="2026-12-19">19 December 2026</time>
       <span class="dot">7 min read</span>
     </div>
@@ -229,7 +254,7 @@ gtag('config', 'G-BXKBD9HYJM');
         <tr><td>Sales needed for £800 profit</td><td>100</td><td>80</td></tr>
       </tbody>
     </table>
-    <p>The thinner your margin, the more a rise helps. Run your own numbers in our free <a href="../toolkit/break-even.html">pricing and break-even calculator</a>. If you're not sure your starting price was right, our guide to <a href="test-business-idea-before-spending-money.html">testing an idea before spending money</a> covers how to check what people will really pay.</p>
+    <p>The thinner your margin, the more a rise helps. Run your own numbers in our free <a href="../toolkit/break-even">pricing and break-even calculator</a>. If you're not sure your starting price was right, our guide to <a href="test-business-idea-before-spending-money">testing an idea before spending money</a> covers how to check what people will really pay.</p>
 
     <h2>Step 2: check what you've already promised</h2>
     <p>Your existing contracts and terms come first. Read them before you announce anything.</p>
@@ -273,14 +298,14 @@ gtag('config', 'G-BXKBD9HYJM');
     <p>Then answer questions quickly. Most customers won't reply at all. The ones who push back often just want to know they're still valued.</p>
 
     <h2>Price against the customer's alternative, not your costs</h2>
-    <p>On Just Start, Tim (who founded Striver) described pitching a fan video platform to a huge sports team at £10,000 a video. The team's reply, as the episode article tells it, was that they could put videos on YouTube for free and earn money from them instead. Tim had no answer, and the moment forced him to redevelop Striver's sales strategy and revenue model. He calls it his “favourite and most important failure”. <a href="../episodes/ryan-sparrowhawk-favourite-failure-sacked.html">Read the full conversation</a>.</p>
+    <p>On Just Start, Tim (who founded Striver) described pitching a fan video platform to a huge sports team at £10,000 a video. The team's reply, as the episode article tells it, was that they could put videos on YouTube for free and earn money from them instead. Tim had no answer, and the moment forced him to redevelop Striver's sales strategy and revenue model. He calls it his “favourite and most important failure”. <a href="../episodes/ryan-sparrowhawk-favourite-failure-sacked">Read the full conversation</a>.</p>
     <p>The lesson for any price rise: customers compare your price with what else they could do, including doing nothing. If you can show your price is still the better deal than their next best option, a rise is much easier to accept.</p>
 
     <h2>One thing never to do</h2>
     <p>Don't agree price rises with competitors, even informally over a coffee or in a trade group chat. GOV.UK says you break the law if you agree with another business to charge the same prices or raise prices at the same time, and the agreement doesn't have to be in writing. The CMA's guidance for online sellers says businesses can be fined up to 10% of turnover, and individuals can face fines, director disqualification and even jail. Watching the market is normal. Deciding together isn't.</p>
 
     <h2>What to do next</h2>
-    <p>Run your numbers in the <a href="../toolkit/break-even.html">pricing and break-even calculator</a>, then read through your contracts and terms. If the rise means you can finally take on help, our guide to <a href="hiring-your-first-employee-uk.html">hiring your first employee</a> covers the next step. For more on growing a business you've already started, see <a href="../start/grow.html">Stage 6: Grow it</a>.</p>
+    <p>Run your numbers in the <a href="../toolkit/break-even">pricing and break-even calculator</a>, then read through your contracts and terms. If the rise means you can finally take on help, our guide to <a href="hiring-your-first-employee-uk">hiring your first employee</a> covers the next step. For more on growing a business you've already started, see <a href="../start/grow">Stage 6: Grow it</a>.</p>
 
     <h2>Frequently asked questions</h2>
     <div class="faq">
@@ -334,23 +359,23 @@ gtag('config', 'G-BXKBD9HYJM');
     <h2>Got a question this guide didn't answer?</h2>
     <p>Send it to Tim. The best questions get answered in a new guide or on the Just Start Podcast, without your name unless you want it.</p>
     <div class="hero-actions">
-      <a class="btn flame" href="../ask.html">Ask Tim</a>
+      <a class="btn flame" href="../ask">Ask Tim</a>
       <a class="btn light" href="../start/">See all six stages</a>
     </div>
   </div>
 <!-- GUIDE:NEXT -->
   <div class="related">
     <h2>Free tools</h2>
-    <a href="../toolkit/break-even.html"><span>Free tool</span><strong>Pricing and break-even calculator: work out what to charge and how many sales you need to cover your costs.</strong></a>
-    <a href="../toolkit/one-page-plan.html"><span>Free tool</span><strong>One-page business plan: fill in a plan that fits on one page. Save it, print it or share it.</strong></a>
+    <a href="../toolkit/break-even"><span>Free tool</span><strong>Pricing and break-even calculator: work out what to charge and how many sales you need to cover your costs.</strong></a>
+    <a href="../toolkit/one-page-plan"><span>Free tool</span><strong>One-page business plan: fill in a plan that fits on one page. Save it, print it or share it.</strong></a>
     <h2>From the podcast</h2>
-    <a href="../episodes/ryan-sparrowhawk-favourite-failure-sacked.html"><span>Founder story · Ryan Sparrowhawk</span><strong>Ryan Sparrowhawk: “The world doesn&#x27;t owe you a favour”</strong></a>
+    <a href="../episodes/ryan-sparrowhawk-favourite-failure-sacked"><span>Founder story · Ryan Sparrowhawk</span><strong>Ryan Sparrowhawk: “The world doesn&#x27;t owe you a favour”</strong></a>
     <h2>More on grow it</h2>
-    <a href="freelancer-or-employee-ir35.html"><span>Guide · Grow it</span><strong>Freelancer or employee? Employment status and IR35 explained</strong></a>
-    <a href="hiring-your-first-employee-uk.html"><span>Guide · Grow it</span><strong>Hiring your first employee in the UK: what it costs and what you must do</strong></a>
+    <a href="freelancer-or-employee-ir35"><span>Guide · Grow it</span><strong>Freelancer or employee? Employment status and IR35 explained</strong></a>
+    <a href="hiring-your-first-employee-uk"><span>Guide · Grow it</span><strong>Hiring your first employee in the UK: what it costs and what you must do</strong></a>
     <h2>Where next</h2>
-    <a href="../start/grow.html"><span>Stage 6 of 6</span><strong>Everything for “Grow it”</strong></a>
-    <a href="../ask.html"><span>Ask Tim</span><strong>Still stuck? Send Tim your question</strong></a>
+    <a href="../start/grow"><span>Stage 6 of 6</span><strong>Everything for “Grow it”</strong></a>
+    <a href="../ask"><span>Ask Tim</span><strong>Still stuck? Send Tim your question</strong></a>
   </div>
 <!-- /GUIDE:NEXT -->
 </section>
@@ -392,7 +417,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <footer class="site-footer">
   <div class="wrap">
     <div>
-      <a class="brand" href="../index.html">
+      <a class="brand" href="../">
         <img src="../logo-mark.png" alt="" width="44" height="44">
         <span>Just Start<small>PODCAST</small></span>
       </a>
@@ -405,21 +430,21 @@ gtag('config', 'G-BXKBD9HYJM');
         <li><a href="../for/">Who it's for</a></li>
         <li><a href="../guides/">All founder guides</a></li>
         <li><a href="../toolkit/">Free tools</a></li>
-        <li><a href="../ask.html">Ask Tim</a></li>
-        <li><a href="../stories.html">Founder stories</a></li>
+        <li><a href="../ask">Ask Tim</a></li>
+        <li><a href="../stories">Founder stories</a></li>
       </ul>
     </div>
     <div>
       <h4>Explore</h4>
       <ul>
-        <li><a href="../episode-guide.html">Episodes</a></li>
-        <li><a href="../articles.html">Articles</a></li>
+        <li><a href="../episode-guide">Episodes</a></li>
+        <li><a href="../articles">Articles</a></li>
         <li><a href="../guests/">Guests</a></li>
         <li><a href="../newsletter/">The Fan Line newsletter</a></li>
-        <li><a href="../about.html">About Tim and Eleanor</a></li>
-        <li><a href="../partners.html">Our partners</a></li>
-        <li><a href="../partner.html">Partner with us</a></li>
-        <li><a href="../editorial-standards.html">Editorial standards</a></li>
+        <li><a href="../about">About Tim and Eleanor</a></li>
+        <li><a href="../partners">Our partners</a></li>
+        <li><a href="../partner">Partner with us</a></li>
+        <li><a href="../editorial-standards">Editorial standards</a></li>
       </ul>
     </div>
     <div>
@@ -440,8 +465,8 @@ gtag('config', 'G-BXKBD9HYJM');
       </ul>
     </div>
     <div class="legal">
-      <span>© Tim Chase and Eleanor Hall · Just Start Podcast · <a href="../privacy.html">Privacy</a></span>
-      <span>Proudly partnered by <a href="../partners.html">Alloy Collectors</a></span>
+      <span>© Tim Chase and Eleanor Hall · Just Start Podcast · <a href="../privacy">Privacy</a></span>
+      <span>Proudly partnered by <a href="../partners">Alloy Collectors</a></span>
     </div>
   </div>
 </footer>
@@ -455,7 +480,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <!-- /SITE:FOOTER -->
 <!-- SITE:CONSENT -->
 <div class="consent" id="consent" hidden>
-  <p>We use analytics cookies to see which articles and episodes people read, so we can make more of what you like. <a href="../privacy.html">Privacy</a></p>
+  <p>We use analytics cookies to see which articles and episodes people read, so we can make more of what you like. <a href="../privacy">Privacy</a></p>
   <div><button type="button" class="btn cream" data-c="yes">Accept</button><button type="button" class="btn ghost" data-c="no">Decline</button></div>
 </div>
 <script>

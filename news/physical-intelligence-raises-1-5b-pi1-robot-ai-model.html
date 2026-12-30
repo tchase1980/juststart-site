@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Physical Intelligence raises $1.5bn and launches Pi 1 robot model | Just Start Podcast</title>
+<title>Physical Intelligence raises $1.5bn and launches Pi 1 robot model</title>
 <meta name="description" content="Robot AI startup Physical Intelligence has raised over $1.5bn at a $20.6bn valuation led by Avenir and Lux Capital, and launched its π1 robot model.">
 <meta name="keywords" content="Physical Intelligence, Pi 1, π1, robotics, robot AI, Avenir, Lux Capital, funding round">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -143,6 +143,31 @@ gtag('js', new Date());
 gtag('config', 'G-BXKBD9HYJM');
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BXKBD9HYJM"></script>
+
+<script>
+/* Named results in Google Analytics (see TRACKING.md). Nothing typed into a form is ever sent. */
+(function () {
+  var send = function (name, data) { data.page = location.pathname; gtag('event', name, data); };
+  document.addEventListener('submit', function (e) {
+    var name = e.target.getAttribute && e.target.getAttribute('name');
+    var ev = { newsletter: 'newsletter_signup', ask: 'ask_tim_question', partner: 'partner_enquiry' }[name];
+    if (ev) send(ev, { form: name });
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href], [data-net], [data-copy], [data-native]');
+    if (!a) return;
+    if (a.closest('[data-share]')) {
+      send('share_article', { method: a.getAttribute('data-net') || (a.hasAttribute('data-copy') ? 'copy_link' : 'phone_share') });
+      return;
+    }
+    var h = a.href || '';
+    var listen = /open\.spotify\.com/.test(h) ? 'spotify' : /youtube\.com|youtu\.be/.test(h) ? 'youtube' : /audible\./.test(h) ? 'audible' : /podcasts\.apple\.com/.test(h) ? 'apple' : '';
+    var social = /tiktok\.com/.test(h) ? 'tiktok' : /instagram\.com/.test(h) ? 'instagram' : /linkedin\.com/.test(h) ? 'linkedin' : '';
+    if (listen) send('listen_click', { platform: listen });
+    else if (social) send('social_click', { platform: social });
+  });
+})();
+</script>
 <!-- /SITE:ANALYTICS -->
 </head>
 <body class="read">
@@ -151,7 +176,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="../index.html">
+    <a class="brand" href="../">
       <img src="../logo-mark.png" alt="Just Start Podcast logo" width="44" height="44">
       <span>Just Start<small>PODCAST</small></span>
     </a>
@@ -159,11 +184,11 @@ gtag('config', 'G-BXKBD9HYJM');
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <a href="../start/">Start here</a>
       <a href="../toolkit/">Free tools</a>
-      <a href="../ask.html">Ask Tim</a>
-      <a href="../stories.html">Founder stories</a>
-      <a href="../episode-guide.html">Podcast</a>
-      <a href="../partner.html">Partner with us</a>
-      <a class="btn flame" href="../index.html#listen">Listen</a>
+      <a href="../ask">Ask Tim</a>
+      <a href="../stories">Founder stories</a>
+      <a href="../episode-guide">Podcast</a>
+      <a href="../partner">Partner with us</a>
+      <a class="btn flame" href="../#listen">Listen</a>
     </nav>
   </div>
 </header>
@@ -171,12 +196,12 @@ gtag('config', 'G-BXKBD9HYJM');
 
 <section class="story-hero">
   <div class="story-hero-inner">
-    <div class="crumbs"><a href="../index.html">Just Start</a><span>/</span><a href="../articles.html">In the news</a><span>/</span><span>17 December 2026</span></div>
+    <div class="crumbs"><a href="../">Just Start</a><span>/</span><a href="../articles">In the news</a><span>/</span><span>17 December 2026</span></div>
     <h1>Physical Intelligence raises $1.5bn and launches Pi 1 robot model</h1>
     <p class="dek">The robot AI startup has raised more than $1.5bn at a $20.6bn valuation, Reuters and Forbes reported, as it unveiled its new π1 model.</p>
     <div class="byline">
       <img src="../logo.jpg" alt="" width="40" height="40">
-      <span>By the <a href="../editorial-standards.html">Just Start newsdesk</a> · Edited by <a href="../about.html#hosts"><strong>Tim Chase</strong></a></span>
+      <span>By the <a href="../editorial-standards">Just Start newsdesk</a> · Edited by <a href="../about#hosts"><strong>Tim Chase</strong></a></span>
       <time class="dot" datetime="2026-12-17T10:30:00+00:00">17 December 2026</time>
       <span class="dot">3 min read</span>
     </div>
@@ -210,16 +235,16 @@ gtag('config', 'G-BXKBD9HYJM');
 
     <h2>The wider picture</h2>
     <p>The startup had previously raised about $2bn from investors including Jeff Bezos, Thrive Capital and CapitalG, Forbes reported, and was valued at $11.5bn earlier this year. Forbes noted that Bloomberg reported in October that the company was in talks at a valuation of about $20bn. SiliconANGLE put total funding at around $3.5bn including the new round.</p>
-    <p>Despite the size of the round, Forbes reported that the company "remains focused primarily on research rather than commercialization", using deployments with partners to gather data. The raise lands in a week of very large private rounds for AI companies, including the <a href="ramp-raises-3b-78b-valuation-ai-tools-router-glass-inspect.html">$3bn raise by Ramp</a> covered on Just Start yesterday.</p>
+    <p>Despite the size of the round, Forbes reported that the company "remains focused primarily on research rather than commercialization", using deployments with partners to gather data. The raise lands in a week of very large private rounds for AI companies, including the <a href="ramp-raises-3b-78b-valuation-ai-tools-router-glass-inspect">$3bn raise by Ramp</a> covered on Just Start yesterday.</p>
 
     <h2>Why it matters</h2>
     <p>Most founders will never raise at this scale, but the shape of the story is worth noticing. Physical Intelligence is two years old, has put research ahead of revenue, and is still opening its product to partners first through a beta. Its bet is that the hard part of robotics is the general-purpose software, not the hardware. For anyone starting something, the lesson is less about the money and more about focus: pick the one problem you think matters most, show measurable progress on it, and use early partners to learn before going wide. Big headline valuations also say nothing about how a business will do, so treat them as news, not a scorecard.</p>
 
     <h2>From the Just Start archive</h2>
     <ul>
-      <li><a href="halter-raises-255m-series-f-smart-cattle-collars-5-3b-valuation.html">Halter raises $255m for smart cattle collars at a $5.3bn valuation</a>: another hardware-meets-AI company raising big this week.</li>
-      <li><a href="kara-raises-seed-round-lab-grown-diamond-ai-chip-cooling.html">Kara raises $8.2m to cool AI chips with lab-grown diamond</a>: deep tech at the seed stage.</li>
-      <li><a href="../guides/how-to-fund-a-startup-uk.html">How to fund a startup in the UK</a>: the options before venture capital.</li>
+      <li><a href="halter-raises-255m-series-f-smart-cattle-collars-5-3b-valuation">Halter raises $255m for smart cattle collars at a $5.3bn valuation</a>: another hardware-meets-AI company raising big this week.</li>
+      <li><a href="kara-raises-seed-round-lab-grown-diamond-ai-chip-cooling">Kara raises $8.2m to cool AI chips with lab-grown diamond</a>: deep tech at the seed stage.</li>
+      <li><a href="../guides/how-to-fund-a-startup-uk">How to fund a startup in the UK</a>: the options before venture capital.</li>
       <li><a href="../newsletter/">The Fan Line newsletter</a>: our Friday round-up of the stories shaping founders, players and fans.</li>
     </ul>
 
@@ -256,7 +281,7 @@ gtag('config', 'G-BXKBD9HYJM');
     <p>The stories shaping players, fans and the communities around them, rounded up every Friday.</p>
     <div class="hero-actions">
       <a class="btn flame" href="../newsletter/">Read the newsletter</a>
-      <a class="btn light" href="../articles.html">More articles</a>
+      <a class="btn light" href="../articles">More articles</a>
     </div>
   </div>
 </section>
@@ -298,7 +323,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <footer class="site-footer">
   <div class="wrap">
     <div>
-      <a class="brand" href="../index.html">
+      <a class="brand" href="../">
         <img src="../logo-mark.png" alt="" width="44" height="44">
         <span>Just Start<small>PODCAST</small></span>
       </a>
@@ -311,21 +336,21 @@ gtag('config', 'G-BXKBD9HYJM');
         <li><a href="../for/">Who it's for</a></li>
         <li><a href="../guides/">All founder guides</a></li>
         <li><a href="../toolkit/">Free tools</a></li>
-        <li><a href="../ask.html">Ask Tim</a></li>
-        <li><a href="../stories.html">Founder stories</a></li>
+        <li><a href="../ask">Ask Tim</a></li>
+        <li><a href="../stories">Founder stories</a></li>
       </ul>
     </div>
     <div>
       <h4>Explore</h4>
       <ul>
-        <li><a href="../episode-guide.html">Episodes</a></li>
-        <li><a href="../articles.html">Articles</a></li>
+        <li><a href="../episode-guide">Episodes</a></li>
+        <li><a href="../articles">Articles</a></li>
         <li><a href="../guests/">Guests</a></li>
         <li><a href="../newsletter/">The Fan Line newsletter</a></li>
-        <li><a href="../about.html">About Tim and Eleanor</a></li>
-        <li><a href="../partners.html">Our partners</a></li>
-        <li><a href="../partner.html">Partner with us</a></li>
-        <li><a href="../editorial-standards.html">Editorial standards</a></li>
+        <li><a href="../about">About Tim and Eleanor</a></li>
+        <li><a href="../partners">Our partners</a></li>
+        <li><a href="../partner">Partner with us</a></li>
+        <li><a href="../editorial-standards">Editorial standards</a></li>
       </ul>
     </div>
     <div>
@@ -346,8 +371,8 @@ gtag('config', 'G-BXKBD9HYJM');
       </ul>
     </div>
     <div class="legal">
-      <span>© Tim Chase and Eleanor Hall · Just Start Podcast · <a href="../privacy.html">Privacy</a></span>
-      <span>Proudly partnered by <a href="../partners.html">Alloy Collectors</a></span>
+      <span>© Tim Chase and Eleanor Hall · Just Start Podcast · <a href="../privacy">Privacy</a></span>
+      <span>Proudly partnered by <a href="../partners">Alloy Collectors</a></span>
     </div>
   </div>
 </footer>
@@ -361,7 +386,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <!-- /SITE:FOOTER -->
 <!-- SITE:CONSENT -->
 <div class="consent" id="consent" hidden>
-  <p>We use analytics cookies to see which articles and episodes people read, so we can make more of what you like. <a href="../privacy.html">Privacy</a></p>
+  <p>We use analytics cookies to see which articles and episodes people read, so we can make more of what you like. <a href="../privacy">Privacy</a></p>
   <div><button type="button" class="btn cream" data-c="yes">Accept</button><button type="button" class="btn ghost" data-c="no">Decline</button></div>
 </div>
 <script>

@@ -8,6 +8,7 @@
 - Adds share buttons (partials/share.html) to article pages at <!-- SITE:SHARE --> markers
 - Makes guest pages (guests/) and the two-way "More from" links at the end of each article (tools/build_guests.py)
 - Adds the clip video, stills and video structured data to articles (tools/build_media.py)
+- Tidies internal links and long titles (tools/seo_finish.py)
 - Rebuilds sitemap.xml (lastmod = article date) and news-sitemap.xml (Google News, last 2 days)
 
 articles.json entries need: date, slug, title, guest, category (Football, Founders,
@@ -120,6 +121,7 @@ def main():
     spec6 = importlib.util.spec_from_file_location("ba", "tools/build_audiences.py"); ba = importlib.util.module_from_spec(spec6); spec6.loader.exec_module(ba)
     start_files += ba.build(bs, arts, card)
     tool_files = ["toolkit/" + f for f in sorted(os.listdir("toolkit")) if f.endswith(".html")] if os.path.isdir("toolkit") else []
+    spec7 = importlib.util.spec_from_file_location("sf", "tools/seo_finish.py"); sf = importlib.util.module_from_spec(spec7); spec7.loader.exec_module(sf)
     by_slug = {a["slug"]: a for a in arts}
     files = [p for p in PAGES if os.path.exists(p)] + ["episodes/" + f for f in sorted(os.listdir("episodes")) if f.endswith(".html")] \
         + ["news/" + f for f in sorted(os.listdir("news")) if f.endswith(".html")] \
@@ -155,7 +157,7 @@ def main():
             s = between(s, "STATS:REACH", cells)
             s = between(s, "STATS:NOTE", note)
             if p != "index.html": s = between(s, "STATS:PLATFORMS", platforms_html())
-        write(p, s)
+        write(p, sf.apply(p, s))
     today = datetime.date.today().isoformat()
     urls = [BASE + "/"] + [f"{BASE}/{p[:-5]}" for p in PAGES[1:-1] if os.path.exists(p)] + [f"{BASE}/{a.get('section','episodes')}/{a['slug']}" for a in arts] \
         + [f"{BASE}/{f[:-5].replace('/index', '/')}" for f in guest_files] + [f"{BASE}/newsletter/"] + [f"{BASE}/newsletter/{i['date']}" for i in issues] \

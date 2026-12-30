@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How to apply for a Start Up Loan in the UK, step by step | Just Start</title>
+<title>How to apply for a Start Up Loan in the UK, step by step</title>
 <meta name="description" content="How to apply for a UK Start Up Loan: who is eligible, the £500 to £25,000 terms at 7.5%, the documents you need and what happens after you apply.">
 <meta name="keywords" content="Start Up Loan, how to apply for a Start Up Loan, Start Up Loans eligibility, British Business Bank, startup loan UK, personal survival budget">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -147,6 +147,31 @@ gtag('js', new Date());
 gtag('config', 'G-BXKBD9HYJM');
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BXKBD9HYJM"></script>
+
+<script>
+/* Named results in Google Analytics (see TRACKING.md). Nothing typed into a form is ever sent. */
+(function () {
+  var send = function (name, data) { data.page = location.pathname; gtag('event', name, data); };
+  document.addEventListener('submit', function (e) {
+    var name = e.target.getAttribute && e.target.getAttribute('name');
+    var ev = { newsletter: 'newsletter_signup', ask: 'ask_tim_question', partner: 'partner_enquiry' }[name];
+    if (ev) send(ev, { form: name });
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href], [data-net], [data-copy], [data-native]');
+    if (!a) return;
+    if (a.closest('[data-share]')) {
+      send('share_article', { method: a.getAttribute('data-net') || (a.hasAttribute('data-copy') ? 'copy_link' : 'phone_share') });
+      return;
+    }
+    var h = a.href || '';
+    var listen = /open\.spotify\.com/.test(h) ? 'spotify' : /youtube\.com|youtu\.be/.test(h) ? 'youtube' : /audible\./.test(h) ? 'audible' : /podcasts\.apple\.com/.test(h) ? 'apple' : '';
+    var social = /tiktok\.com/.test(h) ? 'tiktok' : /instagram\.com/.test(h) ? 'instagram' : /linkedin\.com/.test(h) ? 'linkedin' : '';
+    if (listen) send('listen_click', { platform: listen });
+    else if (social) send('social_click', { platform: social });
+  });
+})();
+</script>
 <!-- /SITE:ANALYTICS -->
 </head>
 <body class="read">
@@ -154,7 +179,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="../index.html">
+    <a class="brand" href="../">
       <img src="../logo-mark.png" alt="Just Start Podcast logo" width="44" height="44">
       <span>Just Start<small>PODCAST</small></span>
     </a>
@@ -162,11 +187,11 @@ gtag('config', 'G-BXKBD9HYJM');
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <a href="../start/" aria-current="page">Start here</a>
       <a href="../toolkit/">Free tools</a>
-      <a href="../ask.html">Ask Tim</a>
-      <a href="../stories.html">Founder stories</a>
-      <a href="../episode-guide.html">Podcast</a>
-      <a href="../partner.html">Partner with us</a>
-      <a class="btn flame" href="../index.html#listen">Listen</a>
+      <a href="../ask">Ask Tim</a>
+      <a href="../stories">Founder stories</a>
+      <a href="../episode-guide">Podcast</a>
+      <a href="../partner">Partner with us</a>
+      <a class="btn flame" href="../#listen">Listen</a>
     </nav>
   </div>
 </header>
@@ -174,12 +199,12 @@ gtag('config', 'G-BXKBD9HYJM');
 
 <section class="story-hero">
   <div class="story-hero-inner">
-    <div class="crumbs"><a href="../index.html">Just Start</a><span>/</span><a href="../start/">Start here</a><span>/</span><a href="../start/funding.html">Stage 5: Fund it</a></div>
+    <div class="crumbs"><a href="../">Just Start</a><span>/</span><a href="../start/">Start here</a><span>/</span><a href="../start/funding">Stage 5: Fund it</a></div>
     <h1>How to apply for a Start Up Loan in the UK, step by step</h1>
     <p class="dek">Government-backed Start Up Loans are built for new businesses. Here&#x27;s who can apply, what you need to prepare, and how the process works from first form to signed agreement.</p>
     <div class="byline">
       <img src="../logo.jpg" alt="" width="40" height="40">
-      <span>By <a href="../editorial-standards.html" style="color:inherit"><strong>the Just Start team</strong></a></span>
+      <span>By <a href="../editorial-standards" style="color:inherit"><strong>the Just Start team</strong></a></span>
       <time class="dot" datetime="2026-12-18">18 December 2026</time>
       <span class="dot">7 min read</span>
     </div>
@@ -216,7 +241,7 @@ gtag('config', 'G-BXKBD9HYJM');
 
     <p class="disclaimer">This guide is general information for people starting a business in the UK, checked against GOV.UK and the British Business Bank on 18 December 2026. It isn't financial or legal advice, and it isn't a recommendation to borrow. Loan terms can change, so check the official pages before you apply.</p>
 
-    <p>Start Up Loans are one of the few kinds of finance designed for people who haven't started yet, or who have only just started. They're run by the British Business Bank, a government-owned bank, through the Start-Up Loans Company. Our <a href="how-to-fund-a-startup-uk.html">guide to funding a startup in the UK</a> covers where they fit alongside savings, grants and investors. This guide is about the application itself: who can apply, what you need to prepare, and what happens after you press submit.</p>
+    <p>Start Up Loans are one of the few kinds of finance designed for people who haven't started yet, or who have only just started. They're run by the British Business Bank, a government-owned bank, through the Start-Up Loans Company. Our <a href="how-to-fund-a-startup-uk">guide to funding a startup in the UK</a> covers where they fit alongside savings, grants and investors. This guide is about the application itself: who can apply, what you need to prepare, and what happens after you press submit.</p>
 
     <h2>What you get</h2>
     <table>
@@ -243,13 +268,13 @@ gtag('config', 'G-BXKBD9HYJM');
       <li>pass a personal credit check and show you can afford the repayments</li>
     </ul>
     <p>Some business types and uses are excluded. Examples on the official pages include gambling, property investment, banking and money transfer, weapons and pornography. You also can't use the money to repay debts, to pay for training or education, or for investments that aren't part of your business. Franchises can apply. Getting Universal Credit doesn't make you ineligible on its own.</p>
-    <p>You don't need to have set up a limited company first: sole traders, partnerships and companies can all apply. If you haven't picked a structure yet, our guide to choosing between a <a href="sole-trader-or-limited-company-uk.html">sole trader and a limited company</a> will help.</p>
+    <p>You don't need to have set up a limited company first: sole traders, partnerships and companies can all apply. If you haven't picked a structure yet, our guide to choosing between a <a href="sole-trader-or-limited-company-uk">sole trader and a limited company</a> will help.</p>
 
     <h2>What to prepare before you start</h2>
     <p>The application asks for three documents that do most of the persuading. The Start Up Loans website has free templates for each.</p>
     <ul>
-      <li><strong>A business plan.</strong> What you sell, who buys it, who you're up against, how you'll reach customers and how the business will run day to day. If you've never written one, start with our free <a href="../toolkit/one-page-plan.html">one-page business plan</a> and expand it into the template.</li>
-      <li><strong>A 12-month cash flow forecast.</strong> Month by month, the money you expect to come in and go out, including the loan repayments. Be honest about how long sales take to arrive. Our <a href="../toolkit/break-even.html">pricing and break-even calculator</a> is a good way to sense-check the numbers.</li>
+      <li><strong>A business plan.</strong> What you sell, who buys it, who you're up against, how you'll reach customers and how the business will run day to day. If you've never written one, start with our free <a href="../toolkit/one-page-plan">one-page business plan</a> and expand it into the template.</li>
+      <li><strong>A 12-month cash flow forecast.</strong> Month by month, the money you expect to come in and go out, including the loan repayments. Be honest about how long sales take to arrive. Our <a href="../toolkit/break-even">pricing and break-even calculator</a> is a good way to sense-check the numbers.</li>
       <li><strong>A personal survival budget.</strong> What you need to live on each month, and where that money will come from while the business gets going. It's there to show you can keep up repayments without the loan squeezing your household.</li>
     </ul>
     <p>You'll also need three months of personal bank statements that match what you've put in your budget, plus proof of your identity, your address and your right to work. Expect to be asked about other funding you've applied for or received, and about any debts you already have.</p>
@@ -272,13 +297,13 @@ gtag('config', 'G-BXKBD9HYJM');
     <p>Only you can answer that, but the official pages are clear on one point: this is a personal loan, and you're liable to repay it even if your business plans change. Missed repayments can lead to charges, referral to debt collectors or a county court judgment. Before applying, it's worth asking yourself:</p>
     <ul>
       <li>Could I keep up the repayments from my survival budget if sales came in slower than forecast?</li>
-      <li>Have I tested that people will actually pay, so the money goes on growth rather than guesswork? (Our guide on <a href="test-business-idea-before-spending-money.html">testing an idea before spending money</a> covers this.)</li>
+      <li>Have I tested that people will actually pay, so the money goes on growth rather than guesswork? (Our guide on <a href="test-business-idea-before-spending-money">testing an idea before spending money</a> covers this.)</li>
       <li>Do I need the full amount, or would a smaller loan, or no loan, get me to the next milestone?</li>
     </ul>
-    <p>On Just Start, Ryan Sparrowhawk, founder of LevelledUp, described planning his move with a safety net rather than jumping ship: “How can I give myself six or 12 months to be able to go and do this full time, and not worry about it if it all goes wrong?” A personal survival budget is the same question written down. <a href="../episodes/ryan-sparrowhawk-cancer-scare-start-business.html">Read Ryan's story</a>.</p>
+    <p>On Just Start, Ryan Sparrowhawk, founder of LevelledUp, described planning his move with a safety net rather than jumping ship: “How can I give myself six or 12 months to be able to go and do this full time, and not worry about it if it all goes wrong?” A personal survival budget is the same question written down. <a href="../episodes/ryan-sparrowhawk-cancer-scare-start-business">Read Ryan's story</a>.</p>
 
     <h2>What to do next</h2>
-    <p>Draft your plan with the <a href="../toolkit/one-page-plan.html">one-page business plan</a>, test your numbers in the <a href="../toolkit/break-even.html">break-even calculator</a>, then read the eligibility and template pages on the Start Up Loans website before you register. For the other ways to fund a business, see <a href="../start/funding.html">Stage 5: Fund it</a>.</p>
+    <p>Draft your plan with the <a href="../toolkit/one-page-plan">one-page business plan</a>, test your numbers in the <a href="../toolkit/break-even">break-even calculator</a>, then read the eligibility and template pages on the Start Up Loans website before you register. For the other ways to fund a business, see <a href="../start/funding">Stage 5: Fund it</a>.</p>
 
     <h2>Frequently asked questions</h2>
     <div class="faq">
@@ -333,25 +358,25 @@ gtag('config', 'G-BXKBD9HYJM');
     <h2>Got a question this guide didn't answer?</h2>
     <p>Send it to Tim. The best questions get answered in a new guide or on the Just Start Podcast, without your name unless you want it.</p>
     <div class="hero-actions">
-      <a class="btn flame" href="../ask.html">Ask Tim</a>
+      <a class="btn flame" href="../ask">Ask Tim</a>
       <a class="btn light" href="../start/">See all six stages</a>
     </div>
   </div>
 <!-- GUIDE:NEXT -->
   <div class="related">
     <h2>Free tools</h2>
-    <a href="../toolkit/one-page-plan.html"><span>Free tool</span><strong>One-page business plan: fill in a plan that fits on one page. Save it, print it or share it.</strong></a>
-    <a href="../toolkit/break-even.html"><span>Free tool</span><strong>Pricing and break-even calculator: work out what to charge and how many sales you need to cover your costs.</strong></a>
+    <a href="../toolkit/one-page-plan"><span>Free tool</span><strong>One-page business plan: fill in a plan that fits on one page. Save it, print it or share it.</strong></a>
+    <a href="../toolkit/break-even"><span>Free tool</span><strong>Pricing and break-even calculator: work out what to charge and how many sales you need to cover your costs.</strong></a>
     <h2>From the podcast</h2>
-    <a href="../episodes/ryan-sparrowhawk-cancer-scare-start-business.html"><span>Founder story · Ryan Sparrowhawk</span><strong>Ryan Sparrowhawk: “If I don&#x27;t change anything now, I never will”</strong></a>
+    <a href="../episodes/ryan-sparrowhawk-cancer-scare-start-business"><span>Founder story · Ryan Sparrowhawk</span><strong>Ryan Sparrowhawk: “If I don&#x27;t change anything now, I never will”</strong></a>
     <h2>More on fund it</h2>
-    <a href="how-to-pitch-to-angel-investors.html"><span>Guide · Fund it</span><strong>How to pitch to angel investors: a guide for UK founders</strong></a>
-    <a href="seis-advance-assurance-explained.html"><span>Guide · Fund it</span><strong>SEIS advance assurance explained: what it is and how to apply</strong></a>
-    <a href="how-to-fund-a-startup-uk.html"><span>Guide · Fund it</span><strong>How to fund a startup in the UK: every option explained</strong></a>
+    <a href="how-to-pitch-to-angel-investors"><span>Guide · Fund it</span><strong>How to pitch to angel investors: a guide for UK founders</strong></a>
+    <a href="seis-advance-assurance-explained"><span>Guide · Fund it</span><strong>SEIS advance assurance explained: what it is and how to apply</strong></a>
+    <a href="how-to-fund-a-startup-uk"><span>Guide · Fund it</span><strong>How to fund a startup in the UK: every option explained</strong></a>
     <h2>Where next</h2>
-    <a href="../start/funding.html"><span>Stage 5 of 6</span><strong>Everything for “Fund it”</strong></a>
-    <a href="../start/grow.html"><span>Next stage</span><strong>Stage 6: Grow it</strong></a>
-    <a href="../ask.html"><span>Ask Tim</span><strong>Still stuck? Send Tim your question</strong></a>
+    <a href="../start/funding"><span>Stage 5 of 6</span><strong>Everything for “Fund it”</strong></a>
+    <a href="../start/grow"><span>Next stage</span><strong>Stage 6: Grow it</strong></a>
+    <a href="../ask"><span>Ask Tim</span><strong>Still stuck? Send Tim your question</strong></a>
   </div>
 <!-- /GUIDE:NEXT -->
 </section>
@@ -393,7 +418,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <footer class="site-footer">
   <div class="wrap">
     <div>
-      <a class="brand" href="../index.html">
+      <a class="brand" href="../">
         <img src="../logo-mark.png" alt="" width="44" height="44">
         <span>Just Start<small>PODCAST</small></span>
       </a>
@@ -406,21 +431,21 @@ gtag('config', 'G-BXKBD9HYJM');
         <li><a href="../for/">Who it's for</a></li>
         <li><a href="../guides/">All founder guides</a></li>
         <li><a href="../toolkit/">Free tools</a></li>
-        <li><a href="../ask.html">Ask Tim</a></li>
-        <li><a href="../stories.html">Founder stories</a></li>
+        <li><a href="../ask">Ask Tim</a></li>
+        <li><a href="../stories">Founder stories</a></li>
       </ul>
     </div>
     <div>
       <h4>Explore</h4>
       <ul>
-        <li><a href="../episode-guide.html">Episodes</a></li>
-        <li><a href="../articles.html">Articles</a></li>
+        <li><a href="../episode-guide">Episodes</a></li>
+        <li><a href="../articles">Articles</a></li>
         <li><a href="../guests/">Guests</a></li>
         <li><a href="../newsletter/">The Fan Line newsletter</a></li>
-        <li><a href="../about.html">About Tim and Eleanor</a></li>
-        <li><a href="../partners.html">Our partners</a></li>
-        <li><a href="../partner.html">Partner with us</a></li>
-        <li><a href="../editorial-standards.html">Editorial standards</a></li>
+        <li><a href="../about">About Tim and Eleanor</a></li>
+        <li><a href="../partners">Our partners</a></li>
+        <li><a href="../partner">Partner with us</a></li>
+        <li><a href="../editorial-standards">Editorial standards</a></li>
       </ul>
     </div>
     <div>
@@ -441,8 +466,8 @@ gtag('config', 'G-BXKBD9HYJM');
       </ul>
     </div>
     <div class="legal">
-      <span>© Tim Chase and Eleanor Hall · Just Start Podcast · <a href="../privacy.html">Privacy</a></span>
-      <span>Proudly partnered by <a href="../partners.html">Alloy Collectors</a></span>
+      <span>© Tim Chase and Eleanor Hall · Just Start Podcast · <a href="../privacy">Privacy</a></span>
+      <span>Proudly partnered by <a href="../partners">Alloy Collectors</a></span>
     </div>
   </div>
 </footer>
@@ -456,7 +481,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <!-- /SITE:FOOTER -->
 <!-- SITE:CONSENT -->
 <div class="consent" id="consent" hidden>
-  <p>We use analytics cookies to see which articles and episodes people read, so we can make more of what you like. <a href="../privacy.html">Privacy</a></p>
+  <p>We use analytics cookies to see which articles and episodes people read, so we can make more of what you like. <a href="../privacy">Privacy</a></p>
   <div><button type="button" class="btn cream" data-c="yes">Accept</button><button type="button" class="btn ghost" data-c="no">Decline</button></div>
 </div>
 <script>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hiring your first employee in the UK: costs and legal steps (2026/27) | Just Start</title>
+<title>Hiring your first employee in the UK: costs and steps 2026</title>
 <meta name="description" content="What it really costs to hire your first employee in the UK in 2026/27 (National Living Wage £12.71, employer NI 15%, pension) and the legal steps: PAYE, insurance, contracts and auto-enrolment.">
 <meta name="keywords" content="hiring first employee UK, cost of employing someone UK 2026, employer national insurance, National Living Wage 2026, auto enrolment, register as employer">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -149,6 +149,31 @@ gtag('js', new Date());
 gtag('config', 'G-BXKBD9HYJM');
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BXKBD9HYJM"></script>
+
+<script>
+/* Named results in Google Analytics (see TRACKING.md). Nothing typed into a form is ever sent. */
+(function () {
+  var send = function (name, data) { data.page = location.pathname; gtag('event', name, data); };
+  document.addEventListener('submit', function (e) {
+    var name = e.target.getAttribute && e.target.getAttribute('name');
+    var ev = { newsletter: 'newsletter_signup', ask: 'ask_tim_question', partner: 'partner_enquiry' }[name];
+    if (ev) send(ev, { form: name });
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href], [data-net], [data-copy], [data-native]');
+    if (!a) return;
+    if (a.closest('[data-share]')) {
+      send('share_article', { method: a.getAttribute('data-net') || (a.hasAttribute('data-copy') ? 'copy_link' : 'phone_share') });
+      return;
+    }
+    var h = a.href || '';
+    var listen = /open\.spotify\.com/.test(h) ? 'spotify' : /youtube\.com|youtu\.be/.test(h) ? 'youtube' : /audible\./.test(h) ? 'audible' : /podcasts\.apple\.com/.test(h) ? 'apple' : '';
+    var social = /tiktok\.com/.test(h) ? 'tiktok' : /instagram\.com/.test(h) ? 'instagram' : /linkedin\.com/.test(h) ? 'linkedin' : '';
+    if (listen) send('listen_click', { platform: listen });
+    else if (social) send('social_click', { platform: social });
+  });
+})();
+</script>
 <!-- /SITE:ANALYTICS -->
 </head>
 <body class="read">
@@ -156,7 +181,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="../index.html">
+    <a class="brand" href="../">
       <img src="../logo-mark.png" alt="Just Start Podcast logo" width="44" height="44">
       <span>Just Start<small>PODCAST</small></span>
     </a>
@@ -164,11 +189,11 @@ gtag('config', 'G-BXKBD9HYJM');
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <a href="../start/" aria-current="page">Start here</a>
       <a href="../toolkit/">Free tools</a>
-      <a href="../ask.html">Ask Tim</a>
-      <a href="../stories.html">Founder stories</a>
-      <a href="../episode-guide.html">Podcast</a>
-      <a href="../partner.html">Partner with us</a>
-      <a class="btn flame" href="../index.html#listen">Listen</a>
+      <a href="../ask">Ask Tim</a>
+      <a href="../stories">Founder stories</a>
+      <a href="../episode-guide">Podcast</a>
+      <a href="../partner">Partner with us</a>
+      <a class="btn flame" href="../#listen">Listen</a>
     </nav>
   </div>
 </header>
@@ -176,12 +201,12 @@ gtag('config', 'G-BXKBD9HYJM');
 
 <section class="story-hero">
   <div class="story-hero-inner">
-    <div class="crumbs"><a href="../index.html">Just Start</a><span>/</span><a href="../start/">Start here</a><span>/</span><a href="../start/grow.html">Stage 6: Grow it</a></div>
+    <div class="crumbs"><a href="../">Just Start</a><span>/</span><a href="../start/">Start here</a><span>/</span><a href="../start/grow">Stage 6: Grow it</a></div>
     <h1>Hiring your first employee in the UK: what it costs and what you must do</h1>
     <p class="dek">Your first hire is a turning point: more capacity, and more responsibility. Here&#x27;s what an employee really costs in 2026/27, the legal steps you have to take, and how to get the hire itself right.</p>
     <div class="byline">
       <img src="../logo.jpg" alt="" width="40" height="40">
-      <span>By <a href="../editorial-standards.html" style="color:inherit"><strong>the Just Start team</strong></a></span>
+      <span>By <a href="../editorial-standards" style="color:inherit"><strong>the Just Start team</strong></a></span>
       <time class="dot" datetime="2026-12-13">13 December 2026</time>
       <span class="dot">9 min read</span>
     </div>
@@ -231,7 +256,7 @@ gtag('config', 'G-BXKBD9HYJM');
       <li><strong>Pension:</strong> at least 3% of qualifying earnings from you, as part of an 8% minimum total contribution for staff you auto-enrol.</li>
       <li><strong>Everything else:</strong> holiday cover, sick pay, equipment, software, insurance, payroll costs and your time spent training them.</li>
     </ul>
-    <p>A quick example: on a £25,000 salary, employer National Insurance is 15% of £20,000, which is £3,000 a year, before any Employment Allowance. Add pension and overheads, and a rough rule of thumb is that an employee costs noticeably more than their salary. Run your own numbers before you commit, and check how many extra sales you'd need to cover the cost with our <a href="../toolkit/break-even.html">break-even calculator</a>.</p>
+    <p>A quick example: on a £25,000 salary, employer National Insurance is 15% of £20,000, which is £3,000 a year, before any Employment Allowance. Add pension and overheads, and a rough rule of thumb is that an employee costs noticeably more than their salary. Run your own numbers before you commit, and check how many extra sales you'd need to cover the cost with our <a href="../toolkit/break-even">break-even calculator</a>.</p>
 
     <h2>Employment Allowance</h2>
     <p>Most small employers can claim Employment Allowance, which reduces their employer National Insurance bill by up to £10,500 a year. For a first hire, that can wipe out the National Insurance cost entirely. One catch for limited companies: you can't claim if the company has one director and that director is the only employee paid above the National Insurance threshold. Hiring your first non-director employee usually changes that.</p>
@@ -249,9 +274,9 @@ gtag('config', 'G-BXKBD9HYJM');
 
     <h2>Getting the hire itself right</h2>
     <p>The paperwork is the easy part. Choosing the right person is harder, and matters more when there are only two of you.</p>
-    <p><strong>Hire for attitude and honesty.</strong> Ryan Sparrowhawk was sacked from his first job within 24 hours after walking in “a little cocky”, and he's built his career on the lesson. He also believes good teams let people say when the boss has got it wrong, as long as it's done respectfully: you don't have to be a yes man. That's exactly the kind of person you want as your first hire. <a href="../episodes/ryan-sparrowhawk-favourite-failure-sacked.html">Read Ryan's story</a>.</p>
-    <p><strong>Be choosy.</strong> FIFA agent Samu Mura signs few players on purpose and watches every one himself before deciding. The stats matter, but so does his own judgement. Treat your first hire the same way: meet them more than once, give them a short paid task, and take references. <a href="../episodes/samu-mura-football-agent-signing-players.html">Read Samu's story</a>.</p>
-    <p><strong>Give them room to grow.</strong> When a teenage Jérémie Aliadière arrived at Arsenal, he expected Arsène Wenger to guide him. Wenger deliberately kept his distance so he'd adapt on his own, and Jérémie learned most by watching the senior players around him. You don't need to copy Wenger, but resist the urge to micro-manage. Show what good looks like, then let them get on with it. <a href="../episodes/jeremie-aliadiere-arsene-wenger.html">Read Jérémie's story</a>.</p>
+    <p><strong>Hire for attitude and honesty.</strong> Ryan Sparrowhawk was sacked from his first job within 24 hours after walking in “a little cocky”, and he's built his career on the lesson. He also believes good teams let people say when the boss has got it wrong, as long as it's done respectfully: you don't have to be a yes man. That's exactly the kind of person you want as your first hire. <a href="../episodes/ryan-sparrowhawk-favourite-failure-sacked">Read Ryan's story</a>.</p>
+    <p><strong>Be choosy.</strong> FIFA agent Samu Mura signs few players on purpose and watches every one himself before deciding. The stats matter, but so does his own judgement. Treat your first hire the same way: meet them more than once, give them a short paid task, and take references. <a href="../episodes/samu-mura-football-agent-signing-players">Read Samu's story</a>.</p>
+    <p><strong>Give them room to grow.</strong> When a teenage Jérémie Aliadière arrived at Arsenal, he expected Arsène Wenger to guide him. Wenger deliberately kept his distance so he'd adapt on his own, and Jérémie learned most by watching the senior players around him. You don't need to copy Wenger, but resist the urge to micro-manage. Show what good looks like, then let them get on with it. <a href="../episodes/jeremie-aliadiere-arsene-wenger">Read Jérémie's story</a>.</p>
 
     <h2>Frequently asked questions</h2>
     <div class="faq">
@@ -309,24 +334,24 @@ gtag('config', 'G-BXKBD9HYJM');
     <h2>Got a question this guide didn't answer?</h2>
     <p>Send it to Tim. The best questions get answered in a new guide or on the Just Start Podcast, without your name unless you want it.</p>
     <div class="hero-actions">
-      <a class="btn flame" href="../ask.html">Ask Tim</a>
+      <a class="btn flame" href="../ask">Ask Tim</a>
       <a class="btn light" href="../start/">See all six stages</a>
     </div>
   </div>
 <!-- GUIDE:NEXT -->
   <div class="related">
     <h2>Free tools</h2>
-    <a href="../toolkit/break-even.html"><span>Free tool</span><strong>Pricing and break-even calculator: work out what to charge and how many sales you need to cover your costs.</strong></a>
+    <a href="../toolkit/break-even"><span>Free tool</span><strong>Pricing and break-even calculator: work out what to charge and how many sales you need to cover your costs.</strong></a>
     <h2>From the podcast</h2>
-    <a href="../episodes/ryan-sparrowhawk-favourite-failure-sacked.html"><span>Founder story · Ryan Sparrowhawk</span><strong>Ryan Sparrowhawk: “The world doesn&#x27;t owe you a favour”</strong></a>
-    <a href="../episodes/jeremie-aliadiere-arsene-wenger.html"><span>Founder story · Jérémie Aliadière</span><strong>Jérémie Aliadière: “He needed me to become English”</strong></a>
-    <a href="../episodes/samu-mura-football-agent-signing-players.html"><span>Founder story · Samu Mura</span><strong>Samu Mura: “I just want to represent the ones I really believe in”</strong></a>
+    <a href="../episodes/ryan-sparrowhawk-favourite-failure-sacked"><span>Founder story · Ryan Sparrowhawk</span><strong>Ryan Sparrowhawk: “The world doesn&#x27;t owe you a favour”</strong></a>
+    <a href="../episodes/jeremie-aliadiere-arsene-wenger"><span>Founder story · Jérémie Aliadière</span><strong>Jérémie Aliadière: “He needed me to become English”</strong></a>
+    <a href="../episodes/samu-mura-football-agent-signing-players"><span>Founder story · Samu Mura</span><strong>Samu Mura: “I just want to represent the ones I really believe in”</strong></a>
     <h2>More on grow it</h2>
-    <a href="freelancer-or-employee-ir35.html"><span>Guide · Grow it</span><strong>Freelancer or employee? Employment status and IR35 explained</strong></a>
-    <a href="how-to-raise-your-prices.html"><span>Guide · Grow it</span><strong>How to raise your prices without losing customers</strong></a>
+    <a href="freelancer-or-employee-ir35"><span>Guide · Grow it</span><strong>Freelancer or employee? Employment status and IR35 explained</strong></a>
+    <a href="how-to-raise-your-prices"><span>Guide · Grow it</span><strong>How to raise your prices without losing customers</strong></a>
     <h2>Where next</h2>
-    <a href="../start/grow.html"><span>Stage 6 of 6</span><strong>Everything for “Grow it”</strong></a>
-    <a href="../ask.html"><span>Ask Tim</span><strong>Still stuck? Send Tim your question</strong></a>
+    <a href="../start/grow"><span>Stage 6 of 6</span><strong>Everything for “Grow it”</strong></a>
+    <a href="../ask"><span>Ask Tim</span><strong>Still stuck? Send Tim your question</strong></a>
   </div>
 <!-- /GUIDE:NEXT -->
 </section>
@@ -368,7 +393,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <footer class="site-footer">
   <div class="wrap">
     <div>
-      <a class="brand" href="../index.html">
+      <a class="brand" href="../">
         <img src="../logo-mark.png" alt="" width="44" height="44">
         <span>Just Start<small>PODCAST</small></span>
       </a>
@@ -381,21 +406,21 @@ gtag('config', 'G-BXKBD9HYJM');
         <li><a href="../for/">Who it's for</a></li>
         <li><a href="../guides/">All founder guides</a></li>
         <li><a href="../toolkit/">Free tools</a></li>
-        <li><a href="../ask.html">Ask Tim</a></li>
-        <li><a href="../stories.html">Founder stories</a></li>
+        <li><a href="../ask">Ask Tim</a></li>
+        <li><a href="../stories">Founder stories</a></li>
       </ul>
     </div>
     <div>
       <h4>Explore</h4>
       <ul>
-        <li><a href="../episode-guide.html">Episodes</a></li>
-        <li><a href="../articles.html">Articles</a></li>
+        <li><a href="../episode-guide">Episodes</a></li>
+        <li><a href="../articles">Articles</a></li>
         <li><a href="../guests/">Guests</a></li>
         <li><a href="../newsletter/">The Fan Line newsletter</a></li>
-        <li><a href="../about.html">About Tim and Eleanor</a></li>
-        <li><a href="../partners.html">Our partners</a></li>
-        <li><a href="../partner.html">Partner with us</a></li>
-        <li><a href="../editorial-standards.html">Editorial standards</a></li>
+        <li><a href="../about">About Tim and Eleanor</a></li>
+        <li><a href="../partners">Our partners</a></li>
+        <li><a href="../partner">Partner with us</a></li>
+        <li><a href="../editorial-standards">Editorial standards</a></li>
       </ul>
     </div>
     <div>
@@ -416,8 +441,8 @@ gtag('config', 'G-BXKBD9HYJM');
       </ul>
     </div>
     <div class="legal">
-      <span>© Tim Chase and Eleanor Hall · Just Start Podcast · <a href="../privacy.html">Privacy</a></span>
-      <span>Proudly partnered by <a href="../partners.html">Alloy Collectors</a></span>
+      <span>© Tim Chase and Eleanor Hall · Just Start Podcast · <a href="../privacy">Privacy</a></span>
+      <span>Proudly partnered by <a href="../partners">Alloy Collectors</a></span>
     </div>
   </div>
 </footer>
@@ -431,7 +456,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <!-- /SITE:FOOTER -->
 <!-- SITE:CONSENT -->
 <div class="consent" id="consent" hidden>
-  <p>We use analytics cookies to see which articles and episodes people read, so we can make more of what you like. <a href="../privacy.html">Privacy</a></p>
+  <p>We use analytics cookies to see which articles and episodes people read, so we can make more of what you like. <a href="../privacy">Privacy</a></p>
   <div><button type="button" class="btn cream" data-c="yes">Accept</button><button type="button" class="btn ghost" data-c="no">Decline</button></div>
 </div>
 <script>

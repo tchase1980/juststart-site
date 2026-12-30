@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Samu Mura on why footballers don&#x27;t just chase the money | Just Start Podcast</title>
+<title>Samu Mura on why footballers don't just chase the money</title>
 <meta name="description" content="FIFA agent Samu Mura on how much say an agent has over a transfer, why money is rarely the whole story, and what David Beckham&#x27;s MLS move teaches.">
 <meta name="keywords" content="Samu Mura, football agent influence, do footballers only care about money, how players choose a transfer, David Beckham MLS move, Inter Miami, FIFA agent, Just Start Podcast">
 <link rel="canonical" href="https://juststartpodcast.com/episodes/samu-mura-agent-influence-money-transfers">
@@ -120,6 +120,31 @@ gtag('js', new Date());
 gtag('config', 'G-BXKBD9HYJM');
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BXKBD9HYJM"></script>
+
+<script>
+/* Named results in Google Analytics (see TRACKING.md). Nothing typed into a form is ever sent. */
+(function () {
+  var send = function (name, data) { data.page = location.pathname; gtag('event', name, data); };
+  document.addEventListener('submit', function (e) {
+    var name = e.target.getAttribute && e.target.getAttribute('name');
+    var ev = { newsletter: 'newsletter_signup', ask: 'ask_tim_question', partner: 'partner_enquiry' }[name];
+    if (ev) send(ev, { form: name });
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href], [data-net], [data-copy], [data-native]');
+    if (!a) return;
+    if (a.closest('[data-share]')) {
+      send('share_article', { method: a.getAttribute('data-net') || (a.hasAttribute('data-copy') ? 'copy_link' : 'phone_share') });
+      return;
+    }
+    var h = a.href || '';
+    var listen = /open\.spotify\.com/.test(h) ? 'spotify' : /youtube\.com|youtu\.be/.test(h) ? 'youtube' : /audible\./.test(h) ? 'audible' : /podcasts\.apple\.com/.test(h) ? 'apple' : '';
+    var social = /tiktok\.com/.test(h) ? 'tiktok' : /instagram\.com/.test(h) ? 'instagram' : /linkedin\.com/.test(h) ? 'linkedin' : '';
+    if (listen) send('listen_click', { platform: listen });
+    else if (social) send('social_click', { platform: social });
+  });
+})();
+</script>
 <!-- /SITE:ANALYTICS -->
 </head>
 <body class="read">
@@ -128,7 +153,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="../index.html">
+    <a class="brand" href="../">
       <img src="../logo-mark.png" alt="Just Start Podcast logo" width="44" height="44">
       <span>Just Start<small>PODCAST</small></span>
     </a>
@@ -136,11 +161,11 @@ gtag('config', 'G-BXKBD9HYJM');
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <a href="../start/">Start here</a>
       <a href="../toolkit/">Free tools</a>
-      <a href="../ask.html">Ask Tim</a>
-      <a href="../stories.html">Founder stories</a>
-      <a href="../episode-guide.html">Podcast</a>
-      <a href="../partner.html">Partner with us</a>
-      <a class="btn flame" href="../index.html#listen">Listen</a>
+      <a href="../ask">Ask Tim</a>
+      <a href="../stories">Founder stories</a>
+      <a href="../episode-guide">Podcast</a>
+      <a href="../partner">Partner with us</a>
+      <a class="btn flame" href="../#listen">Listen</a>
     </nav>
   </div>
 </header>
@@ -148,7 +173,7 @@ gtag('config', 'G-BXKBD9HYJM');
 
 <section class="story-hero">
   <div class="story-hero-inner">
-    <div class="crumbs"><a href="../index.html">Just Start</a><span>/</span><span>Football</span><span>/</span><span>Samu Mura</span></div>
+    <div class="crumbs"><a href="../">Just Start</a><span>/</span><span>Football</span><span>/</span><span>Samu Mura</span></div>
     <h1>Samu Mura: “No, it's not only money”</h1>
     <p class="dek">Fans tend to assume footballers go wherever the biggest pay packet is. FIFA agent Samu Mura says that is only part of it. He tells Tim Chase how much influence an agent really has, what players weigh up beyond the salary, and why David Beckham's move to America looks very different 20 years on.</p>
     <div class="byline">
@@ -197,7 +222,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <!-- /SITE:CLIP -->
 
     <h2>Who is Samu Mura?</h2>
-    <p>Samu Mura is a FIFA-licensed football agent at Entourage Sports in London. Raised in Sardinia, he played semi-professional football and spent years in business before moving into the agency world. He is known for keeping his list of players short, and has already explained <a href="samu-mura-football-agent-signing-players.html">why he only represents players he truly believes in</a>.</p>
+    <p>Samu Mura is a FIFA-licensed football agent at Entourage Sports in London. Raised in Sardinia, he played semi-professional football and spent years in business before moving into the agency world. He is known for keeping his list of players short, and has already explained <a href="samu-mura-football-agent-signing-players">why he only represents players he truly believes in</a>.</p>
     <p>Part way through their conversation, Tim Chase reached for a question he had written down at three in the morning. It is one most fans have wondered about: how much say does an agent actually have over where a player signs?</p>
 
     <h2>The player decides, but the agent has a voice</h2>
@@ -235,7 +260,7 @@ gtag('config', 'G-BXKBD9HYJM');
     <h2>The questions a salary figure doesn't answer</h2>
     <p>For Samu, this is where an experienced agent earns his place. Anyone can look at a number and decide on it. The harder part is raising the things a player in that moment might not be looking at.</p>
     <blockquote>“Have you considered the style of play, the manager? Will you still be called up for your national team based on that move?”<cite>Samu Mura</cite></blockquote>
-    <p>An agent who knows the game, has done it before and has good people around him can help a player think through all of those considerations, not just the headline wage. It is a quieter, less glamorous part of the job than the deadline-day drama, which Samu also lifted the lid on when he described <a href="samu-mura-how-football-transfers-work.html">how football transfers really get done</a>.</p>
+    <p>An agent who knows the game, has done it before and has good people around him can help a player think through all of those considerations, not just the headline wage. It is a quieter, less glamorous part of the job than the deadline-day drama, which Samu also lifted the lid on when he described <a href="samu-mura-how-football-transfers-work">how football transfers really get done</a>.</p>
 
     <h2>What it means beyond football</h2>
     <p>Samu's answer travels well outside the game. Most people, offered a slightly bigger salary, would weigh it against the job, the people, where they would live and where it might lead. Footballers are no different; the numbers are just bigger and the decisions more public.</p>
@@ -283,20 +308,20 @@ gtag('config', 'G-BXKBD9HYJM');
     <p>See Samu Mura explain to Tim Chase why David Beckham's move to America was about more than money in the original clip, and catch new clips from every Just Start episode on TikTok.</p>
     <div class="hero-actions">
       <a class="btn flame" href="https://www.tiktok.com/@foundermotivation/video/7720388481276562721">Watch on TikTok ↗</a>
-      <a class="btn light" href="../index.html#signup">Get new episodes by email</a>
+      <a class="btn light" href="../#signup">Get new episodes by email</a>
     </div>
   </div>
 <!-- SITE:RELATED -->
   <div class="related">
     <h2>More from Samu Mura</h2>
-    <a href="../episodes/samu-mura-game-time-lower-leagues-trials.html"><span>Football</span><strong>Samu Mura: “If you think you&#x27;re at that level, go to League Two and show it”</strong></a>
-    <a href="../episodes/samu-mura-football-agent-signing-players.html"><span>Football</span><strong>Samu Mura: “I just want to represent the ones I really believe in”</strong></a>
-    <a href="../episodes/samu-mura-youtube-social-media-football-agent.html"><span>Founders</span><strong>Samu Mura: “I literally got into the industry because of YouTube”</strong></a>
-    <a href="../episodes/samu-mura-skills-good-football-agent.html"><span>Football</span><strong>Samu Mura: “Even just an expression somebody has made can change a transfer”</strong></a>
-    <a href="../guests/samu-mura.html"><span>Guest page</span><strong>All 6 stories with Samu Mura, and the full episode</strong></a>
+    <a href="../episodes/samu-mura-game-time-lower-leagues-trials"><span>Football</span><strong>Samu Mura: “If you think you&#x27;re at that level, go to League Two and show it”</strong></a>
+    <a href="../episodes/samu-mura-football-agent-signing-players"><span>Football</span><strong>Samu Mura: “I just want to represent the ones I really believe in”</strong></a>
+    <a href="../episodes/samu-mura-youtube-social-media-football-agent"><span>Founders</span><strong>Samu Mura: “I literally got into the industry because of YouTube”</strong></a>
+    <a href="../episodes/samu-mura-skills-good-football-agent"><span>Football</span><strong>Samu Mura: “Even just an expression somebody has made can change a transfer”</strong></a>
+    <a href="../guests/samu-mura"><span>Guest page</span><strong>All 6 stories with Samu Mura, and the full episode</strong></a>
     <h2>More from Just Start</h2>
-    <a href="../episodes/jeremie-aliadiere-first-premier-league-start-anfield.html"><span>Football · Jérémie Aliadière</span><strong>Jérémie Aliadière: “I didn&#x27;t even feel joy. I just felt scared”</strong></a>
-    <a href="../episodes/ryan-sparrowhawk-striveaid-charity-match-gilberto-silva.html"><span>Founders · Ryan Sparrowhawk</span><strong>Ryan Sparrowhawk: “No one can ever take that away from you”</strong></a>
+    <a href="../episodes/jeremie-aliadiere-first-premier-league-start-anfield"><span>Football · Jérémie Aliadière</span><strong>Jérémie Aliadière: “I didn&#x27;t even feel joy. I just felt scared”</strong></a>
+    <a href="../episodes/ryan-sparrowhawk-striveaid-charity-match-gilberto-silva"><span>Founders · Ryan Sparrowhawk</span><strong>Ryan Sparrowhawk: “No one can ever take that away from you”</strong></a>
   </div>
 <!-- /SITE:RELATED -->
 </section>
@@ -338,7 +363,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <footer class="site-footer">
   <div class="wrap">
     <div>
-      <a class="brand" href="../index.html">
+      <a class="brand" href="../">
         <img src="../logo-mark.png" alt="" width="44" height="44">
         <span>Just Start<small>PODCAST</small></span>
       </a>
@@ -351,21 +376,21 @@ gtag('config', 'G-BXKBD9HYJM');
         <li><a href="../for/">Who it's for</a></li>
         <li><a href="../guides/">All founder guides</a></li>
         <li><a href="../toolkit/">Free tools</a></li>
-        <li><a href="../ask.html">Ask Tim</a></li>
-        <li><a href="../stories.html">Founder stories</a></li>
+        <li><a href="../ask">Ask Tim</a></li>
+        <li><a href="../stories">Founder stories</a></li>
       </ul>
     </div>
     <div>
       <h4>Explore</h4>
       <ul>
-        <li><a href="../episode-guide.html">Episodes</a></li>
-        <li><a href="../articles.html">Articles</a></li>
+        <li><a href="../episode-guide">Episodes</a></li>
+        <li><a href="../articles">Articles</a></li>
         <li><a href="../guests/">Guests</a></li>
         <li><a href="../newsletter/">The Fan Line newsletter</a></li>
-        <li><a href="../about.html">About Tim and Eleanor</a></li>
-        <li><a href="../partners.html">Our partners</a></li>
-        <li><a href="../partner.html">Partner with us</a></li>
-        <li><a href="../editorial-standards.html">Editorial standards</a></li>
+        <li><a href="../about">About Tim and Eleanor</a></li>
+        <li><a href="../partners">Our partners</a></li>
+        <li><a href="../partner">Partner with us</a></li>
+        <li><a href="../editorial-standards">Editorial standards</a></li>
       </ul>
     </div>
     <div>
@@ -386,8 +411,8 @@ gtag('config', 'G-BXKBD9HYJM');
       </ul>
     </div>
     <div class="legal">
-      <span>© Tim Chase and Eleanor Hall · Just Start Podcast · <a href="../privacy.html">Privacy</a></span>
-      <span>Proudly partnered by <a href="../partners.html">Alloy Collectors</a></span>
+      <span>© Tim Chase and Eleanor Hall · Just Start Podcast · <a href="../privacy">Privacy</a></span>
+      <span>Proudly partnered by <a href="../partners">Alloy Collectors</a></span>
     </div>
   </div>
 </footer>
@@ -401,7 +426,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <!-- /SITE:FOOTER -->
 <!-- SITE:CONSENT -->
 <div class="consent" id="consent" hidden>
-  <p>We use analytics cookies to see which articles and episodes people read, so we can make more of what you like. <a href="../privacy.html">Privacy</a></p>
+  <p>We use analytics cookies to see which articles and episodes people read, so we can make more of what you like. <a href="../privacy">Privacy</a></p>
   <div><button type="button" class="btn cream" data-c="yes">Accept</button><button type="button" class="btn ghost" data-c="no">Decline</button></div>
 </div>
 <script>

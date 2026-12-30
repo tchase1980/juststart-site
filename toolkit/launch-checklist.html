@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>UK business launch checklist: every set-up step in order | Just Start</title>
+<title>UK business launch checklist: every set-up step in order</title>
 <meta name="description" content="A free, interactive checklist for setting up a business in the UK: name, registration, tax, bank, insurance, data protection and launch, for sole traders and limited companies.">
 <link rel="canonical" href="https://juststartpodcast.com/toolkit/launch-checklist">
 <meta property="og:type" content="website">
@@ -51,6 +51,31 @@ gtag('js', new Date());
 gtag('config', 'G-BXKBD9HYJM');
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BXKBD9HYJM"></script>
+
+<script>
+/* Named results in Google Analytics (see TRACKING.md). Nothing typed into a form is ever sent. */
+(function () {
+  var send = function (name, data) { data.page = location.pathname; gtag('event', name, data); };
+  document.addEventListener('submit', function (e) {
+    var name = e.target.getAttribute && e.target.getAttribute('name');
+    var ev = { newsletter: 'newsletter_signup', ask: 'ask_tim_question', partner: 'partner_enquiry' }[name];
+    if (ev) send(ev, { form: name });
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href], [data-net], [data-copy], [data-native]');
+    if (!a) return;
+    if (a.closest('[data-share]')) {
+      send('share_article', { method: a.getAttribute('data-net') || (a.hasAttribute('data-copy') ? 'copy_link' : 'phone_share') });
+      return;
+    }
+    var h = a.href || '';
+    var listen = /open\.spotify\.com/.test(h) ? 'spotify' : /youtube\.com|youtu\.be/.test(h) ? 'youtube' : /audible\./.test(h) ? 'audible' : /podcasts\.apple\.com/.test(h) ? 'apple' : '';
+    var social = /tiktok\.com/.test(h) ? 'tiktok' : /instagram\.com/.test(h) ? 'instagram' : /linkedin\.com/.test(h) ? 'linkedin' : '';
+    if (listen) send('listen_click', { platform: listen });
+    else if (social) send('social_click', { platform: social });
+  });
+})();
+</script>
 <!-- /SITE:ANALYTICS -->
 </head>
 <body>
@@ -58,7 +83,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="../index.html">
+    <a class="brand" href="../">
       <img src="../logo-mark.png" alt="Just Start Podcast logo" width="44" height="44">
       <span>Just Start<small>PODCAST</small></span>
     </a>
@@ -66,11 +91,11 @@ gtag('config', 'G-BXKBD9HYJM');
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <a href="../start/">Start here</a>
       <a href="../toolkit/" aria-current="page">Free tools</a>
-      <a href="../ask.html">Ask Tim</a>
-      <a href="../stories.html">Founder stories</a>
-      <a href="../episode-guide.html">Podcast</a>
-      <a href="../partner.html">Partner with us</a>
-      <a class="btn flame" href="../index.html#listen">Listen</a>
+      <a href="../ask">Ask Tim</a>
+      <a href="../stories">Founder stories</a>
+      <a href="../episode-guide">Podcast</a>
+      <a href="../partner">Partner with us</a>
+      <a class="btn flame" href="../#listen">Listen</a>
     </nav>
   </div>
 </header>
@@ -83,7 +108,7 @@ gtag('config', 'G-BXKBD9HYJM');
       <span class="eyebrow">Free tool · Stage 3</span>
       <h1 class="h-xl">UK launch checklist</h1>
       <p class="lede">Every job for setting up a UK business, in order, with links to the official guidance. Tick them off as you go: your progress is saved in this browser.</p>
-      <p style="margin:0"><a class="btn light" href="index.html">← All free tools</a></p>
+      <p style="margin:0"><a class="btn light" href="./">← All free tools</a></p>
     </div>
   </div>
 </section>
@@ -97,7 +122,7 @@ gtag('config', 'G-BXKBD9HYJM');
     <div class="result" style="padding:18px" aria-live="polite"><p id="prog">0 of 0 done</p><div class="meter"><i id="bar"></i></div></div>
     <div class="check-group"><h3>Before you register</h3>
       <label class="check-item" data-who="both"><input type="checkbox" data-k="name"><span><b>Check your name is free</b><span>Search the Companies House register and the UK trade mark register, then grab the domain and social handles. <a href="https://find-and-update.company-information.service.gov.uk/" rel="noopener">GOV.UK guidance ↗</a></span></span></label>
-      <label class="check-item" data-who="both"><input type="checkbox" data-k="structure"><span><b>Choose sole trader or limited company</b><span>Read our guide if you&#x27;re not sure. You can switch later. <a href="../guides/sole-trader-or-limited-company-uk.html">Read the guide</a></span></span></label>
+      <label class="check-item" data-who="both"><input type="checkbox" data-k="structure"><span><b>Choose sole trader or limited company</b><span>Read our guide if you&#x27;re not sure. You can switch later. <a href="../guides/sole-trader-or-limited-company-uk">Read the guide</a></span></span></label>
       <label class="check-item" data-who="both"><input type="checkbox" data-k="gateway"><span><b>Set up a Government Gateway or GOV.UK One Login</b><span>You&#x27;ll need it for HMRC&#x27;s online services. <a href="https://www.gov.uk/log-in-register-hmrc-online-services" rel="noopener">GOV.UK guidance ↗</a></span></span></label>
     </div>
     <div class="check-group"><h3>Register</h3>
@@ -121,14 +146,14 @@ gtag('config', 'G-BXKBD9HYJM');
     </div>
     <div class="check-group"><h3>Launch</h3>
       <label class="check-item" data-who="both"><input type="checkbox" data-k="site"><span><b>Get a simple website or landing page</b><span>One page with what you do, the price and how to buy is enough to start.</span></span></label>
-      <label class="check-item" data-who="both"><input type="checkbox" data-k="plan"><span><b>Write your one-page plan</b><span>Problem, customer, price, costs, first ten customers, 90-day goals. <a href="one-page-plan.html">Open the tool</a></span></span></label>
-      <label class="check-item" data-who="both"><input type="checkbox" data-k="first10"><span><b>List your first ten customers and contact them</b><span>Personal messages, not a mass post. <a href="../guides/get-your-first-10-customers.html">Read the guide</a></span></span></label>
+      <label class="check-item" data-who="both"><input type="checkbox" data-k="plan"><span><b>Write your one-page plan</b><span>Problem, customer, price, costs, first ten customers, 90-day goals. <a href="one-page-plan">Open the tool</a></span></span></label>
+      <label class="check-item" data-who="both"><input type="checkbox" data-k="first10"><span><b>List your first ten customers and contact them</b><span>Personal messages, not a mass post. <a href="../guides/get-your-first-10-customers">Read the guide</a></span></span></label>
     </div>
     <p class="small-print">Checked against GOV.UK on 13 December 2026. General information, not legal or tax advice. Your ticks are saved in this browser only.</p>
   </div>
   <div class="related no-print" style="max-width:none">
     <h2 style="font-family:var(--display);text-transform:uppercase;letter-spacing:.1em;font-size:15px;margin:0;color:var(--muted)">Keep going</h2>
-    <a href="../guides/sole-trader-or-limited-company-uk.html"><span>Guide</span><strong>Sole trader or limited company? How to set up a business in the UK</strong></a><a href="../start/first-customers.html"><span>Stage 4</span><strong>Next: win your first customers</strong></a><a href="../ask.html"><span>Ask Tim</span><strong>Stuck on a step? Ask Tim</strong></a>
+    <a href="../guides/sole-trader-or-limited-company-uk"><span>Guide</span><strong>Sole trader or limited company? How to set up a business in the UK</strong></a><a href="../start/first-customers"><span>Stage 4</span><strong>Next: win your first customers</strong></a><a href="../ask"><span>Ask Tim</span><strong>Stuck on a step? Ask Tim</strong></a>
   </div>
 </div>
 <script>
@@ -158,7 +183,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <footer class="site-footer">
   <div class="wrap">
     <div>
-      <a class="brand" href="../index.html">
+      <a class="brand" href="../">
         <img src="../logo-mark.png" alt="" width="44" height="44">
         <span>Just Start<small>PODCAST</small></span>
       </a>
@@ -171,21 +196,21 @@ gtag('config', 'G-BXKBD9HYJM');
         <li><a href="../for/">Who it's for</a></li>
         <li><a href="../guides/">All founder guides</a></li>
         <li><a href="../toolkit/">Free tools</a></li>
-        <li><a href="../ask.html">Ask Tim</a></li>
-        <li><a href="../stories.html">Founder stories</a></li>
+        <li><a href="../ask">Ask Tim</a></li>
+        <li><a href="../stories">Founder stories</a></li>
       </ul>
     </div>
     <div>
       <h4>Explore</h4>
       <ul>
-        <li><a href="../episode-guide.html">Episodes</a></li>
-        <li><a href="../articles.html">Articles</a></li>
+        <li><a href="../episode-guide">Episodes</a></li>
+        <li><a href="../articles">Articles</a></li>
         <li><a href="../guests/">Guests</a></li>
         <li><a href="../newsletter/">The Fan Line newsletter</a></li>
-        <li><a href="../about.html">About Tim and Eleanor</a></li>
-        <li><a href="../partners.html">Our partners</a></li>
-        <li><a href="../partner.html">Partner with us</a></li>
-        <li><a href="../editorial-standards.html">Editorial standards</a></li>
+        <li><a href="../about">About Tim and Eleanor</a></li>
+        <li><a href="../partners">Our partners</a></li>
+        <li><a href="../partner">Partner with us</a></li>
+        <li><a href="../editorial-standards">Editorial standards</a></li>
       </ul>
     </div>
     <div>
@@ -206,8 +231,8 @@ gtag('config', 'G-BXKBD9HYJM');
       </ul>
     </div>
     <div class="legal">
-      <span>© Tim Chase and Eleanor Hall · Just Start Podcast · <a href="../privacy.html">Privacy</a></span>
-      <span>Proudly partnered by <a href="../partners.html">Alloy Collectors</a></span>
+      <span>© Tim Chase and Eleanor Hall · Just Start Podcast · <a href="../privacy">Privacy</a></span>
+      <span>Proudly partnered by <a href="../partners">Alloy Collectors</a></span>
     </div>
   </div>
 </footer>
@@ -221,7 +246,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <!-- /SITE:FOOTER -->
 <!-- SITE:CONSENT -->
 <div class="consent" id="consent" hidden>
-  <p>We use analytics cookies to see which articles and episodes people read, so we can make more of what you like. <a href="../privacy.html">Privacy</a></p>
+  <p>We use analytics cookies to see which articles and episodes people read, so we can make more of what you like. <a href="../privacy">Privacy</a></p>
   <div><button type="button" class="btn cream" data-c="yes">Accept</button><button type="button" class="btn ghost" data-c="no">Decline</button></div>
 </div>
 <script>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How to price a new product or service (UK guide) | Just Start</title>
+<title>How to price a new product or service (UK guide)</title>
 <meta name="description" content="How to price a new product or service: work out your cost floor, find what customers will pay, test it, and follow UK rules on showing prices and VAT.">
 <meta name="keywords" content="how to price a product, how to price a service, pricing strategy for small business UK, day rate calculator, drip pricing rules, prices including VAT">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -144,6 +144,31 @@ gtag('js', new Date());
 gtag('config', 'G-BXKBD9HYJM');
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BXKBD9HYJM"></script>
+
+<script>
+/* Named results in Google Analytics (see TRACKING.md). Nothing typed into a form is ever sent. */
+(function () {
+  var send = function (name, data) { data.page = location.pathname; gtag('event', name, data); };
+  document.addEventListener('submit', function (e) {
+    var name = e.target.getAttribute && e.target.getAttribute('name');
+    var ev = { newsletter: 'newsletter_signup', ask: 'ask_tim_question', partner: 'partner_enquiry' }[name];
+    if (ev) send(ev, { form: name });
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href], [data-net], [data-copy], [data-native]');
+    if (!a) return;
+    if (a.closest('[data-share]')) {
+      send('share_article', { method: a.getAttribute('data-net') || (a.hasAttribute('data-copy') ? 'copy_link' : 'phone_share') });
+      return;
+    }
+    var h = a.href || '';
+    var listen = /open\.spotify\.com/.test(h) ? 'spotify' : /youtube\.com|youtu\.be/.test(h) ? 'youtube' : /audible\./.test(h) ? 'audible' : /podcasts\.apple\.com/.test(h) ? 'apple' : '';
+    var social = /tiktok\.com/.test(h) ? 'tiktok' : /instagram\.com/.test(h) ? 'instagram' : /linkedin\.com/.test(h) ? 'linkedin' : '';
+    if (listen) send('listen_click', { platform: listen });
+    else if (social) send('social_click', { platform: social });
+  });
+})();
+</script>
 <!-- /SITE:ANALYTICS -->
 </head>
 <body class="read">
@@ -151,7 +176,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="../index.html">
+    <a class="brand" href="../">
       <img src="../logo-mark.png" alt="Just Start Podcast logo" width="44" height="44">
       <span>Just Start<small>PODCAST</small></span>
     </a>
@@ -159,11 +184,11 @@ gtag('config', 'G-BXKBD9HYJM');
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <a href="../start/" aria-current="page">Start here</a>
       <a href="../toolkit/">Free tools</a>
-      <a href="../ask.html">Ask Tim</a>
-      <a href="../stories.html">Founder stories</a>
-      <a href="../episode-guide.html">Podcast</a>
-      <a href="../partner.html">Partner with us</a>
-      <a class="btn flame" href="../index.html#listen">Listen</a>
+      <a href="../ask">Ask Tim</a>
+      <a href="../stories">Founder stories</a>
+      <a href="../episode-guide">Podcast</a>
+      <a href="../partner">Partner with us</a>
+      <a class="btn flame" href="../#listen">Listen</a>
     </nav>
   </div>
 </header>
@@ -171,12 +196,12 @@ gtag('config', 'G-BXKBD9HYJM');
 
 <section class="story-hero">
   <div class="story-hero-inner">
-    <div class="crumbs"><a href="../index.html">Just Start</a><span>/</span><a href="../start/">Start here</a><span>/</span><a href="../start/validate.html">Stage 2: Test it</a></div>
+    <div class="crumbs"><a href="../">Just Start</a><span>/</span><a href="../start/">Start here</a><span>/</span><a href="../start/validate">Stage 2: Test it</a></div>
     <h1>How to price a new product or service when you&#x27;re just starting</h1>
     <p class="dek">Most first-time founders charge too little. Here&#x27;s a simple way to find your floor, your ceiling and a price you can test, plus the UK rules on showing prices to customers.</p>
     <div class="byline">
       <img src="../logo.jpg" alt="" width="40" height="40">
-      <span>By <a href="../editorial-standards.html" style="color:inherit"><strong>the Just Start team</strong></a></span>
+      <span>By <a href="../editorial-standards" style="color:inherit"><strong>the Just Start team</strong></a></span>
       <time class="dot" datetime="2026-12-27">27 December 2026</time>
       <span class="dot">6 min read</span>
     </div>
@@ -222,12 +247,12 @@ gtag('config', 'G-BXKBD9HYJM');
       <li><strong>Running costs (fixed costs).</strong> Software, insurance, a website, a workspace, your phone. You pay these whether you sell one or a hundred.</li>
     </ul>
     <p>Here's a hypothetical example. Say you make a product that costs £12 in materials and £3 to pack and post, so £15 a unit. Your running costs are £400 a month. If you sell it at £30, each sale leaves £15 towards those running costs, so you need 27 sales a month just to break even (£400 divided by £15 is 26.7). At £25 you'd need 40. At £20 you'd need 80. Small changes in price make a big difference to how hard you have to work.</p>
-    <p>Run your own numbers in our free <a href="../toolkit/break-even.html">pricing and break-even calculator</a>.</p>
+    <p>Run your own numbers in our free <a href="../toolkit/break-even">pricing and break-even calculator</a>.</p>
 
     <h2>Step 2: Price a service by your time, honestly</h2>
     <p>If you sell your time, the classic mistake is to take your old salary and divide it by 52 weeks of five days. You won't bill that many days. Holidays, bank holidays, admin, chasing invoices, finding the next client and quiet spells all eat into it.</p>
     <p>A hypothetical example: you want £36,000 a year from the business before tax, and your business costs are £4,000 a year. That's £40,000 to cover. If you can realistically bill 160 days a year, your day rate needs to be £250. If you could only bill 120 days, it would need to be about £333. Work out your own number of billable days first, because it changes everything.</p>
-    <p>That's your floor for a service. Whether to work as a freelancer, and how employment status affects your clients, is covered in <a href="freelancer-or-employee-ir35.html">Freelancer or employee? Employment status and IR35 explained</a>.</p>
+    <p>That's your floor for a service. Whether to work as a freelancer, and how employment status affects your clients, is covered in <a href="freelancer-or-employee-ir35">Freelancer or employee? Employment status and IR35 explained</a>.</p>
 
     <h2>Step 3: Find your ceiling (what it's worth to them)</h2>
     <p>Customers don't care about your costs. They compare your price with the value of the problem you solve and with their other options, including doing nothing. To find your ceiling, ask:</p>
@@ -236,7 +261,7 @@ gtag('config', 'G-BXKBD9HYJM');
       <li>What happens if the problem isn't solved? A lost client, a wasted weekend, a missed sale?</li>
       <li>Who else solves it, at what price, and what do customers say is missing?</li>
     </ul>
-    <p>The best place to get those answers is the people you want to sell to. Our guide to <a href="how-to-run-customer-interviews.html">customer interviews that tell you the truth</a> shows how to ask about what people already spend without leading them.</p>
+    <p>The best place to get those answers is the people you want to sell to. Our guide to <a href="how-to-run-customer-interviews">customer interviews that tell you the truth</a> shows how to ask about what people already spend without leading them.</p>
 
     <h2>Step 4: Choose an approach</h2>
     <table>
@@ -254,7 +279,7 @@ gtag('config', 'G-BXKBD9HYJM');
     <p>Asking "would you pay £30 for this?" gets polite answers. Asking people to actually pay gets the truth. Ways to test without building everything first:</p>
     <ul>
       <li><strong>Pre-sales or deposits.</strong> Take orders before you make the full batch, and be clear about when people will receive it.</li>
-      <li><strong>A landing page with a price on it.</strong> Our guide to <a href="how-to-build-a-landing-page-to-test-demand.html">building a landing page to test demand</a> covers setting a pass mark.</li>
+      <li><strong>A landing page with a price on it.</strong> Our guide to <a href="how-to-build-a-landing-page-to-test-demand">building a landing page to test demand</a> covers setting a pass mark.</li>
       <li><strong>Quote different prices to different new enquiries</strong> for a service, and track how many say yes at each.</li>
       <li><strong>A small introductory offer</strong> with a clear end date, so early customers know the full price is coming.</li>
     </ul>
@@ -263,7 +288,7 @@ gtag('config', 'G-BXKBD9HYJM');
     <h2>The UK rules on showing prices</h2>
     <p>If you sell to consumers, guidance from the Competition and Markets Authority (CMA) under the Digital Markets, Competition and Consumers Act 2024 says your headline price should be the total price. That normally includes unavoidable charges such as booking or delivery fees that the customer can't avoid, and taxes such as VAT. Hiding mandatory fees or taxes until later in the checkout is illegal; the CMA calls it drip pricing. Optional extras, such as faster delivery, can be shown separately. The CMA can fine businesses up to 10% of turnover or £300,000, whichever is greater.</p>
     <p>For goods sold to consumers, the Price Marking Order also says the selling price must include VAT and other taxes. It covers goods, not services, and some goods also need a unit price, such as a price per kilogram.</p>
-    <p>On VAT itself: you must register once your VAT-taxable turnover goes over £90,000, and you can register voluntarily below that. Once registered, VAT has to be included in your prices. If you're heading towards the threshold, price with that in mind now, so you're not forced to choose between a sudden price rise and a smaller margin. Our guide to <a href="how-to-price-a-new-product-or-service.html">setting up as a sole trader or limited company</a> explains the basics.</p>
+    <p>On VAT itself: you must register once your VAT-taxable turnover goes over £90,000, and you can register voluntarily below that. Once registered, VAT has to be included in your prices. If you're heading towards the threshold, price with that in mind now, so you're not forced to choose between a sudden price rise and a smaller margin. Our guide to <a href="how-to-price-a-new-product-or-service">setting up as a sole trader or limited company</a> explains the basics.</p>
 
     <h2>Common pricing mistakes</h2>
     <ul>
@@ -274,7 +299,7 @@ gtag('config', 'G-BXKBD9HYJM');
     </ul>
 
     <h2>What to do next</h2>
-    <p>Put your numbers into the <a href="../toolkit/break-even.html">break-even calculator</a>, write your price on a one-page offer, and put it in front of ten people who could buy it this month. When you're ready to adjust later, read <a href="how-to-raise-your-prices.html">how to raise your prices without losing customers</a>, and when people are paying, move on to <a href="../start/first-customers.html">Stage 4: First customers</a>.</p>
+    <p>Put your numbers into the <a href="../toolkit/break-even">break-even calculator</a>, write your price on a one-page offer, and put it in front of ten people who could buy it this month. When you're ready to adjust later, read <a href="how-to-raise-your-prices">how to raise your prices without losing customers</a>, and when people are paying, move on to <a href="../start/first-customers">Stage 4: First customers</a>.</p>
 
     <h2>Frequently asked questions</h2>
     <div class="faq">
@@ -326,23 +351,23 @@ gtag('config', 'G-BXKBD9HYJM');
     <h2>Got a question this guide didn't answer?</h2>
     <p>Send it to Tim. The best questions get answered in a new guide or on the Just Start Podcast, without your name unless you want it.</p>
     <div class="hero-actions">
-      <a class="btn flame" href="../ask.html">Ask Tim</a>
+      <a class="btn flame" href="../ask">Ask Tim</a>
       <a class="btn light" href="../start/">See all six stages</a>
     </div>
   </div>
 <!-- GUIDE:NEXT -->
   <div class="related">
     <h2>Free tools</h2>
-    <a href="../toolkit/break-even.html"><span>Free tool</span><strong>Pricing and break-even calculator: work out what to charge and how many sales you need to cover your costs.</strong></a>
-    <a href="../toolkit/one-page-plan.html"><span>Free tool</span><strong>One-page business plan: fill in a plan that fits on one page. Save it, print it or share it.</strong></a>
+    <a href="../toolkit/break-even"><span>Free tool</span><strong>Pricing and break-even calculator: work out what to charge and how many sales you need to cover your costs.</strong></a>
+    <a href="../toolkit/one-page-plan"><span>Free tool</span><strong>One-page business plan: fill in a plan that fits on one page. Save it, print it or share it.</strong></a>
     <h2>More on test it</h2>
-    <a href="how-to-build-a-landing-page-to-test-demand.html"><span>Guide · Test it</span><strong>How to build a landing page that tells you if people really want your idea</strong></a>
-    <a href="how-to-run-customer-interviews.html"><span>Guide · Test it</span><strong>How to run customer interviews that tell you the truth</strong></a>
-    <a href="test-business-idea-before-spending-money.html"><span>Guide · Test it</span><strong>How to test a business idea before you spend any real money</strong></a>
+    <a href="how-to-build-a-landing-page-to-test-demand"><span>Guide · Test it</span><strong>How to build a landing page that tells you if people really want your idea</strong></a>
+    <a href="how-to-run-customer-interviews"><span>Guide · Test it</span><strong>How to run customer interviews that tell you the truth</strong></a>
+    <a href="test-business-idea-before-spending-money"><span>Guide · Test it</span><strong>How to test a business idea before you spend any real money</strong></a>
     <h2>Where next</h2>
-    <a href="../start/validate.html"><span>Stage 2 of 6</span><strong>Everything for “Test it”</strong></a>
-    <a href="../start/set-up.html"><span>Next stage</span><strong>Stage 3: Set it up</strong></a>
-    <a href="../ask.html"><span>Ask Tim</span><strong>Still stuck? Send Tim your question</strong></a>
+    <a href="../start/validate"><span>Stage 2 of 6</span><strong>Everything for “Test it”</strong></a>
+    <a href="../start/set-up"><span>Next stage</span><strong>Stage 3: Set it up</strong></a>
+    <a href="../ask"><span>Ask Tim</span><strong>Still stuck? Send Tim your question</strong></a>
   </div>
 <!-- /GUIDE:NEXT -->
 </section>
@@ -384,7 +409,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <footer class="site-footer">
   <div class="wrap">
     <div>
-      <a class="brand" href="../index.html">
+      <a class="brand" href="../">
         <img src="../logo-mark.png" alt="" width="44" height="44">
         <span>Just Start<small>PODCAST</small></span>
       </a>
@@ -397,21 +422,21 @@ gtag('config', 'G-BXKBD9HYJM');
         <li><a href="../for/">Who it's for</a></li>
         <li><a href="../guides/">All founder guides</a></li>
         <li><a href="../toolkit/">Free tools</a></li>
-        <li><a href="../ask.html">Ask Tim</a></li>
-        <li><a href="../stories.html">Founder stories</a></li>
+        <li><a href="../ask">Ask Tim</a></li>
+        <li><a href="../stories">Founder stories</a></li>
       </ul>
     </div>
     <div>
       <h4>Explore</h4>
       <ul>
-        <li><a href="../episode-guide.html">Episodes</a></li>
-        <li><a href="../articles.html">Articles</a></li>
+        <li><a href="../episode-guide">Episodes</a></li>
+        <li><a href="../articles">Articles</a></li>
         <li><a href="../guests/">Guests</a></li>
         <li><a href="../newsletter/">The Fan Line newsletter</a></li>
-        <li><a href="../about.html">About Tim and Eleanor</a></li>
-        <li><a href="../partners.html">Our partners</a></li>
-        <li><a href="../partner.html">Partner with us</a></li>
-        <li><a href="../editorial-standards.html">Editorial standards</a></li>
+        <li><a href="../about">About Tim and Eleanor</a></li>
+        <li><a href="../partners">Our partners</a></li>
+        <li><a href="../partner">Partner with us</a></li>
+        <li><a href="../editorial-standards">Editorial standards</a></li>
       </ul>
     </div>
     <div>
@@ -432,8 +457,8 @@ gtag('config', 'G-BXKBD9HYJM');
       </ul>
     </div>
     <div class="legal">
-      <span>© Tim Chase and Eleanor Hall · Just Start Podcast · <a href="../privacy.html">Privacy</a></span>
-      <span>Proudly partnered by <a href="../partners.html">Alloy Collectors</a></span>
+      <span>© Tim Chase and Eleanor Hall · Just Start Podcast · <a href="../privacy">Privacy</a></span>
+      <span>Proudly partnered by <a href="../partners">Alloy Collectors</a></span>
     </div>
   </div>
 </footer>
@@ -447,7 +472,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <!-- /SITE:FOOTER -->
 <!-- SITE:CONSENT -->
 <div class="consent" id="consent" hidden>
-  <p>We use analytics cookies to see which articles and episodes people read, so we can make more of what you like. <a href="../privacy.html">Privacy</a></p>
+  <p>We use analytics cookies to see which articles and episodes people read, so we can make more of what you like. <a href="../privacy">Privacy</a></p>
   <div><button type="button" class="btn cream" data-c="yes">Accept</button><button type="button" class="btn ghost" data-c="no">Decline</button></div>
 </div>
 <script>

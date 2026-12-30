@@ -92,6 +92,31 @@ gtag('js', new Date());
 gtag('config', 'G-BXKBD9HYJM');
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BXKBD9HYJM"></script>
+
+<script>
+/* Named results in Google Analytics (see TRACKING.md). Nothing typed into a form is ever sent. */
+(function () {
+  var send = function (name, data) { data.page = location.pathname; gtag('event', name, data); };
+  document.addEventListener('submit', function (e) {
+    var name = e.target.getAttribute && e.target.getAttribute('name');
+    var ev = { newsletter: 'newsletter_signup', ask: 'ask_tim_question', partner: 'partner_enquiry' }[name];
+    if (ev) send(ev, { form: name });
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href], [data-net], [data-copy], [data-native]');
+    if (!a) return;
+    if (a.closest('[data-share]')) {
+      send('share_article', { method: a.getAttribute('data-net') || (a.hasAttribute('data-copy') ? 'copy_link' : 'phone_share') });
+      return;
+    }
+    var h = a.href || '';
+    var listen = /open\.spotify\.com/.test(h) ? 'spotify' : /youtube\.com|youtu\.be/.test(h) ? 'youtube' : /audible\./.test(h) ? 'audible' : /podcasts\.apple\.com/.test(h) ? 'apple' : '';
+    var social = /tiktok\.com/.test(h) ? 'tiktok' : /instagram\.com/.test(h) ? 'instagram' : /linkedin\.com/.test(h) ? 'linkedin' : '';
+    if (listen) send('listen_click', { platform: listen });
+    else if (social) send('social_click', { platform: social });
+  });
+})();
+</script>
 <!-- /SITE:ANALYTICS -->
 </head>
 <body>
@@ -99,7 +124,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="../index.html">
+    <a class="brand" href="../">
       <img src="../logo-mark.png" alt="Just Start Podcast logo" width="44" height="44">
       <span>Just Start<small>PODCAST</small></span>
     </a>
@@ -107,11 +132,11 @@ gtag('config', 'G-BXKBD9HYJM');
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <a href="../start/" aria-current="page">Start here</a>
       <a href="../toolkit/">Free tools</a>
-      <a href="../ask.html">Ask Tim</a>
-      <a href="../stories.html">Founder stories</a>
-      <a href="../episode-guide.html">Podcast</a>
-      <a href="../partner.html">Partner with us</a>
-      <a class="btn flame" href="../index.html#listen">Listen</a>
+      <a href="../ask">Ask Tim</a>
+      <a href="../stories">Founder stories</a>
+      <a href="../episode-guide">Podcast</a>
+      <a href="../partner">Partner with us</a>
+      <a class="btn flame" href="../#listen">Listen</a>
     </nav>
   </div>
 </header>
@@ -125,7 +150,7 @@ gtag('config', 'G-BXKBD9HYJM');
       <h1 class="h-xl">Test it</h1>
       <p class="lede">Before you spend money, find out if anyone wants it. Cheap, fast ways to find out whether people will actually pay for what you want to build.</p>
       <p class="stage-for"><b>This stage is for you if:</b> You&#x27;ve picked an idea and want proof before you go all in.</p>
-      <p style="margin:0"><a class="btn light" href="index.html">← All six stages</a></p>
+      <p style="margin:0"><a class="btn light" href="./">← All six stages</a></p>
     </div>
   </div>
 </section>
@@ -133,10 +158,10 @@ gtag('config', 'G-BXKBD9HYJM');
   <div class="wrap">
     <div class="section-head"><div><span class="eyebrow">Stage 2 guides</span><h2 class="h-lg">Guides for this stage</h2></div></div>
     <div class="cards">
-<a class="card" href="../guides/how-to-price-a-new-product-or-service.html" data-cat="validate"><span class="cat">Guide · Test it</span><div><h3>How to price a new product or service when you&#x27;re just starting</h3><p>Work out your cost floor, find what customers will pay, test a price with real buyers and follow the UK rules on showing prices.</p></div><span class="foot"><span>27 Dec 2026</span><span>· 6 min read</span></span></a>
-<a class="card" href="../guides/how-to-build-a-landing-page-to-test-demand.html" data-cat="validate"><span class="cat">Guide · Test it</span><div><h3>How to build a landing page that tells you if people really want your idea</h3><p>Write a one-page test, set a pass mark, send the right people to it and collect email sign-ups the right way before you build anything.</p></div><span class="foot"><span>21 Dec 2026</span><span>· 7 min read</span></span></a>
-<a class="card" href="../guides/how-to-run-customer-interviews.html" data-cat="validate"><span class="cat">Guide · Test it</span><div><h3>How to run customer interviews that tell you the truth</h3><p>Who to talk to, the questions that get honest answers, the signals that matter, and how to handle interview notes and recordings properly.</p></div><span class="foot"><span>15 Dec 2026</span><span>· 8 min read</span></span></a>
-<a class="card" href="../guides/test-business-idea-before-spending-money.html" data-cat="validate"><span class="cat">Guide · Test it</span><div><h3>How to test a business idea before you spend any real money</h3><p>Six cheap ways to find out if people will really pay, from ten honest conversations to pre-sales and a hand-run pilot.</p></div><span class="foot"><span>13 Dec 2026</span><span>· 8 min read</span></span></a>
+<a class="card" href="../guides/how-to-price-a-new-product-or-service" data-cat="validate"><span class="cat">Guide · Test it</span><div><h3>How to price a new product or service when you&#x27;re just starting</h3><p>Work out your cost floor, find what customers will pay, test a price with real buyers and follow the UK rules on showing prices.</p></div><span class="foot"><span>27 Dec 2026</span><span>· 6 min read</span></span></a>
+<a class="card" href="../guides/how-to-build-a-landing-page-to-test-demand" data-cat="validate"><span class="cat">Guide · Test it</span><div><h3>How to build a landing page that tells you if people really want your idea</h3><p>Write a one-page test, set a pass mark, send the right people to it and collect email sign-ups the right way before you build anything.</p></div><span class="foot"><span>21 Dec 2026</span><span>· 7 min read</span></span></a>
+<a class="card" href="../guides/how-to-run-customer-interviews" data-cat="validate"><span class="cat">Guide · Test it</span><div><h3>How to run customer interviews that tell you the truth</h3><p>Who to talk to, the questions that get honest answers, the signals that matter, and how to handle interview notes and recordings properly.</p></div><span class="foot"><span>15 Dec 2026</span><span>· 8 min read</span></span></a>
+<a class="card" href="../guides/test-business-idea-before-spending-money" data-cat="validate"><span class="cat">Guide · Test it</span><div><h3>How to test a business idea before you spend any real money</h3><p>Six cheap ways to find out if people will really pay, from ten honest conversations to pre-sales and a hand-run pilot.</p></div><span class="foot"><span>13 Dec 2026</span><span>· 8 min read</span></span></a>
     </div>
   </div>
 </section>
@@ -144,24 +169,24 @@ gtag('config', 'G-BXKBD9HYJM');
   <div class="wrap">
     <div class="section-head"><div><span class="eyebrow">Free tools</span><h2 class="h-lg">Do it now</h2></div></div>
     <div class="tool-grid">
-<a class="tool-card" href="../toolkit/idea-scorecard.html"><span class="cat">Free tool</span><strong>Idea scorecard</strong><span>Score your business idea on ten questions in five minutes, and see where it&#x27;s weak.</span><span class="go">Open the tool →</span></a>
-<a class="tool-card" href="../toolkit/break-even.html"><span class="cat">Free tool</span><strong>Pricing and break-even calculator</strong><span>Work out what to charge and how many sales you need to cover your costs.</span><span class="go">Open the tool →</span></a>
-<a class="tool-card" href="../toolkit/one-page-plan.html"><span class="cat">Free tool</span><strong>One-page business plan</strong><span>Fill in a plan that fits on one page. Save it, print it or share it.</span><span class="go">Open the tool →</span></a>
+<a class="tool-card" href="../toolkit/idea-scorecard"><span class="cat">Free tool</span><strong>Idea scorecard</strong><span>Score your business idea on ten questions in five minutes, and see where it&#x27;s weak.</span><span class="go">Open the tool →</span></a>
+<a class="tool-card" href="../toolkit/break-even"><span class="cat">Free tool</span><strong>Pricing and break-even calculator</strong><span>Work out what to charge and how many sales you need to cover your costs.</span><span class="go">Open the tool →</span></a>
+<a class="tool-card" href="../toolkit/one-page-plan"><span class="cat">Free tool</span><strong>One-page business plan</strong><span>Fill in a plan that fits on one page. Save it, print it or share it.</span><span class="go">Open the tool →</span></a>
     </div>
   </div>
 </section>
 <section class="section">
   <div class="wrap">
-    <div class="section-head"><div><span class="eyebrow">From the podcast</span><h2 class="h-lg">Founders who&#x27;ve been here</h2></div><a class="btn ghost" href="../stories.html">All founder stories</a></div>
+    <div class="section-head"><div><span class="eyebrow">From the podcast</span><h2 class="h-lg">Founders who&#x27;ve been here</h2></div><a class="btn ghost" href="../stories">All founder stories</a></div>
     <div class="cards">
-<a class="card" href="../episodes/samu-mura-football-agent-signing-players.html" data-cat="football"><span class="cat">Football · Samu Mura</span><div><h3>Samu Mura: “I just want to represent the ones I really believe in”</h3><p>How a semi-pro footballer turned salesman became a FIFA agent, and why he signs only a few players he truly believes in.</p></div><span class="foot"><span class="news">In the news: FIFA reports $1.33bn paid to agents</span><span>18 Dec 2026</span><span>· 6 min read</span></span></a>
-<a class="card" href="../episodes/daniel-gainsford.html" data-cat="mental-fitness"><span class="cat">Mental fitness · Daniel Gainsford</span><div><h3>Daniel Gainsford: why men need “prehab” for their minds</h3><p>The founder of The Way of the Viking on loss, starting before he felt ready, and building a place where men actually talk.</p></div><span class="foot"><span>7 Dec 2026</span><span>· 7 min read</span></span></a>
+<a class="card" href="../episodes/samu-mura-football-agent-signing-players" data-cat="football"><span class="cat">Football · Samu Mura</span><div><h3>Samu Mura: “I just want to represent the ones I really believe in”</h3><p>How a semi-pro footballer turned salesman became a FIFA agent, and why he signs only a few players he truly believes in.</p></div><span class="foot"><span class="news">In the news: FIFA reports $1.33bn paid to agents</span><span>18 Dec 2026</span><span>· 6 min read</span></span></a>
+<a class="card" href="../episodes/daniel-gainsford" data-cat="mental-fitness"><span class="cat">Mental fitness · Daniel Gainsford</span><div><h3>Daniel Gainsford: why men need “prehab” for their minds</h3><p>The founder of The Way of the Viking on loss, starting before he felt ready, and building a place where men actually talk.</p></div><span class="foot"><span>7 Dec 2026</span><span>· 7 min read</span></span></a>
     </div>
   </div>
 </section>
 <section class="section tight">
   <div class="wrap">
-    <nav class="stage-nav" aria-label="Stages"><a href="idea.html"><span>← Stage 1</span><strong>Got an idea</strong></a><a class="next" href="set-up.html"><span>Stage 3 →</span><strong>Set it up</strong></a></nav>
+    <nav class="stage-nav" aria-label="Stages"><a href="idea"><span>← Stage 1</span><strong>Got an idea</strong></a><a class="next" href="set-up"><span>Stage 3 →</span><strong>Set it up</strong></a></nav>
   </div>
 </section>
 <section class="section tight">
@@ -169,7 +194,7 @@ gtag('config', 'G-BXKBD9HYJM');
     <div class="ask-band">
       <div><span class="eyebrow">Ask Tim</span><h2 class="h-lg">Stuck on something?</h2>
       <p>Send Tim your business question. The best ones get answered in a guide or on the podcast, without your name unless you want it.</p></div>
-      <div class="btn-row"><a class="btn flame" href="../ask.html">Ask a question</a></div>
+      <div class="btn-row"><a class="btn flame" href="../ask">Ask a question</a></div>
     </div>
   </div>
 </section>
@@ -179,7 +204,7 @@ gtag('config', 'G-BXKBD9HYJM');
   <label class="hp" for="nl-email-stage-validate">Email address</label>
   <input id="nl-email-stage-validate" name="email_address" type="email" required autocomplete="email" placeholder="Your email address">
   <button class="btn flame" type="submit">Sign me up</button>
-  <p class="nl-note">Free, one email every Friday. Unsubscribe in one click. We only use your email to send The Fan Line. <a href="/privacy.html">Privacy</a></p>
+  <p class="nl-note">Free, one email every Friday. Unsubscribe in one click. We only use your email to send The Fan Line. <a href="/privacy">Privacy</a></p>
 </form></div>
   </div>
 </section>
@@ -189,7 +214,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <footer class="site-footer">
   <div class="wrap">
     <div>
-      <a class="brand" href="../index.html">
+      <a class="brand" href="../">
         <img src="../logo-mark.png" alt="" width="44" height="44">
         <span>Just Start<small>PODCAST</small></span>
       </a>
@@ -202,21 +227,21 @@ gtag('config', 'G-BXKBD9HYJM');
         <li><a href="../for/">Who it's for</a></li>
         <li><a href="../guides/">All founder guides</a></li>
         <li><a href="../toolkit/">Free tools</a></li>
-        <li><a href="../ask.html">Ask Tim</a></li>
-        <li><a href="../stories.html">Founder stories</a></li>
+        <li><a href="../ask">Ask Tim</a></li>
+        <li><a href="../stories">Founder stories</a></li>
       </ul>
     </div>
     <div>
       <h4>Explore</h4>
       <ul>
-        <li><a href="../episode-guide.html">Episodes</a></li>
-        <li><a href="../articles.html">Articles</a></li>
+        <li><a href="../episode-guide">Episodes</a></li>
+        <li><a href="../articles">Articles</a></li>
         <li><a href="../guests/">Guests</a></li>
         <li><a href="../newsletter/">The Fan Line newsletter</a></li>
-        <li><a href="../about.html">About Tim and Eleanor</a></li>
-        <li><a href="../partners.html">Our partners</a></li>
-        <li><a href="../partner.html">Partner with us</a></li>
-        <li><a href="../editorial-standards.html">Editorial standards</a></li>
+        <li><a href="../about">About Tim and Eleanor</a></li>
+        <li><a href="../partners">Our partners</a></li>
+        <li><a href="../partner">Partner with us</a></li>
+        <li><a href="../editorial-standards">Editorial standards</a></li>
       </ul>
     </div>
     <div>
@@ -237,8 +262,8 @@ gtag('config', 'G-BXKBD9HYJM');
       </ul>
     </div>
     <div class="legal">
-      <span>© Tim Chase and Eleanor Hall · Just Start Podcast · <a href="../privacy.html">Privacy</a></span>
-      <span>Proudly partnered by <a href="../partners.html">Alloy Collectors</a></span>
+      <span>© Tim Chase and Eleanor Hall · Just Start Podcast · <a href="../privacy">Privacy</a></span>
+      <span>Proudly partnered by <a href="../partners">Alloy Collectors</a></span>
     </div>
   </div>
 </footer>
@@ -252,7 +277,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <!-- /SITE:FOOTER -->
 <!-- SITE:CONSENT -->
 <div class="consent" id="consent" hidden>
-  <p>We use analytics cookies to see which articles and episodes people read, so we can make more of what you like. <a href="../privacy.html">Privacy</a></p>
+  <p>We use analytics cookies to see which articles and episodes people read, so we can make more of what you like. <a href="../privacy">Privacy</a></p>
   <div><button type="button" class="btn cream" data-c="yes">Accept</button><button type="button" class="btn ghost" data-c="no">Decline</button></div>
 </div>
 <script>

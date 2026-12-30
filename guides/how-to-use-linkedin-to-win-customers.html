@@ -146,6 +146,31 @@ gtag('js', new Date());
 gtag('config', 'G-BXKBD9HYJM');
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BXKBD9HYJM"></script>
+
+<script>
+/* Named results in Google Analytics (see TRACKING.md). Nothing typed into a form is ever sent. */
+(function () {
+  var send = function (name, data) { data.page = location.pathname; gtag('event', name, data); };
+  document.addEventListener('submit', function (e) {
+    var name = e.target.getAttribute && e.target.getAttribute('name');
+    var ev = { newsletter: 'newsletter_signup', ask: 'ask_tim_question', partner: 'partner_enquiry' }[name];
+    if (ev) send(ev, { form: name });
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href], [data-net], [data-copy], [data-native]');
+    if (!a) return;
+    if (a.closest('[data-share]')) {
+      send('share_article', { method: a.getAttribute('data-net') || (a.hasAttribute('data-copy') ? 'copy_link' : 'phone_share') });
+      return;
+    }
+    var h = a.href || '';
+    var listen = /open\.spotify\.com/.test(h) ? 'spotify' : /youtube\.com|youtu\.be/.test(h) ? 'youtube' : /audible\./.test(h) ? 'audible' : /podcasts\.apple\.com/.test(h) ? 'apple' : '';
+    var social = /tiktok\.com/.test(h) ? 'tiktok' : /instagram\.com/.test(h) ? 'instagram' : /linkedin\.com/.test(h) ? 'linkedin' : '';
+    if (listen) send('listen_click', { platform: listen });
+    else if (social) send('social_click', { platform: social });
+  });
+})();
+</script>
 <!-- /SITE:ANALYTICS -->
 </head>
 <body class="read">
@@ -153,7 +178,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="../index.html">
+    <a class="brand" href="../">
       <img src="../logo-mark.png" alt="Just Start Podcast logo" width="44" height="44">
       <span>Just Start<small>PODCAST</small></span>
     </a>
@@ -161,11 +186,11 @@ gtag('config', 'G-BXKBD9HYJM');
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <a href="../start/" aria-current="page">Start here</a>
       <a href="../toolkit/">Free tools</a>
-      <a href="../ask.html">Ask Tim</a>
-      <a href="../stories.html">Founder stories</a>
-      <a href="../episode-guide.html">Podcast</a>
-      <a href="../partner.html">Partner with us</a>
-      <a class="btn flame" href="../index.html#listen">Listen</a>
+      <a href="../ask">Ask Tim</a>
+      <a href="../stories">Founder stories</a>
+      <a href="../episode-guide">Podcast</a>
+      <a href="../partner">Partner with us</a>
+      <a class="btn flame" href="../#listen">Listen</a>
     </nav>
   </div>
 </header>
@@ -173,12 +198,12 @@ gtag('config', 'G-BXKBD9HYJM');
 
 <section class="story-hero">
   <div class="story-hero-inner">
-    <div class="crumbs"><a href="../index.html">Just Start</a><span>/</span><a href="../start/">Start here</a><span>/</span><a href="../start/first-customers.html">Stage 4: First customers</a></div>
+    <div class="crumbs"><a href="../">Just Start</a><span>/</span><a href="../start/">Start here</a><span>/</span><a href="../start/first-customers">Stage 4: First customers</a></div>
     <h1>How to use LinkedIn to win customers for your business</h1>
     <p class="dek">LinkedIn is one of the cheapest ways to win business customers, if you treat it as a place to build trust rather than fire out pitches. Here&#x27;s how, and the rules to know.</p>
     <div class="byline">
       <img src="../logo.jpg" alt="" width="40" height="40">
-      <span>By <a href="../editorial-standards.html" style="color:inherit"><strong>the Just Start team</strong></a></span>
+      <span>By <a href="../editorial-standards" style="color:inherit"><strong>the Just Start team</strong></a></span>
       <time class="dot" datetime="2026-12-17">17 December 2026</time>
       <span class="dot">8 min read</span>
     </div>
@@ -215,7 +240,7 @@ gtag('config', 'G-BXKBD9HYJM');
 
     <p class="disclaimer">This guide is general information for UK businesses, checked against ICO and GOV.UK guidance on 17 December 2026. It isn&#x27;t legal advice. The ICO says its direct marketing guidance is under review following the Data (Use and Access) Act 2025, so check the ICO website for the latest position before you start a campaign.</p>
 
-    <p>Lots of founders treat LinkedIn as a place for job updates and humble brags, then wonder why it never brings in work. Used well, it&#x27;s one of the cheapest ways to win your first business customers, because the people you want to sell to are already there, under their real names and job titles. If you haven&#x27;t yet worked out who your first customers are, start with <a href="get-your-first-10-customers.html">how to get your first 10 customers</a>.</p>
+    <p>Lots of founders treat LinkedIn as a place for job updates and humble brags, then wonder why it never brings in work. Used well, it&#x27;s one of the cheapest ways to win your first business customers, because the people you want to sell to are already there, under their real names and job titles. If you haven&#x27;t yet worked out who your first customers are, start with <a href="get-your-first-10-customers">how to get your first 10 customers</a>.</p>
 
     <h2>Is LinkedIn right for your business?</h2>
     <p>Ask one question: does the person who decides to buy from you use LinkedIn for work? If you sell to other businesses, it&#x27;s probably the best free channel you have. That covers consultants, agencies, software, B2B services, and sports and fan-tech founders selling to clubs, leagues and brands. It also suits athletes and creators looking for sponsors and partners, because brand and marketing managers live there.</p>
@@ -229,20 +254,20 @@ gtag('config', 'G-BXKBD9HYJM');
       <li><strong>About section.</strong> Write it for the customer, not for a recruiter: the problem you solve, who it&#x27;s for, how working with you goes, and how to get in touch.</li>
       <li><strong>Featured section.</strong> Pin your best proof here: a case study, a short video, a page on your website, or a post that got a strong reaction.</li>
       <li><strong>A business page.</strong> Worth setting up once you have a name and a website, so people can follow the business as well as you.</li>
-      <li><strong>Your website.</strong> Link to it. If you trade as a limited company, GOV.UK says your website must show the company&#x27;s registered number, registered office address, where it&#x27;s registered and that it&#x27;s a limited company. Our guide to <a href="how-to-register-a-limited-company.html">registering a limited company</a> explains where those details come from.</li>
+      <li><strong>Your website.</strong> Link to it. If you trade as a limited company, GOV.UK says your website must show the company&#x27;s registered number, registered office address, where it&#x27;s registered and that it&#x27;s a limited company. Our guide to <a href="how-to-register-a-limited-company">registering a limited company</a> explains where those details come from.</li>
     </ul>
 
     <h2>Step 2: post things your buyers actually want to read</h2>
     <p>Posting is how people find you without you chasing them. You don&#x27;t need to go viral. You need the twenty or thirty people who might buy from you to see your name often, linked to something useful.</p>
     <p>Good posts for a new business tend to fall into a few types:</p>
     <ul>
-      <li><strong>The problem.</strong> Describe a problem your customers have, in their words. If you&#x27;ve done <a href="how-to-run-customer-interviews.html">customer interviews</a>, your notes are full of these.</li>
+      <li><strong>The problem.</strong> Describe a problem your customers have, in their words. If you&#x27;ve done <a href="how-to-run-customer-interviews">customer interviews</a>, your notes are full of these.</li>
       <li><strong>How you&#x27;d fix it.</strong> Give away a genuinely useful tip. It shows you know your stuff, and most people still won&#x27;t want to do it themselves.</li>
       <li><strong>Behind the scenes.</strong> What you&#x27;re building, what went wrong this week, what you learned. People buy from people, especially early on.</li>
       <li><strong>Results.</strong> What happened for a customer, with their permission. Never invent numbers or testimonials: if you don&#x27;t have results yet, share what you&#x27;re learning instead.</li>
     </ul>
     <p>Pick a rhythm you can keep, even if that&#x27;s two posts a week. Just as important, spend time commenting thoughtfully on posts by the people you&#x27;d like as customers. A smart comment on a club commercial director&#x27;s post is often seen by more of the right people than your own post.</p>
-    <p>Credibility matters on there, because buyers have learned to be sceptical. On Just Start, football agent Samu Mura described how, with social media and LinkedIn, &quot;everybody&#x27;s just putting information out there&quot;, and said people need to check whether an agency is serious. Samu built his early career running a social media agency for players, so <a href="../episodes/samu-mura-football-agent-signing-players.html">his story</a> is worth a listen. The lesson for a founder is simple: make it easy for a careful buyer to see that you&#x27;re real, with a full profile, consistent posts and proof of your work.</p>
+    <p>Credibility matters on there, because buyers have learned to be sceptical. On Just Start, football agent Samu Mura described how, with social media and LinkedIn, &quot;everybody&#x27;s just putting information out there&quot;, and said people need to check whether an agency is serious. Samu built his early career running a social media agency for players, so <a href="../episodes/samu-mura-football-agent-signing-players">his story</a> is worth a listen. The lesson for a founder is simple: make it easy for a careful buyer to see that you&#x27;re real, with a full profile, consistent posts and proof of your work.</p>
 
     <h2>Step 3: message people the right way (and know the rules)</h2>
     <p>This is where most LinkedIn advice skips the law. In the UK, direct marketing is covered by the Privacy and Electronic Communications Regulations (PECR) and UK GDPR, and the Information Commissioner&#x27;s Office (ICO) enforces both. Here&#x27;s what its guidance says, in plain words.</p>
@@ -277,10 +302,10 @@ gtag('config', 'G-BXKBD9HYJM');
     </ul>
 
     <h2>How to tell if it&#x27;s working</h2>
-    <p>Likes feel nice but don&#x27;t pay the bills. Each month, track the numbers that lead to money: conversations started, calls booked, proposals sent and customers won, and where each one came from. Give it three months before you judge it, then double down on the post types and habits that start real conversations. Our <a href="../toolkit/break-even.html">pricing and break-even calculator</a> tells you how many customers you need each month, which turns &quot;am I doing enough on LinkedIn?&quot; into a question you can actually answer.</p>
+    <p>Likes feel nice but don&#x27;t pay the bills. Each month, track the numbers that lead to money: conversations started, calls booked, proposals sent and customers won, and where each one came from. Give it three months before you judge it, then double down on the post types and habits that start real conversations. Our <a href="../toolkit/break-even">pricing and break-even calculator</a> tells you how many customers you need each month, which turns &quot;am I doing enough on LinkedIn?&quot; into a question you can actually answer.</p>
 
     <h2>What to do next</h2>
-    <p>Write down who you&#x27;re trying to reach and what you&#x27;ll offer them on our free <a href="../toolkit/one-page-plan.html">one-page business plan</a>, then rewrite your headline and about section to match. For more ways to land early sales, see <a href="get-your-first-10-customers.html">how to get your first 10 customers</a> or everything in <a href="../start/first-customers.html">Stage 4: First customers</a>.</p>
+    <p>Write down who you&#x27;re trying to reach and what you&#x27;ll offer them on our free <a href="../toolkit/one-page-plan">one-page business plan</a>, then rewrite your headline and about section to match. For more ways to land early sales, see <a href="get-your-first-10-customers">how to get your first 10 customers</a> or everything in <a href="../start/first-customers">Stage 4: First customers</a>.</p>
 
     <h2>Frequently asked questions</h2>
     <div class="faq">
@@ -335,25 +360,25 @@ gtag('config', 'G-BXKBD9HYJM');
     <h2>Got a question this guide didn't answer?</h2>
     <p>Send it to Tim. The best questions get answered in a new guide or on the Just Start Podcast, without your name unless you want it.</p>
     <div class="hero-actions">
-      <a class="btn flame" href="../ask.html">Ask Tim</a>
+      <a class="btn flame" href="../ask">Ask Tim</a>
       <a class="btn light" href="../start/">See all six stages</a>
     </div>
   </div>
 <!-- GUIDE:NEXT -->
   <div class="related">
     <h2>Free tools</h2>
-    <a href="../toolkit/break-even.html"><span>Free tool</span><strong>Pricing and break-even calculator: work out what to charge and how many sales you need to cover your costs.</strong></a>
-    <a href="../toolkit/one-page-plan.html"><span>Free tool</span><strong>One-page business plan: fill in a plan that fits on one page. Save it, print it or share it.</strong></a>
+    <a href="../toolkit/break-even"><span>Free tool</span><strong>Pricing and break-even calculator: work out what to charge and how many sales you need to cover your costs.</strong></a>
+    <a href="../toolkit/one-page-plan"><span>Free tool</span><strong>One-page business plan: fill in a plan that fits on one page. Save it, print it or share it.</strong></a>
     <h2>From the podcast</h2>
-    <a href="../episodes/samu-mura-football-agent-signing-players.html"><span>Founder story · Samu Mura</span><strong>Samu Mura: “I just want to represent the ones I really believe in”</strong></a>
+    <a href="../episodes/samu-mura-football-agent-signing-players"><span>Founder story · Samu Mura</span><strong>Samu Mura: “I just want to represent the ones I really believe in”</strong></a>
     <h2>More on first customers</h2>
-    <a href="how-to-write-a-sales-message-that-gets-replies.html"><span>Guide · First customers</span><strong>How to write a sales message that gets replies</strong></a>
-    <a href="short-form-video-for-small-businesses.html"><span>Guide · First customers</span><strong>Short-form video for small businesses: how to use TikTok, Reels and Shorts</strong></a>
-    <a href="get-your-first-10-customers.html"><span>Guide · First customers</span><strong>How to get your first 10 customers (without an ad budget)</strong></a>
+    <a href="how-to-write-a-sales-message-that-gets-replies"><span>Guide · First customers</span><strong>How to write a sales message that gets replies</strong></a>
+    <a href="short-form-video-for-small-businesses"><span>Guide · First customers</span><strong>Short-form video for small businesses: how to use TikTok, Reels and Shorts</strong></a>
+    <a href="get-your-first-10-customers"><span>Guide · First customers</span><strong>How to get your first 10 customers (without an ad budget)</strong></a>
     <h2>Where next</h2>
-    <a href="../start/first-customers.html"><span>Stage 4 of 6</span><strong>Everything for “First customers”</strong></a>
-    <a href="../start/funding.html"><span>Next stage</span><strong>Stage 5: Fund it</strong></a>
-    <a href="../ask.html"><span>Ask Tim</span><strong>Still stuck? Send Tim your question</strong></a>
+    <a href="../start/first-customers"><span>Stage 4 of 6</span><strong>Everything for “First customers”</strong></a>
+    <a href="../start/funding"><span>Next stage</span><strong>Stage 5: Fund it</strong></a>
+    <a href="../ask"><span>Ask Tim</span><strong>Still stuck? Send Tim your question</strong></a>
   </div>
 <!-- /GUIDE:NEXT -->
 </section>
@@ -395,7 +420,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <footer class="site-footer">
   <div class="wrap">
     <div>
-      <a class="brand" href="../index.html">
+      <a class="brand" href="../">
         <img src="../logo-mark.png" alt="" width="44" height="44">
         <span>Just Start<small>PODCAST</small></span>
       </a>
@@ -408,21 +433,21 @@ gtag('config', 'G-BXKBD9HYJM');
         <li><a href="../for/">Who it's for</a></li>
         <li><a href="../guides/">All founder guides</a></li>
         <li><a href="../toolkit/">Free tools</a></li>
-        <li><a href="../ask.html">Ask Tim</a></li>
-        <li><a href="../stories.html">Founder stories</a></li>
+        <li><a href="../ask">Ask Tim</a></li>
+        <li><a href="../stories">Founder stories</a></li>
       </ul>
     </div>
     <div>
       <h4>Explore</h4>
       <ul>
-        <li><a href="../episode-guide.html">Episodes</a></li>
-        <li><a href="../articles.html">Articles</a></li>
+        <li><a href="../episode-guide">Episodes</a></li>
+        <li><a href="../articles">Articles</a></li>
         <li><a href="../guests/">Guests</a></li>
         <li><a href="../newsletter/">The Fan Line newsletter</a></li>
-        <li><a href="../about.html">About Tim and Eleanor</a></li>
-        <li><a href="../partners.html">Our partners</a></li>
-        <li><a href="../partner.html">Partner with us</a></li>
-        <li><a href="../editorial-standards.html">Editorial standards</a></li>
+        <li><a href="../about">About Tim and Eleanor</a></li>
+        <li><a href="../partners">Our partners</a></li>
+        <li><a href="../partner">Partner with us</a></li>
+        <li><a href="../editorial-standards">Editorial standards</a></li>
       </ul>
     </div>
     <div>
@@ -443,8 +468,8 @@ gtag('config', 'G-BXKBD9HYJM');
       </ul>
     </div>
     <div class="legal">
-      <span>© Tim Chase and Eleanor Hall · Just Start Podcast · <a href="../privacy.html">Privacy</a></span>
-      <span>Proudly partnered by <a href="../partners.html">Alloy Collectors</a></span>
+      <span>© Tim Chase and Eleanor Hall · Just Start Podcast · <a href="../privacy">Privacy</a></span>
+      <span>Proudly partnered by <a href="../partners">Alloy Collectors</a></span>
     </div>
   </div>
 </footer>
@@ -458,7 +483,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <!-- /SITE:FOOTER -->
 <!-- SITE:CONSENT -->
 <div class="consent" id="consent" hidden>
-  <p>We use analytics cookies to see which articles and episodes people read, so we can make more of what you like. <a href="../privacy.html">Privacy</a></p>
+  <p>We use analytics cookies to see which articles and episodes people read, so we can make more of what you like. <a href="../privacy">Privacy</a></p>
   <div><button type="button" class="btn cream" data-c="yes">Accept</button><button type="button" class="btn ghost" data-c="no">Decline</button></div>
 </div>
 <script>

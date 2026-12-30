@@ -92,6 +92,31 @@ gtag('js', new Date());
 gtag('config', 'G-BXKBD9HYJM');
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BXKBD9HYJM"></script>
+
+<script>
+/* Named results in Google Analytics (see TRACKING.md). Nothing typed into a form is ever sent. */
+(function () {
+  var send = function (name, data) { data.page = location.pathname; gtag('event', name, data); };
+  document.addEventListener('submit', function (e) {
+    var name = e.target.getAttribute && e.target.getAttribute('name');
+    var ev = { newsletter: 'newsletter_signup', ask: 'ask_tim_question', partner: 'partner_enquiry' }[name];
+    if (ev) send(ev, { form: name });
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href], [data-net], [data-copy], [data-native]');
+    if (!a) return;
+    if (a.closest('[data-share]')) {
+      send('share_article', { method: a.getAttribute('data-net') || (a.hasAttribute('data-copy') ? 'copy_link' : 'phone_share') });
+      return;
+    }
+    var h = a.href || '';
+    var listen = /open\.spotify\.com/.test(h) ? 'spotify' : /youtube\.com|youtu\.be/.test(h) ? 'youtube' : /audible\./.test(h) ? 'audible' : /podcasts\.apple\.com/.test(h) ? 'apple' : '';
+    var social = /tiktok\.com/.test(h) ? 'tiktok' : /instagram\.com/.test(h) ? 'instagram' : /linkedin\.com/.test(h) ? 'linkedin' : '';
+    if (listen) send('listen_click', { platform: listen });
+    else if (social) send('social_click', { platform: social });
+  });
+})();
+</script>
 <!-- /SITE:ANALYTICS -->
 </head>
 <body>
@@ -99,7 +124,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="../index.html">
+    <a class="brand" href="../">
       <img src="../logo-mark.png" alt="Just Start Podcast logo" width="44" height="44">
       <span>Just Start<small>PODCAST</small></span>
     </a>
@@ -107,11 +132,11 @@ gtag('config', 'G-BXKBD9HYJM');
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <a href="../start/" aria-current="page">Start here</a>
       <a href="../toolkit/">Free tools</a>
-      <a href="../ask.html">Ask Tim</a>
-      <a href="../stories.html">Founder stories</a>
-      <a href="../episode-guide.html">Podcast</a>
-      <a href="../partner.html">Partner with us</a>
-      <a class="btn flame" href="../index.html#listen">Listen</a>
+      <a href="../ask">Ask Tim</a>
+      <a href="../stories">Founder stories</a>
+      <a href="../episode-guide">Podcast</a>
+      <a href="../partner">Partner with us</a>
+      <a class="btn flame" href="../#listen">Listen</a>
     </nav>
   </div>
 </header>
@@ -125,7 +150,7 @@ gtag('config', 'G-BXKBD9HYJM');
       <h1 class="h-xl">Fund it</h1>
       <p class="lede">Bootstrapping, loans, grants and investors: what fits and when. How UK founders pay for the early days, and what each route really costs you.</p>
       <p class="stage-for"><b>This stage is for you if:</b> You need money to get going or to grow, and want to know your options.</p>
-      <p style="margin:0"><a class="btn light" href="index.html">← All six stages</a></p>
+      <p style="margin:0"><a class="btn light" href="./">← All six stages</a></p>
     </div>
   </div>
 </section>
@@ -133,10 +158,10 @@ gtag('config', 'G-BXKBD9HYJM');
   <div class="wrap">
     <div class="section-head"><div><span class="eyebrow">Stage 5 guides</span><h2 class="h-lg">Guides for this stage</h2></div></div>
     <div class="cards">
-<a class="card" href="../guides/how-to-pitch-to-angel-investors.html" data-cat="funding"><span class="cat">Guide · Fund it</span><div><h3>How to pitch to angel investors: a guide for UK founders</h3><p>What angel investors look for, what goes in a pitch deck, how to approach investors and the UK financial promotion rules to know before you pitch.</p></div><span class="foot"><span>30 Dec 2026</span><span>· 7 min read</span></span></a>
-<a class="card" href="../guides/seis-advance-assurance-explained.html" data-cat="funding"><span class="cat">Guide · Fund it</span><div><h3>SEIS advance assurance explained: what it is and how to apply</h3><p>What SEIS advance assurance is, whether your company can use SEIS, what HMRC asks for, how to apply and what happens after you issue shares.</p></div><span class="foot"><span>24 Dec 2026</span><span>· 6 min read</span></span></a>
-<a class="card" href="../guides/how-to-apply-for-a-start-up-loan.html" data-cat="funding"><span class="cat">Guide · Fund it</span><div><h3>How to apply for a Start Up Loan in the UK, step by step</h3><p>Who can apply, the £500 to £25,000 terms at a fixed 7.5%, the documents to prepare, and each step from first form to signed loan agreement.</p></div><span class="foot"><span>18 Dec 2026</span><span>· 7 min read</span></span></a>
-<a class="card" href="../guides/how-to-fund-a-startup-uk.html" data-cat="funding"><span class="cat">Guide · Fund it</span><div><h3>How to fund a startup in the UK: every option explained</h3><p>Bootstrapping, Start Up Loans, grants, friends and family, angels and SEIS: how each UK funding route works and what it costs you.</p></div><span class="foot"><span>13 Dec 2026</span><span>· 9 min read</span></span></a>
+<a class="card" href="../guides/how-to-pitch-to-angel-investors" data-cat="funding"><span class="cat">Guide · Fund it</span><div><h3>How to pitch to angel investors: a guide for UK founders</h3><p>What angel investors look for, what goes in a pitch deck, how to approach investors and the UK financial promotion rules to know before you pitch.</p></div><span class="foot"><span>30 Dec 2026</span><span>· 7 min read</span></span></a>
+<a class="card" href="../guides/seis-advance-assurance-explained" data-cat="funding"><span class="cat">Guide · Fund it</span><div><h3>SEIS advance assurance explained: what it is and how to apply</h3><p>What SEIS advance assurance is, whether your company can use SEIS, what HMRC asks for, how to apply and what happens after you issue shares.</p></div><span class="foot"><span>24 Dec 2026</span><span>· 6 min read</span></span></a>
+<a class="card" href="../guides/how-to-apply-for-a-start-up-loan" data-cat="funding"><span class="cat">Guide · Fund it</span><div><h3>How to apply for a Start Up Loan in the UK, step by step</h3><p>Who can apply, the £500 to £25,000 terms at a fixed 7.5%, the documents to prepare, and each step from first form to signed loan agreement.</p></div><span class="foot"><span>18 Dec 2026</span><span>· 7 min read</span></span></a>
+<a class="card" href="../guides/how-to-fund-a-startup-uk" data-cat="funding"><span class="cat">Guide · Fund it</span><div><h3>How to fund a startup in the UK: every option explained</h3><p>Bootstrapping, Start Up Loans, grants, friends and family, angels and SEIS: how each UK funding route works and what it costs you.</p></div><span class="foot"><span>13 Dec 2026</span><span>· 9 min read</span></span></a>
     </div>
   </div>
 </section>
@@ -144,22 +169,22 @@ gtag('config', 'G-BXKBD9HYJM');
   <div class="wrap">
     <div class="section-head"><div><span class="eyebrow">Free tools</span><h2 class="h-lg">Do it now</h2></div></div>
     <div class="tool-grid">
-<a class="tool-card" href="../toolkit/break-even.html"><span class="cat">Free tool</span><strong>Pricing and break-even calculator</strong><span>Work out what to charge and how many sales you need to cover your costs.</span><span class="go">Open the tool →</span></a>
-<a class="tool-card" href="../toolkit/one-page-plan.html"><span class="cat">Free tool</span><strong>One-page business plan</strong><span>Fill in a plan that fits on one page. Save it, print it or share it.</span><span class="go">Open the tool →</span></a>
+<a class="tool-card" href="../toolkit/break-even"><span class="cat">Free tool</span><strong>Pricing and break-even calculator</strong><span>Work out what to charge and how many sales you need to cover your costs.</span><span class="go">Open the tool →</span></a>
+<a class="tool-card" href="../toolkit/one-page-plan"><span class="cat">Free tool</span><strong>One-page business plan</strong><span>Fill in a plan that fits on one page. Save it, print it or share it.</span><span class="go">Open the tool →</span></a>
     </div>
   </div>
 </section>
 <section class="section">
   <div class="wrap">
-    <div class="section-head"><div><span class="eyebrow">From the podcast</span><h2 class="h-lg">Founders who&#x27;ve been here</h2></div><a class="btn ghost" href="../stories.html">All founder stories</a></div>
+    <div class="section-head"><div><span class="eyebrow">From the podcast</span><h2 class="h-lg">Founders who&#x27;ve been here</h2></div><a class="btn ghost" href="../stories">All founder stories</a></div>
     <div class="cards">
-<a class="card" href="../episodes/ryan-sparrowhawk-cancer-scare-start-business.html" data-cat="founders"><span class="cat">Founders · Ryan Sparrowhawk</span><div><h3>Ryan Sparrowhawk: “If I don&#x27;t change anything now, I never will”</h3><p>The LevelledUp founder on the cancer scare that made him go all in on his business, and why he still made a plan before leaving the bank.</p></div><span class="foot"><span>11 Dec 2026</span><span>· 6 min read</span></span></a>
+<a class="card" href="../episodes/ryan-sparrowhawk-cancer-scare-start-business" data-cat="founders"><span class="cat">Founders · Ryan Sparrowhawk</span><div><h3>Ryan Sparrowhawk: “If I don&#x27;t change anything now, I never will”</h3><p>The LevelledUp founder on the cancer scare that made him go all in on his business, and why he still made a plan before leaving the bank.</p></div><span class="foot"><span>11 Dec 2026</span><span>· 6 min read</span></span></a>
     </div>
   </div>
 </section>
 <section class="section tight">
   <div class="wrap">
-    <nav class="stage-nav" aria-label="Stages"><a href="first-customers.html"><span>← Stage 4</span><strong>First customers</strong></a><a class="next" href="grow.html"><span>Stage 6 →</span><strong>Grow it</strong></a></nav>
+    <nav class="stage-nav" aria-label="Stages"><a href="first-customers"><span>← Stage 4</span><strong>First customers</strong></a><a class="next" href="grow"><span>Stage 6 →</span><strong>Grow it</strong></a></nav>
   </div>
 </section>
 <section class="section tight">
@@ -167,7 +192,7 @@ gtag('config', 'G-BXKBD9HYJM');
     <div class="ask-band">
       <div><span class="eyebrow">Ask Tim</span><h2 class="h-lg">Stuck on something?</h2>
       <p>Send Tim your business question. The best ones get answered in a guide or on the podcast, without your name unless you want it.</p></div>
-      <div class="btn-row"><a class="btn flame" href="../ask.html">Ask a question</a></div>
+      <div class="btn-row"><a class="btn flame" href="../ask">Ask a question</a></div>
     </div>
   </div>
 </section>
@@ -177,7 +202,7 @@ gtag('config', 'G-BXKBD9HYJM');
   <label class="hp" for="nl-email-stage-funding">Email address</label>
   <input id="nl-email-stage-funding" name="email_address" type="email" required autocomplete="email" placeholder="Your email address">
   <button class="btn flame" type="submit">Sign me up</button>
-  <p class="nl-note">Free, one email every Friday. Unsubscribe in one click. We only use your email to send The Fan Line. <a href="/privacy.html">Privacy</a></p>
+  <p class="nl-note">Free, one email every Friday. Unsubscribe in one click. We only use your email to send The Fan Line. <a href="/privacy">Privacy</a></p>
 </form></div>
   </div>
 </section>
@@ -187,7 +212,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <footer class="site-footer">
   <div class="wrap">
     <div>
-      <a class="brand" href="../index.html">
+      <a class="brand" href="../">
         <img src="../logo-mark.png" alt="" width="44" height="44">
         <span>Just Start<small>PODCAST</small></span>
       </a>
@@ -200,21 +225,21 @@ gtag('config', 'G-BXKBD9HYJM');
         <li><a href="../for/">Who it's for</a></li>
         <li><a href="../guides/">All founder guides</a></li>
         <li><a href="../toolkit/">Free tools</a></li>
-        <li><a href="../ask.html">Ask Tim</a></li>
-        <li><a href="../stories.html">Founder stories</a></li>
+        <li><a href="../ask">Ask Tim</a></li>
+        <li><a href="../stories">Founder stories</a></li>
       </ul>
     </div>
     <div>
       <h4>Explore</h4>
       <ul>
-        <li><a href="../episode-guide.html">Episodes</a></li>
-        <li><a href="../articles.html">Articles</a></li>
+        <li><a href="../episode-guide">Episodes</a></li>
+        <li><a href="../articles">Articles</a></li>
         <li><a href="../guests/">Guests</a></li>
         <li><a href="../newsletter/">The Fan Line newsletter</a></li>
-        <li><a href="../about.html">About Tim and Eleanor</a></li>
-        <li><a href="../partners.html">Our partners</a></li>
-        <li><a href="../partner.html">Partner with us</a></li>
-        <li><a href="../editorial-standards.html">Editorial standards</a></li>
+        <li><a href="../about">About Tim and Eleanor</a></li>
+        <li><a href="../partners">Our partners</a></li>
+        <li><a href="../partner">Partner with us</a></li>
+        <li><a href="../editorial-standards">Editorial standards</a></li>
       </ul>
     </div>
     <div>
@@ -235,8 +260,8 @@ gtag('config', 'G-BXKBD9HYJM');
       </ul>
     </div>
     <div class="legal">
-      <span>© Tim Chase and Eleanor Hall · Just Start Podcast · <a href="../privacy.html">Privacy</a></span>
-      <span>Proudly partnered by <a href="../partners.html">Alloy Collectors</a></span>
+      <span>© Tim Chase and Eleanor Hall · Just Start Podcast · <a href="../privacy">Privacy</a></span>
+      <span>Proudly partnered by <a href="../partners">Alloy Collectors</a></span>
     </div>
   </div>
 </footer>
@@ -250,7 +275,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <!-- /SITE:FOOTER -->
 <!-- SITE:CONSENT -->
 <div class="consent" id="consent" hidden>
-  <p>We use analytics cookies to see which articles and episodes people read, so we can make more of what you like. <a href="../privacy.html">Privacy</a></p>
+  <p>We use analytics cookies to see which articles and episodes people read, so we can make more of what you like. <a href="../privacy">Privacy</a></p>
   <div><button type="button" class="btn cream" data-c="yes">Accept</button><button type="button" class="btn ghost" data-c="no">Decline</button></div>
 </div>
 <script>

@@ -24,6 +24,31 @@ gtag('js', new Date());
 gtag('config', 'G-BXKBD9HYJM');
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BXKBD9HYJM"></script>
+
+<script>
+/* Named results in Google Analytics (see TRACKING.md). Nothing typed into a form is ever sent. */
+(function () {
+  var send = function (name, data) { data.page = location.pathname; gtag('event', name, data); };
+  document.addEventListener('submit', function (e) {
+    var name = e.target.getAttribute && e.target.getAttribute('name');
+    var ev = { newsletter: 'newsletter_signup', ask: 'ask_tim_question', partner: 'partner_enquiry' }[name];
+    if (ev) send(ev, { form: name });
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href], [data-net], [data-copy], [data-native]');
+    if (!a) return;
+    if (a.closest('[data-share]')) {
+      send('share_article', { method: a.getAttribute('data-net') || (a.hasAttribute('data-copy') ? 'copy_link' : 'phone_share') });
+      return;
+    }
+    var h = a.href || '';
+    var listen = /open\.spotify\.com/.test(h) ? 'spotify' : /youtube\.com|youtu\.be/.test(h) ? 'youtube' : /audible\./.test(h) ? 'audible' : /podcasts\.apple\.com/.test(h) ? 'apple' : '';
+    var social = /tiktok\.com/.test(h) ? 'tiktok' : /instagram\.com/.test(h) ? 'instagram' : /linkedin\.com/.test(h) ? 'linkedin' : '';
+    if (listen) send('listen_click', { platform: listen });
+    else if (social) send('social_click', { platform: social });
+  });
+})();
+</script>
 <!-- /SITE:ANALYTICS -->
 </head>
 <body>
@@ -31,7 +56,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="index.html">
+    <a class="brand" href="./">
       <img src="logo-mark.png" alt="Just Start Podcast logo" width="44" height="44">
       <span>Just Start<small>PODCAST</small></span>
     </a>
@@ -39,11 +64,11 @@ gtag('config', 'G-BXKBD9HYJM');
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <a href="start/">Start here</a>
       <a href="toolkit/">Free tools</a>
-      <a href="ask.html">Ask Tim</a>
-      <a href="stories.html">Founder stories</a>
-      <a href="episode-guide.html">Podcast</a>
-      <a href="partner.html">Partner with us</a>
-      <a class="btn flame" href="index.html#listen">Listen</a>
+      <a href="ask">Ask Tim</a>
+      <a href="stories">Founder stories</a>
+      <a href="episode-guide">Podcast</a>
+      <a href="partner">Partner with us</a>
+      <a class="btn flame" href="./#listen">Listen</a>
     </nav>
   </div>
 </header>
@@ -56,7 +81,7 @@ gtag('config', 'G-BXKBD9HYJM');
     <h1 class="h-lg">Editorial standards and corrections</h1>
     <p>The Just Start newsdesk publishes short news reports on the abuse of players, coaches and officials, and on fan engagement: the campaigns, supporter initiatives and club–fan moments shaping the game. It is part of the Just Start Podcast, run by Tim Chase and Eleanor Hall.</p>
     <h2 class="h-md" style="margin-top:28px">Who edits the newsdesk</h2>
-    <p>Newsdesk reports are prepared quickly with the help of AI tools, following the rules on this page, and published under the name of one of our editors, <a href="about.html#hosts">Tim Chase or Eleanor Hall</a>. The named editor is responsible for the report and reviews it after publication, and any errors are corrected as set out below.</p>
+    <p>Newsdesk reports are prepared quickly with the help of AI tools, following the rules on this page, and published under the name of one of our editors, <a href="about#hosts">Tim Chase or Eleanor Hall</a>. The named editor is responsible for the report and reviews it after publication, and any errors are corrected as set out below.</p>
     <p><strong>Disclosure:</strong> Tim is the founder and CEO of Striver, an abuse-free social media platform for football fans, and Eleanor is its Commercial Director. Online abuse is a subject they work on every day. Our reports do not promote Striver, and if a story involves Striver directly we will say so in the article.</p>
     <h2 class="h-md" style="margin-top:28px">Sourcing</h2>
     <p>We report only what has been published by reputable news organisations, or said publicly by clubs, leagues, governing bodies, police, prosecutors or courts. Every report attributes its claims and links to every source we used, so readers can check our work. We do not publish rumour or unverified social media claims.</p>
@@ -67,7 +92,7 @@ gtag('config', 'G-BXKBD9HYJM');
     <h2 class="h-md" style="margin-top:28px">Independence and opinion</h2>
     <p>News reports are factual. Where we add the Just Start perspective, it is clearly marked under "Why it matters". We don't take political sides, and we never suggest that a podcast guest has commented on a story when they haven't.</p>
     <h2 class="h-md" style="margin-top:28px">Corrections</h2>
-    <p>If we get something wrong, we correct it promptly and note the correction at the end of the article. To report an error or request a correction, use the form on our <a href="partners.html#contact">Partners page</a> and include the article link.</p>
+    <p>If we get something wrong, we correct it promptly and note the correction at the end of the article. To report an error or request a correction, use the form on our <a href="partners#contact">Partners page</a> and include the article link.</p>
     <p style="margin-top:20px; font-size:14px; color:var(--muted)">Last updated December 2026.</p>
   </div>
 </section>
@@ -77,7 +102,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <footer class="site-footer">
   <div class="wrap">
     <div>
-      <a class="brand" href="index.html">
+      <a class="brand" href="./">
         <img src="logo-mark.png" alt="" width="44" height="44">
         <span>Just Start<small>PODCAST</small></span>
       </a>
@@ -90,21 +115,21 @@ gtag('config', 'G-BXKBD9HYJM');
         <li><a href="for/">Who it's for</a></li>
         <li><a href="guides/">All founder guides</a></li>
         <li><a href="toolkit/">Free tools</a></li>
-        <li><a href="ask.html">Ask Tim</a></li>
-        <li><a href="stories.html">Founder stories</a></li>
+        <li><a href="ask">Ask Tim</a></li>
+        <li><a href="stories">Founder stories</a></li>
       </ul>
     </div>
     <div>
       <h4>Explore</h4>
       <ul>
-        <li><a href="episode-guide.html">Episodes</a></li>
-        <li><a href="articles.html">Articles</a></li>
+        <li><a href="episode-guide">Episodes</a></li>
+        <li><a href="articles">Articles</a></li>
         <li><a href="guests/">Guests</a></li>
         <li><a href="newsletter/">The Fan Line newsletter</a></li>
-        <li><a href="about.html">About Tim and Eleanor</a></li>
-        <li><a href="partners.html">Our partners</a></li>
-        <li><a href="partner.html">Partner with us</a></li>
-        <li><a href="editorial-standards.html">Editorial standards</a></li>
+        <li><a href="about">About Tim and Eleanor</a></li>
+        <li><a href="partners">Our partners</a></li>
+        <li><a href="partner">Partner with us</a></li>
+        <li><a href="editorial-standards">Editorial standards</a></li>
       </ul>
     </div>
     <div>
@@ -125,8 +150,8 @@ gtag('config', 'G-BXKBD9HYJM');
       </ul>
     </div>
     <div class="legal">
-      <span>© Tim Chase and Eleanor Hall · Just Start Podcast · <a href="privacy.html">Privacy</a></span>
-      <span>Proudly partnered by <a href="partners.html">Alloy Collectors</a></span>
+      <span>© Tim Chase and Eleanor Hall · Just Start Podcast · <a href="privacy">Privacy</a></span>
+      <span>Proudly partnered by <a href="partners">Alloy Collectors</a></span>
     </div>
   </div>
 </footer>
@@ -140,7 +165,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <!-- /SITE:FOOTER -->
 <!-- SITE:CONSENT -->
 <div class="consent" id="consent" hidden>
-  <p>We use analytics cookies to see which articles and episodes people read, so we can make more of what you like. <a href="privacy.html">Privacy</a></p>
+  <p>We use analytics cookies to see which articles and episodes people read, so we can make more of what you like. <a href="privacy">Privacy</a></p>
   <div><button type="button" class="btn cream" data-c="yes">Accept</button><button type="button" class="btn ghost" data-c="no">Decline</button></div>
 </div>
 <script>

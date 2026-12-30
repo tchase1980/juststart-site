@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sole trader or limited company? How to set up a UK business (2026) | Just Start</title>
+<title>Sole trader or limited company? How to choose (UK 2026)</title>
 <meta name="description" content="Sole trader or limited company in the UK: costs, tax, deadlines and paperwork for 2026/27, including the £1,000 trading allowance, the £100 Companies House fee and Making Tax Digital.">
 <meta name="keywords" content="sole trader or limited company, set up a business UK, register as self-employed, Companies House fee 2026, trading allowance, Making Tax Digital">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -146,6 +146,31 @@ gtag('js', new Date());
 gtag('config', 'G-BXKBD9HYJM');
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BXKBD9HYJM"></script>
+
+<script>
+/* Named results in Google Analytics (see TRACKING.md). Nothing typed into a form is ever sent. */
+(function () {
+  var send = function (name, data) { data.page = location.pathname; gtag('event', name, data); };
+  document.addEventListener('submit', function (e) {
+    var name = e.target.getAttribute && e.target.getAttribute('name');
+    var ev = { newsletter: 'newsletter_signup', ask: 'ask_tim_question', partner: 'partner_enquiry' }[name];
+    if (ev) send(ev, { form: name });
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href], [data-net], [data-copy], [data-native]');
+    if (!a) return;
+    if (a.closest('[data-share]')) {
+      send('share_article', { method: a.getAttribute('data-net') || (a.hasAttribute('data-copy') ? 'copy_link' : 'phone_share') });
+      return;
+    }
+    var h = a.href || '';
+    var listen = /open\.spotify\.com/.test(h) ? 'spotify' : /youtube\.com|youtu\.be/.test(h) ? 'youtube' : /audible\./.test(h) ? 'audible' : /podcasts\.apple\.com/.test(h) ? 'apple' : '';
+    var social = /tiktok\.com/.test(h) ? 'tiktok' : /instagram\.com/.test(h) ? 'instagram' : /linkedin\.com/.test(h) ? 'linkedin' : '';
+    if (listen) send('listen_click', { platform: listen });
+    else if (social) send('social_click', { platform: social });
+  });
+})();
+</script>
 <!-- /SITE:ANALYTICS -->
 </head>
 <body class="read">
@@ -153,7 +178,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="../index.html">
+    <a class="brand" href="../">
       <img src="../logo-mark.png" alt="Just Start Podcast logo" width="44" height="44">
       <span>Just Start<small>PODCAST</small></span>
     </a>
@@ -161,11 +186,11 @@ gtag('config', 'G-BXKBD9HYJM');
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <a href="../start/" aria-current="page">Start here</a>
       <a href="../toolkit/">Free tools</a>
-      <a href="../ask.html">Ask Tim</a>
-      <a href="../stories.html">Founder stories</a>
-      <a href="../episode-guide.html">Podcast</a>
-      <a href="../partner.html">Partner with us</a>
-      <a class="btn flame" href="../index.html#listen">Listen</a>
+      <a href="../ask">Ask Tim</a>
+      <a href="../stories">Founder stories</a>
+      <a href="../episode-guide">Podcast</a>
+      <a href="../partner">Partner with us</a>
+      <a class="btn flame" href="../#listen">Listen</a>
     </nav>
   </div>
 </header>
@@ -173,12 +198,12 @@ gtag('config', 'G-BXKBD9HYJM');
 
 <section class="story-hero">
   <div class="story-hero-inner">
-    <div class="crumbs"><a href="../index.html">Just Start</a><span>/</span><a href="../start/">Start here</a><span>/</span><a href="../start/set-up.html">Stage 3: Set it up</a></div>
+    <div class="crumbs"><a href="../">Just Start</a><span>/</span><a href="../start/">Start here</a><span>/</span><a href="../start/set-up">Stage 3: Set it up</a></div>
     <h1>Sole trader or limited company? How to set up a business in the UK</h1>
     <p class="dek">It&#x27;s the first official decision most founders make, and it&#x27;s simpler than it looks. Here&#x27;s how the two main options compare, what each costs, and the deadlines you can&#x27;t miss.</p>
     <div class="byline">
       <img src="../logo.jpg" alt="" width="40" height="40">
-      <span>By <a href="../editorial-standards.html" style="color:inherit"><strong>the Just Start team</strong></a></span>
+      <span>By <a href="../editorial-standards" style="color:inherit"><strong>the Just Start team</strong></a></span>
       <time class="dot" datetime="2026-12-13">13 December 2026</time>
       <span class="dot">9 min read</span>
     </div>
@@ -257,8 +282,8 @@ gtag('config', 'G-BXKBD9HYJM');
     </ul>
 
     <h2>Keep a safety net</h2>
-    <p>Setting up properly is about protecting yourself as much as the business. Ryan Sparrowhawk, founder of LevelledUp, planned his move with a year's sabbatical and a job to go back to if it went wrong. “How can I give myself six or 12 months to be able to go and do this full time, and not worry about it if it all goes wrong?” was the question he asked himself. <a href="../episodes/ryan-sparrowhawk-cancer-scare-start-business.html">Read Ryan's story</a>.</p>
-    <p>Work through every step in order with our free <a href="../toolkit/launch-checklist.html">UK launch checklist</a>.</p>
+    <p>Setting up properly is about protecting yourself as much as the business. Ryan Sparrowhawk, founder of LevelledUp, planned his move with a year's sabbatical and a job to go back to if it went wrong. “How can I give myself six or 12 months to be able to go and do this full time, and not worry about it if it all goes wrong?” was the question he asked himself. <a href="../episodes/ryan-sparrowhawk-cancer-scare-start-business">Read Ryan's story</a>.</p>
+    <p>Work through every step in order with our free <a href="../toolkit/launch-checklist">UK launch checklist</a>.</p>
 
     <h2>Frequently asked questions</h2>
     <div class="faq">
@@ -312,25 +337,25 @@ gtag('config', 'G-BXKBD9HYJM');
     <h2>Got a question this guide didn't answer?</h2>
     <p>Send it to Tim. The best questions get answered in a new guide or on the Just Start Podcast, without your name unless you want it.</p>
     <div class="hero-actions">
-      <a class="btn flame" href="../ask.html">Ask Tim</a>
+      <a class="btn flame" href="../ask">Ask Tim</a>
       <a class="btn light" href="../start/">See all six stages</a>
     </div>
   </div>
 <!-- GUIDE:NEXT -->
   <div class="related">
     <h2>Free tools</h2>
-    <a href="../toolkit/launch-checklist.html"><span>Free tool</span><strong>UK launch checklist: every set-up job for a UK business in order: tick them off as you go.</strong></a>
-    <a href="../toolkit/break-even.html"><span>Free tool</span><strong>Pricing and break-even calculator: work out what to charge and how many sales you need to cover your costs.</strong></a>
+    <a href="../toolkit/launch-checklist"><span>Free tool</span><strong>UK launch checklist: every set-up job for a UK business in order: tick them off as you go.</strong></a>
+    <a href="../toolkit/break-even"><span>Free tool</span><strong>Pricing and break-even calculator: work out what to charge and how many sales you need to cover your costs.</strong></a>
     <h2>From the podcast</h2>
-    <a href="../episodes/ryan-sparrowhawk-cancer-scare-start-business.html"><span>Founder story · Ryan Sparrowhawk</span><strong>Ryan Sparrowhawk: “If I don&#x27;t change anything now, I never will”</strong></a>
+    <a href="../episodes/ryan-sparrowhawk-cancer-scare-start-business"><span>Founder story · Ryan Sparrowhawk</span><strong>Ryan Sparrowhawk: “If I don&#x27;t change anything now, I never will”</strong></a>
     <h2>More on set it up</h2>
-    <a href="do-i-need-to-register-for-vat.html"><span>Guide · Set it up</span><strong>Do I need to register for VAT? A plain-English guide for UK small businesses</strong></a>
-    <a href="how-to-pay-yourself-from-a-limited-company.html"><span>Guide · Set it up</span><strong>How to pay yourself from a limited company in the UK</strong></a>
-    <a href="how-to-register-a-limited-company.html"><span>Guide · Set it up</span><strong>How to register a limited company in the UK, step by step</strong></a>
+    <a href="do-i-need-to-register-for-vat"><span>Guide · Set it up</span><strong>Do I need to register for VAT? A plain-English guide for UK small businesses</strong></a>
+    <a href="how-to-pay-yourself-from-a-limited-company"><span>Guide · Set it up</span><strong>How to pay yourself from a limited company in the UK</strong></a>
+    <a href="how-to-register-a-limited-company"><span>Guide · Set it up</span><strong>How to register a limited company in the UK, step by step</strong></a>
     <h2>Where next</h2>
-    <a href="../start/set-up.html"><span>Stage 3 of 6</span><strong>Everything for “Set it up”</strong></a>
-    <a href="../start/first-customers.html"><span>Next stage</span><strong>Stage 4: First customers</strong></a>
-    <a href="../ask.html"><span>Ask Tim</span><strong>Still stuck? Send Tim your question</strong></a>
+    <a href="../start/set-up"><span>Stage 3 of 6</span><strong>Everything for “Set it up”</strong></a>
+    <a href="../start/first-customers"><span>Next stage</span><strong>Stage 4: First customers</strong></a>
+    <a href="../ask"><span>Ask Tim</span><strong>Still stuck? Send Tim your question</strong></a>
   </div>
 <!-- /GUIDE:NEXT -->
 </section>
@@ -372,7 +397,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <footer class="site-footer">
   <div class="wrap">
     <div>
-      <a class="brand" href="../index.html">
+      <a class="brand" href="../">
         <img src="../logo-mark.png" alt="" width="44" height="44">
         <span>Just Start<small>PODCAST</small></span>
       </a>
@@ -385,21 +410,21 @@ gtag('config', 'G-BXKBD9HYJM');
         <li><a href="../for/">Who it's for</a></li>
         <li><a href="../guides/">All founder guides</a></li>
         <li><a href="../toolkit/">Free tools</a></li>
-        <li><a href="../ask.html">Ask Tim</a></li>
-        <li><a href="../stories.html">Founder stories</a></li>
+        <li><a href="../ask">Ask Tim</a></li>
+        <li><a href="../stories">Founder stories</a></li>
       </ul>
     </div>
     <div>
       <h4>Explore</h4>
       <ul>
-        <li><a href="../episode-guide.html">Episodes</a></li>
-        <li><a href="../articles.html">Articles</a></li>
+        <li><a href="../episode-guide">Episodes</a></li>
+        <li><a href="../articles">Articles</a></li>
         <li><a href="../guests/">Guests</a></li>
         <li><a href="../newsletter/">The Fan Line newsletter</a></li>
-        <li><a href="../about.html">About Tim and Eleanor</a></li>
-        <li><a href="../partners.html">Our partners</a></li>
-        <li><a href="../partner.html">Partner with us</a></li>
-        <li><a href="../editorial-standards.html">Editorial standards</a></li>
+        <li><a href="../about">About Tim and Eleanor</a></li>
+        <li><a href="../partners">Our partners</a></li>
+        <li><a href="../partner">Partner with us</a></li>
+        <li><a href="../editorial-standards">Editorial standards</a></li>
       </ul>
     </div>
     <div>
@@ -420,8 +445,8 @@ gtag('config', 'G-BXKBD9HYJM');
       </ul>
     </div>
     <div class="legal">
-      <span>© Tim Chase and Eleanor Hall · Just Start Podcast · <a href="../privacy.html">Privacy</a></span>
-      <span>Proudly partnered by <a href="../partners.html">Alloy Collectors</a></span>
+      <span>© Tim Chase and Eleanor Hall · Just Start Podcast · <a href="../privacy">Privacy</a></span>
+      <span>Proudly partnered by <a href="../partners">Alloy Collectors</a></span>
     </div>
   </div>
 </footer>
@@ -435,7 +460,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <!-- /SITE:FOOTER -->
 <!-- SITE:CONSENT -->
 <div class="consent" id="consent" hidden>
-  <p>We use analytics cookies to see which articles and episodes people read, so we can make more of what you like. <a href="../privacy.html">Privacy</a></p>
+  <p>We use analytics cookies to see which articles and episodes people read, so we can make more of what you like. <a href="../privacy">Privacy</a></p>
   <div><button type="button" class="btn cream" data-c="yes">Accept</button><button type="button" class="btn ghost" data-c="no">Decline</button></div>
 </div>
 <script>

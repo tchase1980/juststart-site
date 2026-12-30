@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ryan Sparrowhawk on getting sacked and learning from failure | Just Start Podcast</title>
+<title>Ryan Sparrowhawk on getting sacked and learning from failure</title>
 <meta name="description" content="LevelledUp founder Ryan Sparrowhawk on being sacked from his first job within 24 hours, why failure drives success, and why you don't have to be a yes man.">
 <meta name="keywords" content="Ryan Sparrowhawk, LevelledUp, favourite failure, sacked from first job, learning from failure, yes man, Tim Chase, Striver, Just Start Podcast">
 <link rel="canonical" href="https://juststartpodcast.com/episodes/ryan-sparrowhawk-favourite-failure-sacked">
@@ -103,6 +103,31 @@ gtag('js', new Date());
 gtag('config', 'G-BXKBD9HYJM');
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BXKBD9HYJM"></script>
+
+<script>
+/* Named results in Google Analytics (see TRACKING.md). Nothing typed into a form is ever sent. */
+(function () {
+  var send = function (name, data) { data.page = location.pathname; gtag('event', name, data); };
+  document.addEventListener('submit', function (e) {
+    var name = e.target.getAttribute && e.target.getAttribute('name');
+    var ev = { newsletter: 'newsletter_signup', ask: 'ask_tim_question', partner: 'partner_enquiry' }[name];
+    if (ev) send(ev, { form: name });
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href], [data-net], [data-copy], [data-native]');
+    if (!a) return;
+    if (a.closest('[data-share]')) {
+      send('share_article', { method: a.getAttribute('data-net') || (a.hasAttribute('data-copy') ? 'copy_link' : 'phone_share') });
+      return;
+    }
+    var h = a.href || '';
+    var listen = /open\.spotify\.com/.test(h) ? 'spotify' : /youtube\.com|youtu\.be/.test(h) ? 'youtube' : /audible\./.test(h) ? 'audible' : /podcasts\.apple\.com/.test(h) ? 'apple' : '';
+    var social = /tiktok\.com/.test(h) ? 'tiktok' : /instagram\.com/.test(h) ? 'instagram' : /linkedin\.com/.test(h) ? 'linkedin' : '';
+    if (listen) send('listen_click', { platform: listen });
+    else if (social) send('social_click', { platform: social });
+  });
+})();
+</script>
 <!-- /SITE:ANALYTICS -->
 </head>
 <body class="read">
@@ -111,7 +136,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="../index.html">
+    <a class="brand" href="../">
       <img src="../logo-mark.png" alt="Just Start Podcast logo" width="44" height="44">
       <span>Just Start<small>PODCAST</small></span>
     </a>
@@ -119,11 +144,11 @@ gtag('config', 'G-BXKBD9HYJM');
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <a href="../start/">Start here</a>
       <a href="../toolkit/">Free tools</a>
-      <a href="../ask.html">Ask Tim</a>
-      <a href="../stories.html">Founder stories</a>
-      <a href="../episode-guide.html">Podcast</a>
-      <a href="../partner.html">Partner with us</a>
-      <a class="btn flame" href="../index.html#listen">Listen</a>
+      <a href="../ask">Ask Tim</a>
+      <a href="../stories">Founder stories</a>
+      <a href="../episode-guide">Podcast</a>
+      <a href="../partner">Partner with us</a>
+      <a class="btn flame" href="../#listen">Listen</a>
     </nav>
   </div>
 </header>
@@ -131,7 +156,7 @@ gtag('config', 'G-BXKBD9HYJM');
 
 <section class="story-hero">
   <div class="story-hero-inner">
-    <div class="crumbs"><a href="../index.html">Just Start</a><span>/</span><span>Founders</span><span>/</span><span>Ryan Sparrowhawk</span></div>
+    <div class="crumbs"><a href="../">Just Start</a><span>/</span><span>Founders</span><span>/</span><span>Ryan Sparrowhawk</span></div>
     <h1>Ryan Sparrowhawk: “The world doesn't owe you a favour”</h1>
     <p class="dek">Asked for his favourite failure, the LevelledUp founder went back to the first job he lost within 24 hours. Then Tim Chase remembered the round of golf that cost him his.</p>
     <div class="byline">
@@ -180,8 +205,8 @@ gtag('config', 'G-BXKBD9HYJM');
 <!-- /SITE:CLIP -->
 
     <h2>Who is Ryan Sparrowhawk?</h2>
-    <p>Ryan Sparrowhawk is the founder of LevelledUp, a gaming channel and trading platform for EA Sports FC that helps players earn in-game coins instead of spending real money on packs. He built it alongside a career in banking, and he has already told Tim Chase about <a href="ryan-sparrowhawk-cancer-scare-start-business.html">the cancer scare that pushed him to go all in on LevelledUp</a>.</p>
-    <p>He also helped Tim put on <a href="ryan-sparrowhawk-striveaid-charity-match-gilberto-silva.html">StriveAid, the charity football match</a> captained by Gilberto Silva and Roberto Carlos. Ryan describes it as his one real success in staging an event, and he is quick to say how close it came to not happening. A few weeks out, he says, they were still asking themselves whether they could pull it off.</p>
+    <p>Ryan Sparrowhawk is the founder of LevelledUp, a gaming channel and trading platform for EA Sports FC that helps players earn in-game coins instead of spending real money on packs. He built it alongside a career in banking, and he has already told Tim Chase about <a href="ryan-sparrowhawk-cancer-scare-start-business">the cancer scare that pushed him to go all in on LevelledUp</a>.</p>
+    <p>He also helped Tim put on <a href="ryan-sparrowhawk-striveaid-charity-match-gilberto-silva">StriveAid, the charity football match</a> captained by Gilberto Silva and Roberto Carlos. Ryan describes it as his one real success in staging an event, and he is quick to say how close it came to not happening. A few weeks out, he says, they were still asking themselves whether they could pull it off.</p>
     <p>So when Tim turned the Just Start Podcast conversation to failure, Ryan had plenty to draw on. What followed was an unusually honest exchange between two founders, each trying to top the other with the moment they got it most wrong.</p>
 
     <h2>A failed driving test and a day of sulking</h2>
@@ -272,20 +297,20 @@ gtag('config', 'G-BXKBD9HYJM');
     <p>See Tim Chase tell Ryan Sparrowhawk how a round of golf cost him his first job in the original clip, and catch new clips from every Just Start episode on TikTok.</p>
     <div class="hero-actions">
       <a class="btn flame" href="https://www.tiktok.com/@juststartpodcastc/video/7705429875720523041">Watch on TikTok ↗</a>
-      <a class="btn light" href="../index.html#signup">Get new episodes by email</a>
+      <a class="btn light" href="../#signup">Get new episodes by email</a>
     </div>
   </div>
 <!-- SITE:RELATED -->
   <div class="related">
     <h2>More from Ryan Sparrowhawk</h2>
-    <a href="../episodes/ryan-sparrowhawk-striveaid-charity-match-gilberto-silva.html"><span>Founders</span><strong>Ryan Sparrowhawk: “No one can ever take that away from you”</strong></a>
-    <a href="../episodes/ryan-sparrowhawk-levelledup-hobby-to-business.html"><span>Founders</span><strong>Ryan Sparrowhawk: “If you help good people and they grow, they&#x27;ll help you back”</strong></a>
-    <a href="../episodes/ryan-sparrowhawk-fifa-trading-lost-8-million-coins.html"><span>Founders</span><strong>Ryan Sparrowhawk: “If you don&#x27;t make the losses, you don&#x27;t make the profits”</strong></a>
-    <a href="../episodes/ryan-sparrowhawk-cancer-scare-start-business.html"><span>Founders</span><strong>Ryan Sparrowhawk: “If I don&#x27;t change anything now, I never will”</strong></a>
-    <a href="../guests/ryan-sparrowhawk.html"><span>Guest page</span><strong>All 5 stories with Ryan Sparrowhawk, and the full episode</strong></a>
+    <a href="../episodes/ryan-sparrowhawk-striveaid-charity-match-gilberto-silva"><span>Founders</span><strong>Ryan Sparrowhawk: “No one can ever take that away from you”</strong></a>
+    <a href="../episodes/ryan-sparrowhawk-levelledup-hobby-to-business"><span>Founders</span><strong>Ryan Sparrowhawk: “If you help good people and they grow, they&#x27;ll help you back”</strong></a>
+    <a href="../episodes/ryan-sparrowhawk-fifa-trading-lost-8-million-coins"><span>Founders</span><strong>Ryan Sparrowhawk: “If you don&#x27;t make the losses, you don&#x27;t make the profits”</strong></a>
+    <a href="../episodes/ryan-sparrowhawk-cancer-scare-start-business"><span>Founders</span><strong>Ryan Sparrowhawk: “If I don&#x27;t change anything now, I never will”</strong></a>
+    <a href="../guests/ryan-sparrowhawk"><span>Guest page</span><strong>All 5 stories with Ryan Sparrowhawk, and the full episode</strong></a>
     <h2>More from Just Start</h2>
-    <a href="../episodes/samu-mura-youtube-social-media-football-agent.html"><span>Founders · Samu Mura</span><strong>Samu Mura: “I literally got into the industry because of YouTube”</strong></a>
-    <a href="../episodes/jeremie-aliadiere-first-premier-league-start-anfield.html"><span>Football · Jérémie Aliadière</span><strong>Jérémie Aliadière: “I didn&#x27;t even feel joy. I just felt scared”</strong></a>
+    <a href="../episodes/samu-mura-youtube-social-media-football-agent"><span>Founders · Samu Mura</span><strong>Samu Mura: “I literally got into the industry because of YouTube”</strong></a>
+    <a href="../episodes/jeremie-aliadiere-first-premier-league-start-anfield"><span>Football · Jérémie Aliadière</span><strong>Jérémie Aliadière: “I didn&#x27;t even feel joy. I just felt scared”</strong></a>
   </div>
 <!-- /SITE:RELATED -->
 </section>
@@ -328,7 +353,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <footer class="site-footer">
   <div class="wrap">
     <div>
-      <a class="brand" href="../index.html">
+      <a class="brand" href="../">
         <img src="../logo-mark.png" alt="" width="44" height="44">
         <span>Just Start<small>PODCAST</small></span>
       </a>
@@ -341,21 +366,21 @@ gtag('config', 'G-BXKBD9HYJM');
         <li><a href="../for/">Who it's for</a></li>
         <li><a href="../guides/">All founder guides</a></li>
         <li><a href="../toolkit/">Free tools</a></li>
-        <li><a href="../ask.html">Ask Tim</a></li>
-        <li><a href="../stories.html">Founder stories</a></li>
+        <li><a href="../ask">Ask Tim</a></li>
+        <li><a href="../stories">Founder stories</a></li>
       </ul>
     </div>
     <div>
       <h4>Explore</h4>
       <ul>
-        <li><a href="../episode-guide.html">Episodes</a></li>
-        <li><a href="../articles.html">Articles</a></li>
+        <li><a href="../episode-guide">Episodes</a></li>
+        <li><a href="../articles">Articles</a></li>
         <li><a href="../guests/">Guests</a></li>
         <li><a href="../newsletter/">The Fan Line newsletter</a></li>
-        <li><a href="../about.html">About Tim and Eleanor</a></li>
-        <li><a href="../partners.html">Our partners</a></li>
-        <li><a href="../partner.html">Partner with us</a></li>
-        <li><a href="../editorial-standards.html">Editorial standards</a></li>
+        <li><a href="../about">About Tim and Eleanor</a></li>
+        <li><a href="../partners">Our partners</a></li>
+        <li><a href="../partner">Partner with us</a></li>
+        <li><a href="../editorial-standards">Editorial standards</a></li>
       </ul>
     </div>
     <div>
@@ -376,8 +401,8 @@ gtag('config', 'G-BXKBD9HYJM');
       </ul>
     </div>
     <div class="legal">
-      <span>© Tim Chase and Eleanor Hall · Just Start Podcast · <a href="../privacy.html">Privacy</a></span>
-      <span>Proudly partnered by <a href="../partners.html">Alloy Collectors</a></span>
+      <span>© Tim Chase and Eleanor Hall · Just Start Podcast · <a href="../privacy">Privacy</a></span>
+      <span>Proudly partnered by <a href="../partners">Alloy Collectors</a></span>
     </div>
   </div>
 </footer>
@@ -391,7 +416,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <!-- /SITE:FOOTER -->
 <!-- SITE:CONSENT -->
 <div class="consent" id="consent" hidden>
-  <p>We use analytics cookies to see which articles and episodes people read, so we can make more of what you like. <a href="../privacy.html">Privacy</a></p>
+  <p>We use analytics cookies to see which articles and episodes people read, so we can make more of what you like. <a href="../privacy">Privacy</a></p>
   <div><button type="button" class="btn cream" data-c="yes">Accept</button><button type="button" class="btn ghost" data-c="no">Decline</button></div>
 </div>
 <script>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Just Start | Free guides and tools for starting a business in the UK</title>
+<title>Just Start | Free guides to starting a business in the UK</title>
 <meta name="description" content="Thinking of starting a business, or growing one you've started? Free UK guides for every stage, tools, Ask Tim, and honest founder stories from the Just Start Podcast.">
 <link rel="canonical" href="https://juststartpodcast.com/">
 <meta property="og:type" content="website">
@@ -46,6 +46,31 @@ gtag('js', new Date());
 gtag('config', 'G-BXKBD9HYJM');
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BXKBD9HYJM"></script>
+
+<script>
+/* Named results in Google Analytics (see TRACKING.md). Nothing typed into a form is ever sent. */
+(function () {
+  var send = function (name, data) { data.page = location.pathname; gtag('event', name, data); };
+  document.addEventListener('submit', function (e) {
+    var name = e.target.getAttribute && e.target.getAttribute('name');
+    var ev = { newsletter: 'newsletter_signup', ask: 'ask_tim_question', partner: 'partner_enquiry' }[name];
+    if (ev) send(ev, { form: name });
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href], [data-net], [data-copy], [data-native]');
+    if (!a) return;
+    if (a.closest('[data-share]')) {
+      send('share_article', { method: a.getAttribute('data-net') || (a.hasAttribute('data-copy') ? 'copy_link' : 'phone_share') });
+      return;
+    }
+    var h = a.href || '';
+    var listen = /open\.spotify\.com/.test(h) ? 'spotify' : /youtube\.com|youtu\.be/.test(h) ? 'youtube' : /audible\./.test(h) ? 'audible' : /podcasts\.apple\.com/.test(h) ? 'apple' : '';
+    var social = /tiktok\.com/.test(h) ? 'tiktok' : /instagram\.com/.test(h) ? 'instagram' : /linkedin\.com/.test(h) ? 'linkedin' : '';
+    if (listen) send('listen_click', { platform: listen });
+    else if (social) send('social_click', { platform: social });
+  });
+})();
+</script>
 <!-- /SITE:ANALYTICS -->
 </head>
 <body>
@@ -53,7 +78,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="index.html">
+    <a class="brand" href="./">
       <img src="logo-mark.png" alt="Just Start Podcast logo" width="44" height="44">
       <span>Just Start<small>PODCAST</small></span>
     </a>
@@ -61,11 +86,11 @@ gtag('config', 'G-BXKBD9HYJM');
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <a href="start/">Start here</a>
       <a href="toolkit/">Free tools</a>
-      <a href="ask.html">Ask Tim</a>
-      <a href="stories.html">Founder stories</a>
-      <a href="episode-guide.html">Podcast</a>
-      <a href="partner.html">Partner with us</a>
-      <a class="btn flame" href="index.html#listen">Listen</a>
+      <a href="ask">Ask Tim</a>
+      <a href="stories">Founder stories</a>
+      <a href="episode-guide">Podcast</a>
+      <a href="partner">Partner with us</a>
+      <a class="btn flame" href="#listen">Listen</a>
     </nav>
   </div>
 </header>
@@ -82,18 +107,18 @@ gtag('config', 'G-BXKBD9HYJM');
       <div class="btn-row" id="listen">
         <a class="btn flame" href="start/">Start here</a>
         <a class="btn light" href="for/">Who it's for</a>
-        <a class="btn light" href="ask.html">Ask Tim a question</a>
+        <a class="btn light" href="ask">Ask Tim a question</a>
         <a class="btn light" href="https://www.youtube.com/playlist?list=PLWlyIcvN8nU9nMtO4G6787NQczE__z2oG">Watch the podcast ↗</a>
       </div>
     </div>
     <nav class="hero-stages" aria-label="Where are you?">
       <span class="eyebrow">Where are you right now?</span>
-      <a href="start/idea.html"><b>01</b><strong>I've got an idea</strong><span>Is it any good?</span></a>
-      <a href="start/validate.html"><b>02</b><strong>I want to test it</strong><span>Before spending money</span></a>
-      <a href="start/set-up.html"><b>03</b><strong>I'm setting it up</strong><span>Sole trader or Ltd?</span></a>
-      <a href="start/first-customers.html"><b>04</b><strong>I need customers</strong><span>The first ten</span></a>
-      <a href="start/funding.html"><b>05</b><strong>I need money</strong><span>Loans, grants, investors</span></a>
-      <a href="start/grow.html"><b>06</b><strong>I'm ready to grow</strong><span>Pricing up, first hire</span></a>
+      <a href="start/idea"><b>01</b><strong>I've got an idea</strong><span>Is it any good?</span></a>
+      <a href="start/validate"><b>02</b><strong>I want to test it</strong><span>Before spending money</span></a>
+      <a href="start/set-up"><b>03</b><strong>I'm setting it up</strong><span>Sole trader or Ltd?</span></a>
+      <a href="start/first-customers"><b>04</b><strong>I need customers</strong><span>The first ten</span></a>
+      <a href="start/funding"><b>05</b><strong>I need money</strong><span>Loans, grants, investors</span></a>
+      <a href="start/grow"><b>06</b><strong>I'm ready to grow</strong><span>Pricing up, first hire</span></a>
     </nav>
   </div>
 </section>
@@ -108,12 +133,12 @@ gtag('config', 'G-BXKBD9HYJM');
     </div>
     <div class="stage-grid">
 <!-- AUDIENCES:TILES -->
-<a class="stage-tile who-tile" href="for/first-time-founders.html"><span class="num">First business</span><strong>I&#x27;ve never started a business</strong><span>Where to begin, in the right order, without wasting money.</span><span class="count">Show me where to start →</span></a>
-<a class="stage-tile who-tile" href="for/side-hustle.html"><span class="num">Side hustle</span><strong>I&#x27;m starting alongside a job</strong><span>Build it in evenings and weekends, and know when it&#x27;s safe to go full time.</span><span class="count">Show me where to start →</span></a>
-<a class="stage-tile who-tile" href="for/footballers-and-athletes.html"><span class="num">Footballers and athletes</span><strong>I&#x27;m a footballer or athlete</strong><span>Planning life after playing, or building something while you still are.</span><span class="count">Show me where to start →</span></a>
-<a class="stage-tile who-tile" href="for/creators.html"><span class="num">Creators</span><strong>I&#x27;ve built an audience online</strong><span>Turning followers into a business that pays you properly.</span><span class="count">Show me where to start →</span></a>
-<a class="stage-tile who-tile" href="for/sports-tech-founders.html"><span class="num">Sports and fan tech</span><strong>I&#x27;m building in sports or fan tech</strong><span>Testing, funding and launching a sports or fan product.</span><span class="count">Show me where to start →</span></a>
-<a class="stage-tile who-tile" href="for/already-started.html"><span class="num">Already started</span><strong>My business is already running</strong><span>Raising prices, more customers, funding and your first hire.</span><span class="count">Show me where to start →</span></a>
+<a class="stage-tile who-tile" href="for/first-time-founders"><span class="num">First business</span><strong>I&#x27;ve never started a business</strong><span>Where to begin, in the right order, without wasting money.</span><span class="count">Show me where to start →</span></a>
+<a class="stage-tile who-tile" href="for/side-hustle"><span class="num">Side hustle</span><strong>I&#x27;m starting alongside a job</strong><span>Build it in evenings and weekends, and know when it&#x27;s safe to go full time.</span><span class="count">Show me where to start →</span></a>
+<a class="stage-tile who-tile" href="for/footballers-and-athletes"><span class="num">Footballers and athletes</span><strong>I&#x27;m a footballer or athlete</strong><span>Planning life after playing, or building something while you still are.</span><span class="count">Show me where to start →</span></a>
+<a class="stage-tile who-tile" href="for/creators"><span class="num">Creators</span><strong>I&#x27;ve built an audience online</strong><span>Turning followers into a business that pays you properly.</span><span class="count">Show me where to start →</span></a>
+<a class="stage-tile who-tile" href="for/sports-tech-founders"><span class="num">Sports and fan tech</span><strong>I&#x27;m building in sports or fan tech</strong><span>Testing, funding and launching a sports or fan product.</span><span class="count">Show me where to start →</span></a>
+<a class="stage-tile who-tile" href="for/already-started"><span class="num">Already started</span><strong>My business is already running</strong><span>Raising prices, more customers, funding and your first hire.</span><span class="count">Show me where to start →</span></a>
 <!-- /AUDIENCES:TILES -->
     </div>
   </div>
@@ -129,12 +154,12 @@ gtag('config', 'G-BXKBD9HYJM');
     </div>
     <div class="stage-grid">
 <!-- STAGES:TILES -->
-<a class="stage-tile" href="start/idea.html"><span class="num">01</span><strong>Got an idea</strong><span>You&#x27;ve got an idea, or the itch to start something.</span><span class="count">4 guides →</span></a>
-<a class="stage-tile" href="start/validate.html"><span class="num">02</span><strong>Test it</strong><span>Before you spend money, find out if anyone wants it.</span><span class="count">4 guides →</span></a>
-<a class="stage-tile" href="start/set-up.html"><span class="num">03</span><strong>Set it up</strong><span>Sole trader or limited company, tax, bank account, the boring bits done right.</span><span class="count">4 guides →</span></a>
-<a class="stage-tile" href="start/first-customers.html"><span class="num">04</span><strong>First customers</strong><span>Getting the first ten people to pay you.</span><span class="count">4 guides →</span></a>
-<a class="stage-tile" href="start/funding.html"><span class="num">05</span><strong>Fund it</strong><span>Bootstrapping, loans, grants and investors: what fits and when.</span><span class="count">4 guides →</span></a>
-<a class="stage-tile" href="start/grow.html"><span class="num">06</span><strong>Grow it</strong><span>Hiring, pricing up, staying sane while it gets bigger.</span><span class="count">3 guides →</span></a>
+<a class="stage-tile" href="start/idea"><span class="num">01</span><strong>Got an idea</strong><span>You&#x27;ve got an idea, or the itch to start something.</span><span class="count">4 guides →</span></a>
+<a class="stage-tile" href="start/validate"><span class="num">02</span><strong>Test it</strong><span>Before you spend money, find out if anyone wants it.</span><span class="count">4 guides →</span></a>
+<a class="stage-tile" href="start/set-up"><span class="num">03</span><strong>Set it up</strong><span>Sole trader or limited company, tax, bank account, the boring bits done right.</span><span class="count">4 guides →</span></a>
+<a class="stage-tile" href="start/first-customers"><span class="num">04</span><strong>First customers</strong><span>Getting the first ten people to pay you.</span><span class="count">4 guides →</span></a>
+<a class="stage-tile" href="start/funding"><span class="num">05</span><strong>Fund it</strong><span>Bootstrapping, loans, grants and investors: what fits and when.</span><span class="count">4 guides →</span></a>
+<a class="stage-tile" href="start/grow"><span class="num">06</span><strong>Grow it</strong><span>Hiring, pricing up, staying sane while it gets bigger.</span><span class="count">3 guides →</span></a>
 <!-- /STAGES:TILES -->
     </div>
   </div>
@@ -150,11 +175,11 @@ gtag('config', 'G-BXKBD9HYJM');
     </div>
     <div class="cards">
 <!-- GUIDES:LATEST -->
-<a class="card lead" href="guides/how-to-pitch-to-angel-investors.html" data-cat="funding"><span class="cat">Guide · Fund it</span><div><h3>How to pitch to angel investors: a guide for UK founders</h3><p>What angel investors look for, what goes in a pitch deck, how to approach investors and the UK financial promotion rules to know before you pitch.</p></div><span class="foot"><span>30 Dec 2026</span><span>· 7 min read</span></span></a>
-<a class="card" href="guides/do-i-need-to-register-for-vat.html" data-cat="set-up"><span class="cat">Guide · Set it up</span><div><h3>Do I need to register for VAT? A plain-English guide for UK small businesses</h3><p>The £90,000 rolling VAT threshold, the two 30-day rules, voluntary registration, the main VAT schemes and what changes once you&#x27;re registered.</p></div><span class="foot"><span>29 Dec 2026</span><span>· 8 min read</span></span></a>
-<a class="card" href="guides/how-to-write-a-sales-message-that-gets-replies.html" data-cat="first-customers"><span class="cat">Guide · First customers</span><div><h3>How to write a sales message that gets replies</h3><p>The five parts of a sales email or DM people actually answer, an example you can adapt, when to follow up and how to track what works.</p></div><span class="foot"><span>28 Dec 2026</span><span>· 6 min read</span></span></a>
-<a class="card" href="guides/how-to-price-a-new-product-or-service.html" data-cat="validate"><span class="cat">Guide · Test it</span><div><h3>How to price a new product or service when you&#x27;re just starting</h3><p>Work out your cost floor, find what customers will pay, test a price with real buyers and follow the UK rules on showing prices.</p></div><span class="foot"><span>27 Dec 2026</span><span>· 6 min read</span></span></a>
-<a class="card" href="guides/how-to-find-a-business-idea.html" data-cat="idea"><span class="cat">Guide · Got an idea</span><div><h3>How to find a business idea that suits you</h3><p>Where good business ideas come from, how to shortlist and compare them honestly, and the UK basics to check before you get attached.</p></div><span class="foot"><span>26 Dec 2026</span><span>· 7 min read</span></span></a>
+<a class="card lead" href="guides/how-to-pitch-to-angel-investors" data-cat="funding"><span class="cat">Guide · Fund it</span><div><h3>How to pitch to angel investors: a guide for UK founders</h3><p>What angel investors look for, what goes in a pitch deck, how to approach investors and the UK financial promotion rules to know before you pitch.</p></div><span class="foot"><span>30 Dec 2026</span><span>· 7 min read</span></span></a>
+<a class="card" href="guides/do-i-need-to-register-for-vat" data-cat="set-up"><span class="cat">Guide · Set it up</span><div><h3>Do I need to register for VAT? A plain-English guide for UK small businesses</h3><p>The £90,000 rolling VAT threshold, the two 30-day rules, voluntary registration, the main VAT schemes and what changes once you&#x27;re registered.</p></div><span class="foot"><span>29 Dec 2026</span><span>· 8 min read</span></span></a>
+<a class="card" href="guides/how-to-write-a-sales-message-that-gets-replies" data-cat="first-customers"><span class="cat">Guide · First customers</span><div><h3>How to write a sales message that gets replies</h3><p>The five parts of a sales email or DM people actually answer, an example you can adapt, when to follow up and how to track what works.</p></div><span class="foot"><span>28 Dec 2026</span><span>· 6 min read</span></span></a>
+<a class="card" href="guides/how-to-price-a-new-product-or-service" data-cat="validate"><span class="cat">Guide · Test it</span><div><h3>How to price a new product or service when you&#x27;re just starting</h3><p>Work out your cost floor, find what customers will pay, test a price with real buyers and follow the UK rules on showing prices.</p></div><span class="foot"><span>27 Dec 2026</span><span>· 6 min read</span></span></a>
+<a class="card" href="guides/how-to-find-a-business-idea" data-cat="idea"><span class="cat">Guide · Got an idea</span><div><h3>How to find a business idea that suits you</h3><p>Where good business ideas come from, how to shortlist and compare them honestly, and the UK basics to check before you get attached.</p></div><span class="foot"><span>26 Dec 2026</span><span>· 7 min read</span></span></a>
 <!-- /GUIDES:LATEST -->
     </div>
   </div>
@@ -169,9 +194,9 @@ gtag('config', 'G-BXKBD9HYJM');
       <a class="btn light" href="toolkit/">All free tools</a>
     </div>
     <div class="stage-grid">
-      <a class="stage-tile" href="toolkit/idea-scorecard.html"><span class="num">TOOL</span><strong>Idea scorecard</strong><span>Ten honest questions. See where your idea is weak in five minutes.</span><span class="count">Score my idea →</span></a>
-      <a class="stage-tile" href="toolkit/break-even.html"><span class="num">TOOL</span><strong>Pricing and break-even</strong><span>What to charge, and how many sales you need to pay yourself.</span><span class="count">Run my numbers →</span></a>
-      <a class="stage-tile" href="toolkit/one-page-plan.html"><span class="num">TOOL</span><strong>One-page business plan</strong><span>Everything a plan needs on one page. Saves as you type.</span><span class="count">Write my plan →</span></a>
+      <a class="stage-tile" href="toolkit/idea-scorecard"><span class="num">TOOL</span><strong>Idea scorecard</strong><span>Ten honest questions. See where your idea is weak in five minutes.</span><span class="count">Score my idea →</span></a>
+      <a class="stage-tile" href="toolkit/break-even"><span class="num">TOOL</span><strong>Pricing and break-even</strong><span>What to charge, and how many sales you need to pay yourself.</span><span class="count">Run my numbers →</span></a>
+      <a class="stage-tile" href="toolkit/one-page-plan"><span class="num">TOOL</span><strong>One-page business plan</strong><span>Everything a plan needs on one page. Saves as you type.</span><span class="count">Write my plan →</span></a>
     </div>
   </div>
 </section>
@@ -180,18 +205,18 @@ gtag('config', 'G-BXKBD9HYJM');
     <div class="ask-band">
       <div><span class="eyebrow">Ask Tim</span><h2 class="h-lg">Stuck on something in your business?</h2>
       <p>Send Tim your question. The best ones get a full answer in a guide, in the newsletter or on the podcast, without your name unless you want it.</p></div>
-      <div class="btn-row"><a class="btn flame" href="ask.html">Ask a question</a></div>
+      <div class="btn-row"><a class="btn flame" href="ask">Ask a question</a></div>
     </div>
   </div>
 </section>
 <!-- NEWS:SECTION -->
 <section class="section tight">
   <div class="wrap">
-    <div class="section-head"><div><span class="eyebrow">In the news</span><h2 class="h-lg">Just started: founders, launches and sports tech</h2></div><a class="btn ghost" href="articles.html#news">All news</a></div>
+    <div class="section-head"><div><span class="eyebrow">In the news</span><h2 class="h-lg">Just started: founders, launches and sports tech</h2></div><a class="btn ghost" href="articles#news">All news</a></div>
     <div class="cards">
-<a class="card" href="news/thinking-machines-inkling-interaction-real-time-ai-model-preview.html" data-cat="news"><span class="cat">News · Thinking Machines Lab</span><div><h3>Mira Murati&#x27;s Thinking Machines opens Inkling Interaction preview</h3><p>Mira Murati&#x27;s Thinking Machines Lab has opened a limited US preview of Inkling Interaction, a real-time voice, video and screen-sharing AI model.</p></div><span class="foot"><span>18 Dec 2026</span><span>· 3 min read</span></span></a>
-<a class="card" href="news/lovable-native-ios-android-app-building-launch.html" data-cat="news"><span class="cat">News · Lovable</span><div><h3>Lovable launches native iOS and Android app building for all plans</h3><p>Lovable now lets users build native iOS and Android apps by prompt on every plan, with help testing them and submitting them to the app stores.</p></div><span class="foot"><span>18 Dec 2026</span><span>· 3 min read</span></span></a>
-<a class="card" href="news/meta-muse-video-2-image-2-ai-video-creators-launch.html" data-cat="news"><span class="cat">News · Meta</span><div><h3>Meta launches Muse Video 2 and Image 2 for AI video in its apps</h3><p>Meta&#x27;s Muse Video 2 and Muse Image 2 bring AI video with sound to Muse and its apps, plus a developer API priced per second.</p></div><span class="foot"><span>17 Dec 2026</span><span>· 3 min read</span></span></a>
+<a class="card" href="news/thinking-machines-inkling-interaction-real-time-ai-model-preview" data-cat="news"><span class="cat">News · Thinking Machines Lab</span><div><h3>Mira Murati&#x27;s Thinking Machines opens Inkling Interaction preview</h3><p>Mira Murati&#x27;s Thinking Machines Lab has opened a limited US preview of Inkling Interaction, a real-time voice, video and screen-sharing AI model.</p></div><span class="foot"><span>18 Dec 2026</span><span>· 3 min read</span></span></a>
+<a class="card" href="news/lovable-native-ios-android-app-building-launch" data-cat="news"><span class="cat">News · Lovable</span><div><h3>Lovable launches native iOS and Android app building for all plans</h3><p>Lovable now lets users build native iOS and Android apps by prompt on every plan, with help testing them and submitting them to the app stores.</p></div><span class="foot"><span>18 Dec 2026</span><span>· 3 min read</span></span></a>
+<a class="card" href="news/meta-muse-video-2-image-2-ai-video-creators-launch" data-cat="news"><span class="cat">News · Meta</span><div><h3>Meta launches Muse Video 2 and Image 2 for AI video in its apps</h3><p>Meta&#x27;s Muse Video 2 and Muse Image 2 bring AI video with sound to Muse and its apps, plus a developer API priced per second.</p></div><span class="foot"><span>17 Dec 2026</span><span>· 3 min read</span></span></a>
     </div>
   </div>
 </section>
@@ -203,15 +228,15 @@ gtag('config', 'G-BXKBD9HYJM');
         <span class="eyebrow">From the podcast</span>
         <h2 class="h-lg">Founder stories</h2>
       </div>
-      <a class="btn ghost" href="stories.html">Stories by lesson</a>
+      <a class="btn ghost" href="stories">Stories by lesson</a>
     </div>
     <div class="cards">
 <!-- ARTICLES:LATEST -->
-<a class="card lead" href="episodes/ryan-sparrowhawk-striveaid-charity-match-gilberto-silva.html" data-cat="founders"><span class="cat">Founders · Ryan Sparrowhawk</span><div><h3>Ryan Sparrowhawk: “No one can ever take that away from you”</h3><p>Ryan Sparrowhawk on the StriveAid charity match: an idea first parked for timing, six frantic weeks, and the day his dad met Gilberto Silva.</p></div><span class="foot"><span>28 Dec 2026</span><span>· 7 min read</span></span></a>
-<a class="card" href="episodes/ryan-sparrowhawk-levelledup-hobby-to-business.html" data-cat="founders"><span class="cat">Founders · Ryan Sparrowhawk</span><div><h3>Ryan Sparrowhawk: “If you help good people and they grow, they&#x27;ll help you back”</h3><p>LevelledUp founder Ryan Sparrowhawk on the hobby his wife told him to take seriously, the partner who fills his gaps, and building long-term relationships.</p></div><span class="foot"><span>28 Dec 2026</span><span>· 6 min read</span></span></a>
-<a class="card" href="episodes/jeremie-aliadiere-first-premier-league-start-anfield.html" data-cat="football"><span class="cat">Football · Jérémie Aliadière</span><div><h3>Jérémie Aliadière: “I didn&#x27;t even feel joy. I just felt scared”</h3><p>Jérémie Aliadière on his first Premier League start, at Anfield in 2003: finding out hours before, feeling scared instead of proud, and Jens Lehmann&#x27;s vote of confidence.</p></div><span class="foot"><span>28 Dec 2026</span><span>· 6 min read</span></span></a>
-<a class="card" href="episodes/samu-mura-football-agent-signing-players.html" data-cat="football"><span class="cat">Football · Samu Mura</span><div><h3>Samu Mura: “I just want to represent the ones I really believe in”</h3><p>How a semi-pro footballer turned salesman became a FIFA agent, and why he signs only a few players he truly believes in.</p></div><span class="foot"><span class="news">In the news: FIFA reports $1.33bn paid to agents</span><span>18 Dec 2026</span><span>· 6 min read</span></span></a>
-<a class="card" href="episodes/ryan-sparrowhawk-fifa-trading-lost-8-million-coins.html" data-cat="founders"><span class="cat">Founders · Ryan Sparrowhawk</span><div><h3>Ryan Sparrowhawk: “If you don&#x27;t make the losses, you don&#x27;t make the profits”</h3><p>The LevelledUp founder explains how EA Sports FC trading works, why he teaches budgeting, and the weekend he lost 8 million coins in two hours.</p></div><span class="foot"><span>18 Dec 2026</span><span>· 8 min read</span></span></a>
+<a class="card lead" href="episodes/ryan-sparrowhawk-striveaid-charity-match-gilberto-silva" data-cat="founders"><span class="cat">Founders · Ryan Sparrowhawk</span><div><h3>Ryan Sparrowhawk: “No one can ever take that away from you”</h3><p>Ryan Sparrowhawk on the StriveAid charity match: an idea first parked for timing, six frantic weeks, and the day his dad met Gilberto Silva.</p></div><span class="foot"><span>28 Dec 2026</span><span>· 7 min read</span></span></a>
+<a class="card" href="episodes/ryan-sparrowhawk-levelledup-hobby-to-business" data-cat="founders"><span class="cat">Founders · Ryan Sparrowhawk</span><div><h3>Ryan Sparrowhawk: “If you help good people and they grow, they&#x27;ll help you back”</h3><p>LevelledUp founder Ryan Sparrowhawk on the hobby his wife told him to take seriously, the partner who fills his gaps, and building long-term relationships.</p></div><span class="foot"><span>28 Dec 2026</span><span>· 6 min read</span></span></a>
+<a class="card" href="episodes/jeremie-aliadiere-first-premier-league-start-anfield" data-cat="football"><span class="cat">Football · Jérémie Aliadière</span><div><h3>Jérémie Aliadière: “I didn&#x27;t even feel joy. I just felt scared”</h3><p>Jérémie Aliadière on his first Premier League start, at Anfield in 2003: finding out hours before, feeling scared instead of proud, and Jens Lehmann&#x27;s vote of confidence.</p></div><span class="foot"><span>28 Dec 2026</span><span>· 6 min read</span></span></a>
+<a class="card" href="episodes/samu-mura-football-agent-signing-players" data-cat="football"><span class="cat">Football · Samu Mura</span><div><h3>Samu Mura: “I just want to represent the ones I really believe in”</h3><p>How a semi-pro footballer turned salesman became a FIFA agent, and why he signs only a few players he truly believes in.</p></div><span class="foot"><span class="news">In the news: FIFA reports $1.33bn paid to agents</span><span>18 Dec 2026</span><span>· 6 min read</span></span></a>
+<a class="card" href="episodes/ryan-sparrowhawk-fifa-trading-lost-8-million-coins" data-cat="founders"><span class="cat">Founders · Ryan Sparrowhawk</span><div><h3>Ryan Sparrowhawk: “If you don&#x27;t make the losses, you don&#x27;t make the profits”</h3><p>The LevelledUp founder explains how EA Sports FC trading works, why he teaches budgeting, and the weekend he lost 8 million coins in two hours.</p></div><span class="foot"><span>18 Dec 2026</span><span>· 8 min read</span></span></a>
 <!-- /ARTICLES:LATEST -->
     </div>
   </div>
@@ -230,7 +255,7 @@ gtag('config', 'G-BXKBD9HYJM');
   <label class="hp" for="nl-email-home">Email address</label>
   <input id="nl-email-home" name="email_address" type="email" required autocomplete="email" placeholder="Your email address">
   <button class="btn flame" type="submit">Sign me up</button>
-  <p class="nl-note">Free, one email every Friday. Unsubscribe in one click. We only use your email to send The Fan Line. <a href="/privacy.html">Privacy</a></p>
+  <p class="nl-note">Free, one email every Friday. Unsubscribe in one click. We only use your email to send The Fan Line. <a href="/privacy">Privacy</a></p>
 </form>
 <!-- /NEWSLETTER:FORM -->
     </div>
@@ -244,15 +269,15 @@ gtag('config', 'G-BXKBD9HYJM');
         <span class="eyebrow">On the podcast</span>
         <h2 class="h-lg">Guests who've been there</h2>
       </div>
-      <a class="btn ghost" href="episode-guide.html">All episodes</a>
+      <a class="btn ghost" href="episode-guide">All episodes</a>
     </div>
     <div class="guests">
-      <a class="guest" href="episode-guide.html#jeremie-aliadiere"><span class="monogram" aria-hidden="true">JA</span><strong>Jérémie Aliadière</strong><span>Former Arsenal striker</span></a>
-      <a class="guest" href="episode-guide.html#samu-mura"><span class="monogram" aria-hidden="true">SM</span><strong>Samu Mura</strong><span>FIFA agent, Entourage Sports</span></a>
-      <a class="guest" href="episode-guide.html#daniel-gainsford"><span class="monogram" aria-hidden="true">DG</span><strong>Daniel Gainsford</strong><span>Founder, The Way of the Viking</span></a>
-      <a class="guest" href="episode-guide.html#talia-lazarus"><span class="monogram" aria-hidden="true">TL</span><strong>Talia Lazarus</strong><span>Podcaster and presenter</span></a>
-      <a class="guest" href="episode-guide.html#sam-thomas"><span class="monogram" aria-hidden="true">ST</span><strong>Sam Thomas</strong><span>Host, Different Hats podcast</span></a>
-      <a class="guest" href="episode-guide.html#levelledup"><span class="monogram" aria-hidden="true">RS</span><strong>Ryan Sparrowhawk</strong><span>Founder, LevelledUp</span></a>
+      <a class="guest" href="episode-guide#jeremie-aliadiere"><span class="monogram" aria-hidden="true">JA</span><strong>Jérémie Aliadière</strong><span>Former Arsenal striker</span></a>
+      <a class="guest" href="episode-guide#samu-mura"><span class="monogram" aria-hidden="true">SM</span><strong>Samu Mura</strong><span>FIFA agent, Entourage Sports</span></a>
+      <a class="guest" href="episode-guide#daniel-gainsford"><span class="monogram" aria-hidden="true">DG</span><strong>Daniel Gainsford</strong><span>Founder, The Way of the Viking</span></a>
+      <a class="guest" href="episode-guide#talia-lazarus"><span class="monogram" aria-hidden="true">TL</span><strong>Talia Lazarus</strong><span>Podcaster and presenter</span></a>
+      <a class="guest" href="episode-guide#sam-thomas"><span class="monogram" aria-hidden="true">ST</span><strong>Sam Thomas</strong><span>Host, Different Hats podcast</span></a>
+      <a class="guest" href="episode-guide#levelledup"><span class="monogram" aria-hidden="true">RS</span><strong>Ryan Sparrowhawk</strong><span>Founder, LevelledUp</span></a>
     </div>
   </div>
 </section>
@@ -285,10 +310,10 @@ gtag('config', 'G-BXKBD9HYJM');
       </div>
     </div>
     <div class="topics-grid">
-      <a class="topic" href="articles.html#football"><strong>Football</strong><span>Academies, dressing rooms, transfers and life after the game.</span></a>
-      <a class="topic" href="articles.html#founders"><strong>Founders</strong><span>Starting before you're ready, failing and building again.</span></a>
-      <a class="topic" href="articles.html#mental-fitness"><strong>Mental fitness</strong><span>Purpose, pressure and looking after your mind.</span></a>
-      <a class="topic" href="articles.html#fatherhood"><strong>Fatherhood</strong><span>Football parents, family and the example we set.</span></a>
+      <a class="topic" href="articles#football"><strong>Football</strong><span>Academies, dressing rooms, transfers and life after the game.</span></a>
+      <a class="topic" href="articles#founders"><strong>Founders</strong><span>Starting before you're ready, failing and building again.</span></a>
+      <a class="topic" href="articles#mental-fitness"><strong>Mental fitness</strong><span>Purpose, pressure and looking after your mind.</span></a>
+      <a class="topic" href="articles#fatherhood"><strong>Fatherhood</strong><span>Football parents, family and the example we set.</span></a>
     </div>
   </div>
 </section>
@@ -299,13 +324,13 @@ gtag('config', 'G-BXKBD9HYJM');
       <span class="eyebrow">Partner with Just Start</span>
       <h2 class="h-lg">Put your brand in the conversation</h2>
       <p class="lede">Long-form episodes, daily clips and articles across TikTok, Instagram, LinkedIn and search. We work with a small number of partners who fit the story.</p>
-      <div class="btn-row"><a class="btn cream" href="partner.html">Partner with us</a></div>
+      <div class="btn-row"><a class="btn cream" href="partner">Partner with us</a></div>
     </div>
     <div class="stat-row" style="grid-template-columns: repeat(2, minmax(0,1fr));">
 <!-- STATS:REACH -->
 <div class="stat stat-wide"><b>2M+</b><span>Views across Tim and Eleanor's channels</span></div>
 <div class="stat"><b>6</b><span>Long-form conversations</span></div>
-<div class="stat"><b><a href="partners.html">Alloy</a></b><span>Collectors, our launch partner</span></div>
+<div class="stat"><b><a href="partners">Alloy</a></b><span>Collectors, our launch partner</span></div>
 <!-- /STATS:REACH -->
     <!-- STATS:NOTE -->
 <p class="stat-note">TikTok, Instagram and YouTube. Updated daily, last on 30 Dec 2026.</p>
@@ -320,7 +345,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <footer class="site-footer">
   <div class="wrap">
     <div>
-      <a class="brand" href="index.html">
+      <a class="brand" href="./">
         <img src="logo-mark.png" alt="" width="44" height="44">
         <span>Just Start<small>PODCAST</small></span>
       </a>
@@ -333,21 +358,21 @@ gtag('config', 'G-BXKBD9HYJM');
         <li><a href="for/">Who it's for</a></li>
         <li><a href="guides/">All founder guides</a></li>
         <li><a href="toolkit/">Free tools</a></li>
-        <li><a href="ask.html">Ask Tim</a></li>
-        <li><a href="stories.html">Founder stories</a></li>
+        <li><a href="ask">Ask Tim</a></li>
+        <li><a href="stories">Founder stories</a></li>
       </ul>
     </div>
     <div>
       <h4>Explore</h4>
       <ul>
-        <li><a href="episode-guide.html">Episodes</a></li>
-        <li><a href="articles.html">Articles</a></li>
+        <li><a href="episode-guide">Episodes</a></li>
+        <li><a href="articles">Articles</a></li>
         <li><a href="guests/">Guests</a></li>
         <li><a href="newsletter/">The Fan Line newsletter</a></li>
-        <li><a href="about.html">About Tim and Eleanor</a></li>
-        <li><a href="partners.html">Our partners</a></li>
-        <li><a href="partner.html">Partner with us</a></li>
-        <li><a href="editorial-standards.html">Editorial standards</a></li>
+        <li><a href="about">About Tim and Eleanor</a></li>
+        <li><a href="partners">Our partners</a></li>
+        <li><a href="partner">Partner with us</a></li>
+        <li><a href="editorial-standards">Editorial standards</a></li>
       </ul>
     </div>
     <div>
@@ -368,8 +393,8 @@ gtag('config', 'G-BXKBD9HYJM');
       </ul>
     </div>
     <div class="legal">
-      <span>© Tim Chase and Eleanor Hall · Just Start Podcast · <a href="privacy.html">Privacy</a></span>
-      <span>Proudly partnered by <a href="partners.html">Alloy Collectors</a></span>
+      <span>© Tim Chase and Eleanor Hall · Just Start Podcast · <a href="privacy">Privacy</a></span>
+      <span>Proudly partnered by <a href="partners">Alloy Collectors</a></span>
     </div>
   </div>
 </footer>
@@ -383,7 +408,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <!-- /SITE:FOOTER -->
 <!-- SITE:CONSENT -->
 <div class="consent" id="consent" hidden>
-  <p>We use analytics cookies to see which articles and episodes people read, so we can make more of what you like. <a href="privacy.html">Privacy</a></p>
+  <p>We use analytics cookies to see which articles and episodes people read, so we can make more of what you like. <a href="privacy">Privacy</a></p>
   <div><button type="button" class="btn cream" data-c="yes">Accept</button><button type="button" class="btn ghost" data-c="no">Decline</button></div>
 </div>
 <script>

@@ -45,7 +45,7 @@ with a side hustle. Tone: Tim's warm, direct, British English. Plain words, no h
 Create `guides/<slug>.html` by copying `guides/sole-trader-or-limited-company-uk.html` exactly (head, JSON-LD, markers,
 hero, story-end, `<!-- GUIDE:NEXT -->`), then change:
 - `slug`: keyword-led, what people search, no dates (e.g. `how-to-pay-yourself-from-a-limited-company`).
-- `<title>`: the search-friendly title + " | Just Start" (under 70 characters before the suffix). `h1` can be warmer.
+- `<title>`: the search-friendly title + " | Just Start". Keep the title itself to 60 characters or fewer so Google shows it in full (the build drops the suffix if the total is over 60). `h1` can be warmer.
 - Meta description 140 to 160 characters. `og:title`, `og:description`, `article:*` times, keywords.
 - Crumbs: Start here / Stage N: <stage name>. Byline stays "the Just Start team" (links to editorial standards).
 - Structure: Key takeaways (4 or 5 bullets) → disclaimer paragraph (`<p class="disclaimer">`) if the guide touches tax, law,
@@ -100,3 +100,6 @@ question, and a one-line LinkedIn post suggestion with the link tagged
 tech, already started). `tools/build_audiences.py` (run by `tools/build_site.py`) builds `for/` (a four-step path, guides, tools
 and podcast stories for each) and the "Who are you?" tiles on the homepage and Start here (`<!-- AUDIENCES:TILES -->`).
 When a new guide or episode suits one of these readers better than what is listed, add its slug to that audience's list.
+
+
+Links: the build (tools/seo_finish.py) removes ".html" from internal links, so `guides/x` in a built page is the file `guides/x.html`.

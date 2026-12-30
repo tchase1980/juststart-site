@@ -176,7 +176,7 @@ def guest_page(g, mine, card, nl_form=""):
                  '    <script>(function(){var d=document.getElementById("transcript-body");function go(){var h=location.hash;if(h.indexOf("#t-")===0){d.open=true;var e=document.getElementById(h.slice(1));if(e)e.scrollIntoView();}}'
                  'window.addEventListener("hashchange",go);go();})();</script>\n')
     body += f'    <p class="lede" style="margin-top:32px"><a href="index.html">All Just Start guests</a> · <a href="../articles.html">All articles</a> · <a href="../episode-guide.html">Episode guide</a></p>'
-    title = f"{g['name']} podcast interview: full episode and transcript | Just Start" if tx else f"{g['name']}: every Just Start story | Just Start Podcast"
+    title = f"{g['name']} podcast interview: episode and transcript | Just Start" if tx else f"{g['name']}: every Just Start story | Just Start Podcast"
     return HEAD.format(title=html.escape(title), desc=html.escape(desc), url=url,
                        ld=json.dumps(ld, ensure_ascii=False, indent=2), eyebrow=html.escape(g["role"]), h1=html.escape(g["name"]),
                        lede=html.escape(g["bio"]), buttons=buttons, body=body)

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wycombe Wanderers racist abuse: Wigan man gets football banning order | Just Start Podcast</title>
+<title>Wycombe Wanderers racist abuse: Wigan man gets football banning order</title>
 <meta name="description" content="A Wigan man has a three-year football banning order after admitting racially abusing a Wycombe Wanderers player at Adams Park, Thames Valley Police said.">
 <meta name="keywords" content="Wycombe Wanderers, Wigan Athletic, racist abuse, football banning order, Thames Valley Police, League One, racism in football">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -138,6 +138,31 @@ gtag('js', new Date());
 gtag('config', 'G-BXKBD9HYJM');
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BXKBD9HYJM"></script>
+
+<script>
+/* Named results in Google Analytics (see TRACKING.md). Nothing typed into a form is ever sent. */
+(function () {
+  var send = function (name, data) { data.page = location.pathname; gtag('event', name, data); };
+  document.addEventListener('submit', function (e) {
+    var name = e.target.getAttribute && e.target.getAttribute('name');
+    var ev = { newsletter: 'newsletter_signup', ask: 'ask_tim_question', partner: 'partner_enquiry' }[name];
+    if (ev) send(ev, { form: name });
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href], [data-net], [data-copy], [data-native]');
+    if (!a) return;
+    if (a.closest('[data-share]')) {
+      send('share_article', { method: a.getAttribute('data-net') || (a.hasAttribute('data-copy') ? 'copy_link' : 'phone_share') });
+      return;
+    }
+    var h = a.href || '';
+    var listen = /open\.spotify\.com/.test(h) ? 'spotify' : /youtube\.com|youtu\.be/.test(h) ? 'youtube' : /audible\./.test(h) ? 'audible' : /podcasts\.apple\.com/.test(h) ? 'apple' : '';
+    var social = /tiktok\.com/.test(h) ? 'tiktok' : /instagram\.com/.test(h) ? 'instagram' : /linkedin\.com/.test(h) ? 'linkedin' : '';
+    if (listen) send('listen_click', { platform: listen });
+    else if (social) send('social_click', { platform: social });
+  });
+})();
+</script>
 <!-- /SITE:ANALYTICS -->
 </head>
 <body class="read">
@@ -146,7 +171,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="../index.html">
+    <a class="brand" href="../">
       <img src="../logo-mark.png" alt="Just Start Podcast logo" width="44" height="44">
       <span>Just Start<small>PODCAST</small></span>
     </a>
@@ -154,11 +179,11 @@ gtag('config', 'G-BXKBD9HYJM');
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <a href="../start/">Start here</a>
       <a href="../toolkit/">Free tools</a>
-      <a href="../ask.html">Ask Tim</a>
-      <a href="../stories.html">Founder stories</a>
-      <a href="../episode-guide.html">Podcast</a>
-      <a href="../partner.html">Partner with us</a>
-      <a class="btn flame" href="../index.html#listen">Listen</a>
+      <a href="../ask">Ask Tim</a>
+      <a href="../stories">Founder stories</a>
+      <a href="../episode-guide">Podcast</a>
+      <a href="../partner">Partner with us</a>
+      <a class="btn flame" href="../#listen">Listen</a>
     </nav>
   </div>
 </header>
@@ -166,12 +191,12 @@ gtag('config', 'G-BXKBD9HYJM');
 
 <section class="story-hero">
   <div class="story-hero-inner">
-    <div class="crumbs"><a href="../index.html">Just Start</a><span>/</span><a href="../articles.html">In the news</a><span>/</span><span>10 December 2026</span></div>
+    <div class="crumbs"><a href="../">Just Start</a><span>/</span><a href="../articles">In the news</a><span>/</span><span>10 December 2026</span></div>
     <h1>Wycombe Wanderers racist abuse: Wigan man gets football banning order</h1>
     <p class="dek">Daniel Hesketh, 36, admitted a racially aggravated offence during a League One match at Adams Park and was sentenced at High Wycombe Magistrates’ Court, Thames Valley Police said.</p>
     <div class="byline">
       <img src="../logo.jpg" alt="" width="40" height="40">
-      <span>By the <a href="../editorial-standards.html">Just Start newsdesk</a> · Edited by <a href="../about.html#hosts"><strong>Tim Chase</strong></a></span>
+      <span>By the <a href="../editorial-standards">Just Start newsdesk</a> · Edited by <a href="../about#hosts"><strong>Tim Chase</strong></a></span>
       <time class="dot" datetime="2026-12-10T22:30:00+00:00">10 December 2026</time>
       <span class="dot">4 min read</span>
     </div>
@@ -208,7 +233,7 @@ gtag('config', 'G-BXKBD9HYJM');
     <p>A Wycombe Wanderers spokesperson, quoted in the police release, said the club welcomed the outcome and commended everyone involved in responding to the incident from the moment it was reported during the match.</p>
 
     <h2>The wider picture</h2>
-    <p>The case comes during a run of discrimination incidents in British football. Earlier this week, Wycombe <a href="wycombe-wanderers-misogynistic-abuse-referee-luton-fa-cup.html">condemned misogynistic abuse aimed at the referee</a> during their FA Cup tie with Luton Town and said the individual responsible was being dealt with by the club.</p>
+    <p>The case comes during a run of discrimination incidents in British football. Earlier this week, Wycombe <a href="wycombe-wanderers-misogynistic-abuse-referee-luton-fa-cup">condemned misogynistic abuse aimed at the referee</a> during their FA Cup tie with Luton Town and said the individual responsible was being dealt with by the club.</p>
     <p>In Wales, <a href="https://sports.yahoo.com/soccer/articles/cardiff-city-condemn-abhorrent-racist-120100802.html">BBC Wales reported</a> on 1 December that Cardiff City had condemned a racist chant aimed at Swansea City's Ben Cabango after the south Wales derby. South Wales Police said a 42-year-old man had been interviewed and released under investigation, and that enquiries were continuing. In Scotland, Celtic's Yang Hyun Jun spoke out after reporting racist abuse during his side's match at Hearts on 29 November, and Hearts said they were assisting Police Scotland, <a href="https://sports.yahoo.com/soccer/articles/no-one-experience-celtics-yang-130344703.html">dpa reported</a>.</p>
     <p>Anti-discrimination charity Kick It Out received 1,398 reports of discriminatory abuse across football in the 2024-25 season, up from 1,332 the season before, <a href="https://www.malaymail.com/news/sports/2025/08/07/kick-it-out-transphobia-sexism-rise-in-uk-football-fans-demand-red-card-for-hate/186785">Reuters reported</a> in August 2025.</p>
 
@@ -217,8 +242,8 @@ gtag('config', 'G-BXKBD9HYJM');
 
     <h2>From the Just Start archive</h2>
     <ul>
-      <li><a href="wycombe-wanderers-misogynistic-abuse-referee-luton-fa-cup.html">Wycombe condemn misogynistic abuse of referee at Luton FA Cup tie</a>, on the club's response to abuse of a match official this month.</li>
-      <li><a href="kettering-town-racism-investigation-redditch-united.html">Kettering Town racism probe: club says claim cannot be proven</a>, on how a non-league club investigated an abuse allegation.</li>
+      <li><a href="wycombe-wanderers-misogynistic-abuse-referee-luton-fa-cup">Wycombe condemn misogynistic abuse of referee at Luton FA Cup tie</a>, on the club's response to abuse of a match official this month.</li>
+      <li><a href="kettering-town-racism-investigation-redditch-united">Kettering Town racism probe: club says claim cannot be proven</a>, on how a non-league club investigated an abuse allegation.</li>
       <li><a href="../newsletter/">The Fan Line newsletter</a>: our weekly round-up of fan engagement and the stories shaping supporter culture.</li>
     </ul>
 
@@ -256,7 +281,7 @@ gtag('config', 'G-BXKBD9HYJM');
     <p>The stories shaping players, fans and the communities around them, rounded up every Friday.</p>
     <div class="hero-actions">
       <a class="btn flame" href="../newsletter/">Read the newsletter</a>
-      <a class="btn light" href="../articles.html">More articles</a>
+      <a class="btn light" href="../articles">More articles</a>
     </div>
   </div>
 </section>
@@ -298,7 +323,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <footer class="site-footer">
   <div class="wrap">
     <div>
-      <a class="brand" href="../index.html">
+      <a class="brand" href="../">
         <img src="../logo-mark.png" alt="" width="44" height="44">
         <span>Just Start<small>PODCAST</small></span>
       </a>
@@ -311,21 +336,21 @@ gtag('config', 'G-BXKBD9HYJM');
         <li><a href="../for/">Who it's for</a></li>
         <li><a href="../guides/">All founder guides</a></li>
         <li><a href="../toolkit/">Free tools</a></li>
-        <li><a href="../ask.html">Ask Tim</a></li>
-        <li><a href="../stories.html">Founder stories</a></li>
+        <li><a href="../ask">Ask Tim</a></li>
+        <li><a href="../stories">Founder stories</a></li>
       </ul>
     </div>
     <div>
       <h4>Explore</h4>
       <ul>
-        <li><a href="../episode-guide.html">Episodes</a></li>
-        <li><a href="../articles.html">Articles</a></li>
+        <li><a href="../episode-guide">Episodes</a></li>
+        <li><a href="../articles">Articles</a></li>
         <li><a href="../guests/">Guests</a></li>
         <li><a href="../newsletter/">The Fan Line newsletter</a></li>
-        <li><a href="../about.html">About Tim and Eleanor</a></li>
-        <li><a href="../partners.html">Our partners</a></li>
-        <li><a href="../partner.html">Partner with us</a></li>
-        <li><a href="../editorial-standards.html">Editorial standards</a></li>
+        <li><a href="../about">About Tim and Eleanor</a></li>
+        <li><a href="../partners">Our partners</a></li>
+        <li><a href="../partner">Partner with us</a></li>
+        <li><a href="../editorial-standards">Editorial standards</a></li>
       </ul>
     </div>
     <div>
@@ -346,8 +371,8 @@ gtag('config', 'G-BXKBD9HYJM');
       </ul>
     </div>
     <div class="legal">
-      <span>© Tim Chase and Eleanor Hall · Just Start Podcast · <a href="../privacy.html">Privacy</a></span>
-      <span>Proudly partnered by <a href="../partners.html">Alloy Collectors</a></span>
+      <span>© Tim Chase and Eleanor Hall · Just Start Podcast · <a href="../privacy">Privacy</a></span>
+      <span>Proudly partnered by <a href="../partners">Alloy Collectors</a></span>
     </div>
   </div>
 </footer>
@@ -361,7 +386,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <!-- /SITE:FOOTER -->
 <!-- SITE:CONSENT -->
 <div class="consent" id="consent" hidden>
-  <p>We use analytics cookies to see which articles and episodes people read, so we can make more of what you like. <a href="../privacy.html">Privacy</a></p>
+  <p>We use analytics cookies to see which articles and episodes people read, so we can make more of what you like. <a href="../privacy">Privacy</a></p>
   <div><button type="button" class="btn cream" data-c="yes">Accept</button><button type="button" class="btn ghost" data-c="no">Decline</button></div>
 </div>
 <script>

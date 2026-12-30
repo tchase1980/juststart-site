@@ -107,6 +107,31 @@ gtag('js', new Date());
 gtag('config', 'G-BXKBD9HYJM');
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BXKBD9HYJM"></script>
+
+<script>
+/* Named results in Google Analytics (see TRACKING.md). Nothing typed into a form is ever sent. */
+(function () {
+  var send = function (name, data) { data.page = location.pathname; gtag('event', name, data); };
+  document.addEventListener('submit', function (e) {
+    var name = e.target.getAttribute && e.target.getAttribute('name');
+    var ev = { newsletter: 'newsletter_signup', ask: 'ask_tim_question', partner: 'partner_enquiry' }[name];
+    if (ev) send(ev, { form: name });
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href], [data-net], [data-copy], [data-native]');
+    if (!a) return;
+    if (a.closest('[data-share]')) {
+      send('share_article', { method: a.getAttribute('data-net') || (a.hasAttribute('data-copy') ? 'copy_link' : 'phone_share') });
+      return;
+    }
+    var h = a.href || '';
+    var listen = /open\.spotify\.com/.test(h) ? 'spotify' : /youtube\.com|youtu\.be/.test(h) ? 'youtube' : /audible\./.test(h) ? 'audible' : /podcasts\.apple\.com/.test(h) ? 'apple' : '';
+    var social = /tiktok\.com/.test(h) ? 'tiktok' : /instagram\.com/.test(h) ? 'instagram' : /linkedin\.com/.test(h) ? 'linkedin' : '';
+    if (listen) send('listen_click', { platform: listen });
+    else if (social) send('social_click', { platform: social });
+  });
+})();
+</script>
 <!-- /SITE:ANALYTICS -->
 </head>
 <body>
@@ -114,7 +139,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="../index.html">
+    <a class="brand" href="../">
       <img src="../logo-mark.png" alt="Just Start Podcast logo" width="44" height="44">
       <span>Just Start<small>PODCAST</small></span>
     </a>
@@ -122,11 +147,11 @@ gtag('config', 'G-BXKBD9HYJM');
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <a href="../start/" aria-current="page">Start here</a>
       <a href="../toolkit/">Free tools</a>
-      <a href="../ask.html">Ask Tim</a>
-      <a href="../stories.html">Founder stories</a>
-      <a href="../episode-guide.html">Podcast</a>
-      <a href="../partner.html">Partner with us</a>
-      <a class="btn flame" href="../index.html#listen">Listen</a>
+      <a href="../ask">Ask Tim</a>
+      <a href="../stories">Founder stories</a>
+      <a href="../episode-guide">Podcast</a>
+      <a href="../partner">Partner with us</a>
+      <a class="btn flame" href="../#listen">Listen</a>
     </nav>
   </div>
 </header>
@@ -139,7 +164,7 @@ gtag('config', 'G-BXKBD9HYJM');
       <span class="eyebrow">For you if you&#x27;ve built an audience online</span>
       <h1 class="h-xl">Got an audience? Turn it into a business.</h1>
       <p class="lede">Followers aren&#x27;t income yet. Here&#x27;s how creators can price what they offer, find paying customers, and set up properly so the money side doesn&#x27;t catch them out.</p>
-      <div class="btn-row"><a class="btn flame" href="../episodes/samu-mura-youtube-social-media-football-agent.html">Take step 1: learn from a creator</a><a class="btn light" href="../ask.html">Ask Tim a question</a></div>
+      <div class="btn-row"><a class="btn flame" href="../episodes/samu-mura-youtube-social-media-football-agent">Take step 1: learn from a creator</a><a class="btn light" href="../ask">Ask Tim a question</a></div>
     </div>
   </div>
 </section>
@@ -147,10 +172,10 @@ gtag('config', 'G-BXKBD9HYJM');
   <div class="wrap">
     <div class="section-head"><div><span class="eyebrow">Your path</span><h2 class="h-lg">Four steps, in this order</h2></div></div>
     <ol class="path">
-      <li><a href="../episodes/samu-mura-youtube-social-media-football-agent.html"><span class="step-n">1</span><span><strong>Learn from a creator</strong><span>Samu Mura on how YouTube got him into football.</span></span></a></li>
-      <li><a href="../toolkit/break-even.html"><span class="step-n">2</span><span><strong>Price it properly</strong><span>What to charge, and how many sales you need.</span></span></a></li>
-      <li><a href="../guides/get-your-first-10-customers.html"><span class="step-n">3</span><span><strong>Find buyers, not just viewers</strong><span>Your first ten paying customers.</span></span></a></li>
-      <li><a href="../guides/sole-trader-or-limited-company-uk.html"><span class="step-n">4</span><span><strong>Set it up</strong><span>Sole trader or limited company.</span></span></a></li>
+      <li><a href="../episodes/samu-mura-youtube-social-media-football-agent"><span class="step-n">1</span><span><strong>Learn from a creator</strong><span>Samu Mura on how YouTube got him into football.</span></span></a></li>
+      <li><a href="../toolkit/break-even"><span class="step-n">2</span><span><strong>Price it properly</strong><span>What to charge, and how many sales you need.</span></span></a></li>
+      <li><a href="../guides/get-your-first-10-customers"><span class="step-n">3</span><span><strong>Find buyers, not just viewers</strong><span>Your first ten paying customers.</span></span></a></li>
+      <li><a href="../guides/sole-trader-or-limited-company-uk"><span class="step-n">4</span><span><strong>Set it up</strong><span>Sole trader or limited company.</span></span></a></li>
     </ol>
   </div>
 </section>
@@ -158,13 +183,13 @@ gtag('config', 'G-BXKBD9HYJM');
   <div class="wrap">
     <div class="section-head"><div><span class="eyebrow">Founder guides</span><h2 class="h-lg">Read these first</h2></div><a class="btn ghost" href="../guides/">Every guide</a></div>
     <div class="cards">
-<a class="card" href="../guides/how-to-find-a-business-idea.html" data-cat="idea"><span class="cat">Guide · Got an idea</span><div><h3>How to find a business idea that suits you</h3><p>Where good business ideas come from, how to shortlist and compare them honestly, and the UK basics to check before you get attached.</p></div><span class="foot"><span>26 Dec 2026</span><span>· 7 min read</span></span></a>
-<a class="card" href="../guides/how-to-price-a-new-product-or-service.html" data-cat="validate"><span class="cat">Guide · Test it</span><div><h3>How to price a new product or service when you&#x27;re just starting</h3><p>Work out your cost floor, find what customers will pay, test a price with real buyers and follow the UK rules on showing prices.</p></div><span class="foot"><span>27 Dec 2026</span><span>· 6 min read</span></span></a>
-<a class="card" href="../guides/get-your-first-10-customers.html" data-cat="first-customers"><span class="cat">Guide · First customers</span><div><h3>How to get your first 10 customers (without an ad budget)</h3><p>Where your first ten customers really come from, how to ask, and how to turn them into the referrals that bring the next ten.</p></div><span class="foot"><span>13 Dec 2026</span><span>· 8 min read</span></span></a>
-<a class="card" href="../guides/short-form-video-for-small-businesses.html" data-cat="first-customers"><span class="cat">Guide · First customers</span><div><h3>Short-form video for small businesses: how to use TikTok, Reels and Shorts</h3><p>How to use TikTok, Reels and Shorts to win customers: what to film, a weekly routine, and the UK rules on ads, reviews, filming people and music.</p></div><span class="foot"><span>23 Dec 2026</span><span>· 7 min read</span></span></a>
-<a class="card" href="../guides/how-to-raise-your-prices.html" data-cat="grow"><span class="cat">Guide · Grow it</span><div><h3>How to raise your prices without losing customers</h3><p>Work out what a price rise is worth, check your contracts, show the full price, tell customers well and stay within CMA rules on price changes.</p></div><span class="foot"><span>19 Dec 2026</span><span>· 7 min read</span></span></a>
-<a class="card" href="../guides/how-to-use-linkedin-to-win-customers.html" data-cat="first-customers"><span class="cat">Guide · First customers</span><div><h3>How to use LinkedIn to win customers for your business</h3><p>Set up a profile that sells, post what buyers want to read, message people within UK PECR and GDPR rules, and track what actually works.</p></div><span class="foot"><span>17 Dec 2026</span><span>· 8 min read</span></span></a>
-<a class="card" href="../guides/sole-trader-or-limited-company-uk.html" data-cat="set-up"><span class="cat">Guide · Set it up</span><div><h3>Sole trader or limited company? How to set up a business in the UK</h3><p>How sole traders and limited companies compare on cost, tax and paperwork in 2026/27, and the deadlines you can&#x27;t miss.</p></div><span class="foot"><span>13 Dec 2026</span><span>· 9 min read</span></span></a>
+<a class="card" href="../guides/how-to-find-a-business-idea" data-cat="idea"><span class="cat">Guide · Got an idea</span><div><h3>How to find a business idea that suits you</h3><p>Where good business ideas come from, how to shortlist and compare them honestly, and the UK basics to check before you get attached.</p></div><span class="foot"><span>26 Dec 2026</span><span>· 7 min read</span></span></a>
+<a class="card" href="../guides/how-to-price-a-new-product-or-service" data-cat="validate"><span class="cat">Guide · Test it</span><div><h3>How to price a new product or service when you&#x27;re just starting</h3><p>Work out your cost floor, find what customers will pay, test a price with real buyers and follow the UK rules on showing prices.</p></div><span class="foot"><span>27 Dec 2026</span><span>· 6 min read</span></span></a>
+<a class="card" href="../guides/get-your-first-10-customers" data-cat="first-customers"><span class="cat">Guide · First customers</span><div><h3>How to get your first 10 customers (without an ad budget)</h3><p>Where your first ten customers really come from, how to ask, and how to turn them into the referrals that bring the next ten.</p></div><span class="foot"><span>13 Dec 2026</span><span>· 8 min read</span></span></a>
+<a class="card" href="../guides/short-form-video-for-small-businesses" data-cat="first-customers"><span class="cat">Guide · First customers</span><div><h3>Short-form video for small businesses: how to use TikTok, Reels and Shorts</h3><p>How to use TikTok, Reels and Shorts to win customers: what to film, a weekly routine, and the UK rules on ads, reviews, filming people and music.</p></div><span class="foot"><span>23 Dec 2026</span><span>· 7 min read</span></span></a>
+<a class="card" href="../guides/how-to-raise-your-prices" data-cat="grow"><span class="cat">Guide · Grow it</span><div><h3>How to raise your prices without losing customers</h3><p>Work out what a price rise is worth, check your contracts, show the full price, tell customers well and stay within CMA rules on price changes.</p></div><span class="foot"><span>19 Dec 2026</span><span>· 7 min read</span></span></a>
+<a class="card" href="../guides/how-to-use-linkedin-to-win-customers" data-cat="first-customers"><span class="cat">Guide · First customers</span><div><h3>How to use LinkedIn to win customers for your business</h3><p>Set up a profile that sells, post what buyers want to read, message people within UK PECR and GDPR rules, and track what actually works.</p></div><span class="foot"><span>17 Dec 2026</span><span>· 8 min read</span></span></a>
+<a class="card" href="../guides/sole-trader-or-limited-company-uk" data-cat="set-up"><span class="cat">Guide · Set it up</span><div><h3>Sole trader or limited company? How to set up a business in the UK</h3><p>How sole traders and limited companies compare on cost, tax and paperwork in 2026/27, and the deadlines you can&#x27;t miss.</p></div><span class="foot"><span>13 Dec 2026</span><span>· 9 min read</span></span></a>
     </div>
   </div>
 </section>
@@ -172,18 +197,18 @@ gtag('config', 'G-BXKBD9HYJM');
   <div class="wrap">
     <div class="section-head"><div><span class="eyebrow">Free tools</span><h2 class="h-lg">Do it now, in minutes</h2></div><a class="btn ghost" href="../toolkit/">All free tools</a></div>
     <div class="tool-grid">
-<a class="tool-card" href="../toolkit/break-even.html"><span class="cat">Free tool</span><strong>Pricing and break-even calculator</strong><span>Work out what to charge and how many sales you need to cover your costs.</span><span class="go">Open the tool →</span></a>
-<a class="tool-card" href="../toolkit/one-page-plan.html"><span class="cat">Free tool</span><strong>One-page business plan</strong><span>Fill in a plan that fits on one page. Save it, print it or share it.</span><span class="go">Open the tool →</span></a>
+<a class="tool-card" href="../toolkit/break-even"><span class="cat">Free tool</span><strong>Pricing and break-even calculator</strong><span>Work out what to charge and how many sales you need to cover your costs.</span><span class="go">Open the tool →</span></a>
+<a class="tool-card" href="../toolkit/one-page-plan"><span class="cat">Free tool</span><strong>One-page business plan</strong><span>Fill in a plan that fits on one page. Save it, print it or share it.</span><span class="go">Open the tool →</span></a>
     </div>
   </div>
 </section>
 <section class="section">
   <div class="wrap">
-    <div class="section-head"><div><span class="eyebrow">From the podcast</span><h2 class="h-lg">People who&#x27;ve been where you are</h2></div><a class="btn ghost" href="../stories.html">All founder stories</a></div>
+    <div class="section-head"><div><span class="eyebrow">From the podcast</span><h2 class="h-lg">People who&#x27;ve been where you are</h2></div><a class="btn ghost" href="../stories">All founder stories</a></div>
     <div class="cards">
-<a class="card" href="../episodes/samu-mura-youtube-social-media-football-agent.html" data-cat="founders"><span class="cat">Founders · Samu Mura</span><div><h3>Samu Mura: “I literally got into the industry because of YouTube”</h3><p>A FIFA agent on the years he stayed silent online, why he started sharing his journey his own way, and how YouTube opened football&#x27;s door.</p></div><span class="foot"><span>17 Dec 2026</span><span>· 6 min read</span></span></a>
-<a class="card" href="../episodes/talia-lazarus-comparison-whats-meant-for-you.html" data-cat="mental-fitness"><span class="cat">Mental fitness · Talia Lazarus</span><div><h3>Talia Lazarus: “Whatever&#x27;s meant to be for you will never pass you”</h3><p>The presenter on why comparison holds us back, quitting a job she hated at 21, and why whatever is meant for you will never pass you.</p></div><span class="foot"><span>12 Dec 2026</span><span>· 7 min read</span></span></a>
-<a class="card" href="../episodes/ryan-sparrowhawk-fifa-trading-lost-8-million-coins.html" data-cat="founders"><span class="cat">Founders · Ryan Sparrowhawk</span><div><h3>Ryan Sparrowhawk: “If you don&#x27;t make the losses, you don&#x27;t make the profits”</h3><p>The LevelledUp founder explains how EA Sports FC trading works, why he teaches budgeting, and the weekend he lost 8 million coins in two hours.</p></div><span class="foot"><span>18 Dec 2026</span><span>· 8 min read</span></span></a>
+<a class="card" href="../episodes/samu-mura-youtube-social-media-football-agent" data-cat="founders"><span class="cat">Founders · Samu Mura</span><div><h3>Samu Mura: “I literally got into the industry because of YouTube”</h3><p>A FIFA agent on the years he stayed silent online, why he started sharing his journey his own way, and how YouTube opened football&#x27;s door.</p></div><span class="foot"><span>17 Dec 2026</span><span>· 6 min read</span></span></a>
+<a class="card" href="../episodes/talia-lazarus-comparison-whats-meant-for-you" data-cat="mental-fitness"><span class="cat">Mental fitness · Talia Lazarus</span><div><h3>Talia Lazarus: “Whatever&#x27;s meant to be for you will never pass you”</h3><p>The presenter on why comparison holds us back, quitting a job she hated at 21, and why whatever is meant for you will never pass you.</p></div><span class="foot"><span>12 Dec 2026</span><span>· 7 min read</span></span></a>
+<a class="card" href="../episodes/ryan-sparrowhawk-fifa-trading-lost-8-million-coins" data-cat="founders"><span class="cat">Founders · Ryan Sparrowhawk</span><div><h3>Ryan Sparrowhawk: “If you don&#x27;t make the losses, you don&#x27;t make the profits”</h3><p>The LevelledUp founder explains how EA Sports FC trading works, why he teaches budgeting, and the weekend he lost 8 million coins in two hours.</p></div><span class="foot"><span>18 Dec 2026</span><span>· 8 min read</span></span></a>
     </div>
   </div>
 </section>
@@ -192,18 +217,18 @@ gtag('config', 'G-BXKBD9HYJM');
     <div class="ask-band">
       <div><span class="eyebrow">Ask Tim</span><h2 class="h-lg">Got a question we haven't answered?</h2>
       <p>Ask it, for example: <i>&ldquo;I&#x27;ve got 20,000 followers but I&#x27;m not making money from them. What should I sell?&rdquo;</i> Your name is never published unless you say so.</p></div>
-      <div class="btn-row"><a class="btn flame" href="../ask.html">Ask Tim</a></div>
+      <div class="btn-row"><a class="btn flame" href="../ask">Ask Tim</a></div>
     </div>
   </div>
 </section>
 <section class="section tight">
   <div class="wrap">
     <div class="split"><div class="prose-block"><span class="eyebrow">Not quite you?</span><h2 class="h-lg">Try another starting point</h2><p>Or go stage by stage, from the first idea to your first hire.</p><p><a class="btn ghost" href="../start/">See all six stages</a></p></div><ul class="which">
-      <li><a href="first-time-founders.html"><span>I&#x27;ve never started a business</span><b>First business →</b></a></li>
-      <li><a href="side-hustle.html"><span>I&#x27;m starting alongside a job</span><b>Side hustle →</b></a></li>
-      <li><a href="footballers-and-athletes.html"><span>I&#x27;m a footballer or athlete</span><b>Footballers and athletes →</b></a></li>
-      <li><a href="sports-tech-founders.html"><span>I&#x27;m building in sports or fan tech</span><b>Sports and fan tech →</b></a></li>
-      <li><a href="already-started.html"><span>My business is already running</span><b>Already started →</b></a></li>
+      <li><a href="first-time-founders"><span>I&#x27;ve never started a business</span><b>First business →</b></a></li>
+      <li><a href="side-hustle"><span>I&#x27;m starting alongside a job</span><b>Side hustle →</b></a></li>
+      <li><a href="footballers-and-athletes"><span>I&#x27;m a footballer or athlete</span><b>Footballers and athletes →</b></a></li>
+      <li><a href="sports-tech-founders"><span>I&#x27;m building in sports or fan tech</span><b>Sports and fan tech →</b></a></li>
+      <li><a href="already-started"><span>My business is already running</span><b>Already started →</b></a></li>
     </ul></div>
   </div>
 </section>
@@ -213,7 +238,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <footer class="site-footer">
   <div class="wrap">
     <div>
-      <a class="brand" href="../index.html">
+      <a class="brand" href="../">
         <img src="../logo-mark.png" alt="" width="44" height="44">
         <span>Just Start<small>PODCAST</small></span>
       </a>
@@ -226,21 +251,21 @@ gtag('config', 'G-BXKBD9HYJM');
         <li><a href="../for/">Who it's for</a></li>
         <li><a href="../guides/">All founder guides</a></li>
         <li><a href="../toolkit/">Free tools</a></li>
-        <li><a href="../ask.html">Ask Tim</a></li>
-        <li><a href="../stories.html">Founder stories</a></li>
+        <li><a href="../ask">Ask Tim</a></li>
+        <li><a href="../stories">Founder stories</a></li>
       </ul>
     </div>
     <div>
       <h4>Explore</h4>
       <ul>
-        <li><a href="../episode-guide.html">Episodes</a></li>
-        <li><a href="../articles.html">Articles</a></li>
+        <li><a href="../episode-guide">Episodes</a></li>
+        <li><a href="../articles">Articles</a></li>
         <li><a href="../guests/">Guests</a></li>
         <li><a href="../newsletter/">The Fan Line newsletter</a></li>
-        <li><a href="../about.html">About Tim and Eleanor</a></li>
-        <li><a href="../partners.html">Our partners</a></li>
-        <li><a href="../partner.html">Partner with us</a></li>
-        <li><a href="../editorial-standards.html">Editorial standards</a></li>
+        <li><a href="../about">About Tim and Eleanor</a></li>
+        <li><a href="../partners">Our partners</a></li>
+        <li><a href="../partner">Partner with us</a></li>
+        <li><a href="../editorial-standards">Editorial standards</a></li>
       </ul>
     </div>
     <div>
@@ -261,8 +286,8 @@ gtag('config', 'G-BXKBD9HYJM');
       </ul>
     </div>
     <div class="legal">
-      <span>© Tim Chase and Eleanor Hall · Just Start Podcast · <a href="../privacy.html">Privacy</a></span>
-      <span>Proudly partnered by <a href="../partners.html">Alloy Collectors</a></span>
+      <span>© Tim Chase and Eleanor Hall · Just Start Podcast · <a href="../privacy">Privacy</a></span>
+      <span>Proudly partnered by <a href="../partners">Alloy Collectors</a></span>
     </div>
   </div>
 </footer>
@@ -276,7 +301,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <!-- /SITE:FOOTER -->
 <!-- SITE:CONSENT -->
 <div class="consent" id="consent" hidden>
-  <p>We use analytics cookies to see which articles and episodes people read, so we can make more of what you like. <a href="../privacy.html">Privacy</a></p>
+  <p>We use analytics cookies to see which articles and episodes people read, so we can make more of what you like. <a href="../privacy">Privacy</a></p>
   <div><button type="button" class="btn cream" data-c="yes">Accept</button><button type="button" class="btn ghost" data-c="no">Decline</button></div>
 </div>
 <script>

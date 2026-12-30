@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Start here: how to start a business in the UK, step by step | Just Start</title>
+<title>Start here: how to start a business in the UK, step by step</title>
 <meta name="description" content="Thinking of starting a business, or already started? Free stage-by-stage guides, tools and real founder stories from the Just Start Podcast.">
 <link rel="canonical" href="https://juststartpodcast.com/start/">
 <meta property="og:type" content="website">
@@ -91,6 +91,31 @@ gtag('js', new Date());
 gtag('config', 'G-BXKBD9HYJM');
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BXKBD9HYJM"></script>
+
+<script>
+/* Named results in Google Analytics (see TRACKING.md). Nothing typed into a form is ever sent. */
+(function () {
+  var send = function (name, data) { data.page = location.pathname; gtag('event', name, data); };
+  document.addEventListener('submit', function (e) {
+    var name = e.target.getAttribute && e.target.getAttribute('name');
+    var ev = { newsletter: 'newsletter_signup', ask: 'ask_tim_question', partner: 'partner_enquiry' }[name];
+    if (ev) send(ev, { form: name });
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href], [data-net], [data-copy], [data-native]');
+    if (!a) return;
+    if (a.closest('[data-share]')) {
+      send('share_article', { method: a.getAttribute('data-net') || (a.hasAttribute('data-copy') ? 'copy_link' : 'phone_share') });
+      return;
+    }
+    var h = a.href || '';
+    var listen = /open\.spotify\.com/.test(h) ? 'spotify' : /youtube\.com|youtu\.be/.test(h) ? 'youtube' : /audible\./.test(h) ? 'audible' : /podcasts\.apple\.com/.test(h) ? 'apple' : '';
+    var social = /tiktok\.com/.test(h) ? 'tiktok' : /instagram\.com/.test(h) ? 'instagram' : /linkedin\.com/.test(h) ? 'linkedin' : '';
+    if (listen) send('listen_click', { platform: listen });
+    else if (social) send('social_click', { platform: social });
+  });
+})();
+</script>
 <!-- /SITE:ANALYTICS -->
 </head>
 <body>
@@ -98,7 +123,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="../index.html">
+    <a class="brand" href="../">
       <img src="../logo-mark.png" alt="Just Start Podcast logo" width="44" height="44">
       <span>Just Start<small>PODCAST</small></span>
     </a>
@@ -106,11 +131,11 @@ gtag('config', 'G-BXKBD9HYJM');
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <a href="../start/" aria-current="page">Start here</a>
       <a href="../toolkit/">Free tools</a>
-      <a href="../ask.html">Ask Tim</a>
-      <a href="../stories.html">Founder stories</a>
-      <a href="../episode-guide.html">Podcast</a>
-      <a href="../partner.html">Partner with us</a>
-      <a class="btn flame" href="../index.html#listen">Listen</a>
+      <a href="../ask">Ask Tim</a>
+      <a href="../stories">Founder stories</a>
+      <a href="../episode-guide">Podcast</a>
+      <a href="../partner">Partner with us</a>
+      <a class="btn flame" href="../#listen">Listen</a>
     </nav>
   </div>
 </header>
@@ -123,7 +148,7 @@ gtag('config', 'G-BXKBD9HYJM');
       <span class="eyebrow">Start here</span>
       <h1 class="h-xl">Starting a business? <span class="grad">Just start</span> here.</h1>
       <p class="lede">Six stages, from the first idea to your first hire. Practical guides in plain English, free tools, and the honest stories of founders who've done it.</p>
-      <div class="btn-row"><a class="btn flame" href="idea.html">Start at stage 1</a><a class="btn light" href="../ask.html">Ask Tim a question</a></div>
+      <div class="btn-row"><a class="btn flame" href="idea">Start at stage 1</a><a class="btn light" href="../ask">Ask Tim a question</a></div>
     </div>
   </div>
 </section>
@@ -132,12 +157,12 @@ gtag('config', 'G-BXKBD9HYJM');
     <div class="section-head"><div><span class="eyebrow">Who are you?</span><h2 class="h-lg">Start from where you are</h2></div><a class="btn ghost" href="../for/">Who it&#x27;s for</a></div>
     <div class="stage-grid">
 <!-- AUDIENCES:TILES -->
-<a class="stage-tile who-tile" href="../for/first-time-founders.html"><span class="num">First business</span><strong>I&#x27;ve never started a business</strong><span>Where to begin, in the right order, without wasting money.</span><span class="count">Show me where to start →</span></a>
-<a class="stage-tile who-tile" href="../for/side-hustle.html"><span class="num">Side hustle</span><strong>I&#x27;m starting alongside a job</strong><span>Build it in evenings and weekends, and know when it&#x27;s safe to go full time.</span><span class="count">Show me where to start →</span></a>
-<a class="stage-tile who-tile" href="../for/footballers-and-athletes.html"><span class="num">Footballers and athletes</span><strong>I&#x27;m a footballer or athlete</strong><span>Planning life after playing, or building something while you still are.</span><span class="count">Show me where to start →</span></a>
-<a class="stage-tile who-tile" href="../for/creators.html"><span class="num">Creators</span><strong>I&#x27;ve built an audience online</strong><span>Turning followers into a business that pays you properly.</span><span class="count">Show me where to start →</span></a>
-<a class="stage-tile who-tile" href="../for/sports-tech-founders.html"><span class="num">Sports and fan tech</span><strong>I&#x27;m building in sports or fan tech</strong><span>Testing, funding and launching a sports or fan product.</span><span class="count">Show me where to start →</span></a>
-<a class="stage-tile who-tile" href="../for/already-started.html"><span class="num">Already started</span><strong>My business is already running</strong><span>Raising prices, more customers, funding and your first hire.</span><span class="count">Show me where to start →</span></a>
+<a class="stage-tile who-tile" href="../for/first-time-founders"><span class="num">First business</span><strong>I&#x27;ve never started a business</strong><span>Where to begin, in the right order, without wasting money.</span><span class="count">Show me where to start →</span></a>
+<a class="stage-tile who-tile" href="../for/side-hustle"><span class="num">Side hustle</span><strong>I&#x27;m starting alongside a job</strong><span>Build it in evenings and weekends, and know when it&#x27;s safe to go full time.</span><span class="count">Show me where to start →</span></a>
+<a class="stage-tile who-tile" href="../for/footballers-and-athletes"><span class="num">Footballers and athletes</span><strong>I&#x27;m a footballer or athlete</strong><span>Planning life after playing, or building something while you still are.</span><span class="count">Show me where to start →</span></a>
+<a class="stage-tile who-tile" href="../for/creators"><span class="num">Creators</span><strong>I&#x27;ve built an audience online</strong><span>Turning followers into a business that pays you properly.</span><span class="count">Show me where to start →</span></a>
+<a class="stage-tile who-tile" href="../for/sports-tech-founders"><span class="num">Sports and fan tech</span><strong>I&#x27;m building in sports or fan tech</strong><span>Testing, funding and launching a sports or fan product.</span><span class="count">Show me where to start →</span></a>
+<a class="stage-tile who-tile" href="../for/already-started"><span class="num">Already started</span><strong>My business is already running</strong><span>Raising prices, more customers, funding and your first hire.</span><span class="count">Show me where to start →</span></a>
 <!-- /AUDIENCES:TILES -->
     </div>
   </div>
@@ -146,24 +171,24 @@ gtag('config', 'G-BXKBD9HYJM');
   <div class="wrap">
     <div class="section-head"><div><span class="eyebrow">Six stages</span><h2 class="h-lg">Where are you right now?</h2></div></div>
     <div class="stage-grid">
-<a class="stage-tile" href="idea.html"><span class="num">01</span><strong>Got an idea</strong><span>You&#x27;ve got an idea, or the itch to start something.</span><span class="count">4 guides →</span></a>
-<a class="stage-tile" href="validate.html"><span class="num">02</span><strong>Test it</strong><span>Before you spend money, find out if anyone wants it.</span><span class="count">4 guides →</span></a>
-<a class="stage-tile" href="set-up.html"><span class="num">03</span><strong>Set it up</strong><span>Sole trader or limited company, tax, bank account, the boring bits done right.</span><span class="count">4 guides →</span></a>
-<a class="stage-tile" href="first-customers.html"><span class="num">04</span><strong>First customers</strong><span>Getting the first ten people to pay you.</span><span class="count">4 guides →</span></a>
-<a class="stage-tile" href="funding.html"><span class="num">05</span><strong>Fund it</strong><span>Bootstrapping, loans, grants and investors: what fits and when.</span><span class="count">4 guides →</span></a>
-<a class="stage-tile" href="grow.html"><span class="num">06</span><strong>Grow it</strong><span>Hiring, pricing up, staying sane while it gets bigger.</span><span class="count">3 guides →</span></a>
+<a class="stage-tile" href="idea"><span class="num">01</span><strong>Got an idea</strong><span>You&#x27;ve got an idea, or the itch to start something.</span><span class="count">4 guides →</span></a>
+<a class="stage-tile" href="validate"><span class="num">02</span><strong>Test it</strong><span>Before you spend money, find out if anyone wants it.</span><span class="count">4 guides →</span></a>
+<a class="stage-tile" href="set-up"><span class="num">03</span><strong>Set it up</strong><span>Sole trader or limited company, tax, bank account, the boring bits done right.</span><span class="count">4 guides →</span></a>
+<a class="stage-tile" href="first-customers"><span class="num">04</span><strong>First customers</strong><span>Getting the first ten people to pay you.</span><span class="count">4 guides →</span></a>
+<a class="stage-tile" href="funding"><span class="num">05</span><strong>Fund it</strong><span>Bootstrapping, loans, grants and investors: what fits and when.</span><span class="count">4 guides →</span></a>
+<a class="stage-tile" href="grow"><span class="num">06</span><strong>Grow it</strong><span>Hiring, pricing up, staying sane while it gets bigger.</span><span class="count">3 guides →</span></a>
     </div>
   </div>
 </section>
 <section class="section tight">
   <div class="wrap">
     <div class="split"><div class="prose-block"><span class="eyebrow">Not sure?</span><h2 class="h-lg">Pick the line that sounds most like you</h2><p>Most people are somewhere between two stages. Start with the earliest one that still feels unfinished.</p></div><ul class="which">
-      <li><a href="idea.html"><span>You keep thinking about starting something but haven&#x27;t committed yet.</span><b>Got an idea →</b></a></li>
-      <li><a href="validate.html"><span>You&#x27;ve picked an idea and want proof before you go all in.</span><b>Test it →</b></a></li>
-      <li><a href="set-up.html"><span>You&#x27;re ready to make it official and want to get the admin right first time.</span><b>Set it up →</b></a></li>
-      <li><a href="first-customers.html"><span>You&#x27;ve launched (or nearly) and need people to buy.</span><b>First customers →</b></a></li>
-      <li><a href="funding.html"><span>You need money to get going or to grow, and want to know your options.</span><b>Fund it →</b></a></li>
-      <li><a href="grow.html"><span>You&#x27;ve got customers and income and you&#x27;re ready for the next step.</span><b>Grow it →</b></a></li>
+      <li><a href="idea"><span>You keep thinking about starting something but haven&#x27;t committed yet.</span><b>Got an idea →</b></a></li>
+      <li><a href="validate"><span>You&#x27;ve picked an idea and want proof before you go all in.</span><b>Test it →</b></a></li>
+      <li><a href="set-up"><span>You&#x27;re ready to make it official and want to get the admin right first time.</span><b>Set it up →</b></a></li>
+      <li><a href="first-customers"><span>You&#x27;ve launched (or nearly) and need people to buy.</span><b>First customers →</b></a></li>
+      <li><a href="funding"><span>You need money to get going or to grow, and want to know your options.</span><b>Fund it →</b></a></li>
+      <li><a href="grow"><span>You&#x27;ve got customers and income and you&#x27;re ready for the next step.</span><b>Grow it →</b></a></li>
     </ul></div>
   </div>
 </section>
@@ -171,12 +196,12 @@ gtag('config', 'G-BXKBD9HYJM');
   <div class="wrap">
     <div class="section-head"><div><span class="eyebrow">Newest guides</span><h2 class="h-lg">Fresh this week</h2></div><a class="btn ghost" href="../guides/">Every guide</a></div>
     <div class="cards">
-<a class="card" href="../guides/how-to-pitch-to-angel-investors.html" data-cat="funding"><span class="cat">Guide · Fund it</span><div><h3>How to pitch to angel investors: a guide for UK founders</h3><p>What angel investors look for, what goes in a pitch deck, how to approach investors and the UK financial promotion rules to know before you pitch.</p></div><span class="foot"><span>30 Dec 2026</span><span>· 7 min read</span></span></a>
-<a class="card" href="../guides/do-i-need-to-register-for-vat.html" data-cat="set-up"><span class="cat">Guide · Set it up</span><div><h3>Do I need to register for VAT? A plain-English guide for UK small businesses</h3><p>The £90,000 rolling VAT threshold, the two 30-day rules, voluntary registration, the main VAT schemes and what changes once you&#x27;re registered.</p></div><span class="foot"><span>29 Dec 2026</span><span>· 8 min read</span></span></a>
-<a class="card" href="../guides/how-to-write-a-sales-message-that-gets-replies.html" data-cat="first-customers"><span class="cat">Guide · First customers</span><div><h3>How to write a sales message that gets replies</h3><p>The five parts of a sales email or DM people actually answer, an example you can adapt, when to follow up and how to track what works.</p></div><span class="foot"><span>28 Dec 2026</span><span>· 6 min read</span></span></a>
-<a class="card" href="../guides/how-to-price-a-new-product-or-service.html" data-cat="validate"><span class="cat">Guide · Test it</span><div><h3>How to price a new product or service when you&#x27;re just starting</h3><p>Work out your cost floor, find what customers will pay, test a price with real buyers and follow the UK rules on showing prices.</p></div><span class="foot"><span>27 Dec 2026</span><span>· 6 min read</span></span></a>
-<a class="card" href="../guides/how-to-find-a-business-idea.html" data-cat="idea"><span class="cat">Guide · Got an idea</span><div><h3>How to find a business idea that suits you</h3><p>Where good business ideas come from, how to shortlist and compare them honestly, and the UK basics to check before you get attached.</p></div><span class="foot"><span>26 Dec 2026</span><span>· 7 min read</span></span></a>
-<a class="card" href="../guides/freelancer-or-employee-ir35.html" data-cat="grow"><span class="cat">Guide · Grow it</span><div><h3>Freelancer or employee? Employment status and IR35 explained</h3><p>How UK employment status works for freelancers, workers and employees, when IR35 applies to your business, and how to check with HMRC&#x27;s CEST tool.</p></div><span class="foot"><span>25 Dec 2026</span><span>· 8 min read</span></span></a>
+<a class="card" href="../guides/how-to-pitch-to-angel-investors" data-cat="funding"><span class="cat">Guide · Fund it</span><div><h3>How to pitch to angel investors: a guide for UK founders</h3><p>What angel investors look for, what goes in a pitch deck, how to approach investors and the UK financial promotion rules to know before you pitch.</p></div><span class="foot"><span>30 Dec 2026</span><span>· 7 min read</span></span></a>
+<a class="card" href="../guides/do-i-need-to-register-for-vat" data-cat="set-up"><span class="cat">Guide · Set it up</span><div><h3>Do I need to register for VAT? A plain-English guide for UK small businesses</h3><p>The £90,000 rolling VAT threshold, the two 30-day rules, voluntary registration, the main VAT schemes and what changes once you&#x27;re registered.</p></div><span class="foot"><span>29 Dec 2026</span><span>· 8 min read</span></span></a>
+<a class="card" href="../guides/how-to-write-a-sales-message-that-gets-replies" data-cat="first-customers"><span class="cat">Guide · First customers</span><div><h3>How to write a sales message that gets replies</h3><p>The five parts of a sales email or DM people actually answer, an example you can adapt, when to follow up and how to track what works.</p></div><span class="foot"><span>28 Dec 2026</span><span>· 6 min read</span></span></a>
+<a class="card" href="../guides/how-to-price-a-new-product-or-service" data-cat="validate"><span class="cat">Guide · Test it</span><div><h3>How to price a new product or service when you&#x27;re just starting</h3><p>Work out your cost floor, find what customers will pay, test a price with real buyers and follow the UK rules on showing prices.</p></div><span class="foot"><span>27 Dec 2026</span><span>· 6 min read</span></span></a>
+<a class="card" href="../guides/how-to-find-a-business-idea" data-cat="idea"><span class="cat">Guide · Got an idea</span><div><h3>How to find a business idea that suits you</h3><p>Where good business ideas come from, how to shortlist and compare them honestly, and the UK basics to check before you get attached.</p></div><span class="foot"><span>26 Dec 2026</span><span>· 7 min read</span></span></a>
+<a class="card" href="../guides/freelancer-or-employee-ir35" data-cat="grow"><span class="cat">Guide · Grow it</span><div><h3>Freelancer or employee? Employment status and IR35 explained</h3><p>How UK employment status works for freelancers, workers and employees, when IR35 applies to your business, and how to check with HMRC&#x27;s CEST tool.</p></div><span class="foot"><span>25 Dec 2026</span><span>· 8 min read</span></span></a>
     </div>
   </div>
 </section>
@@ -184,10 +209,10 @@ gtag('config', 'G-BXKBD9HYJM');
   <div class="wrap">
     <div class="section-head"><div><span class="eyebrow">Free tools</span><h2 class="h-lg">Do the work, not just the reading</h2></div><a class="btn ghost" href="../toolkit/">All tools</a></div>
     <div class="tool-grid">
-<a class="tool-card" href="../toolkit/idea-scorecard.html"><span class="cat">Free tool</span><strong>Idea scorecard</strong><span>Score your business idea on ten questions in five minutes, and see where it&#x27;s weak.</span><span class="go">Open the tool →</span></a>
-<a class="tool-card" href="../toolkit/break-even.html"><span class="cat">Free tool</span><strong>Pricing and break-even calculator</strong><span>Work out what to charge and how many sales you need to cover your costs.</span><span class="go">Open the tool →</span></a>
-<a class="tool-card" href="../toolkit/one-page-plan.html"><span class="cat">Free tool</span><strong>One-page business plan</strong><span>Fill in a plan that fits on one page. Save it, print it or share it.</span><span class="go">Open the tool →</span></a>
-<a class="tool-card" href="../toolkit/launch-checklist.html"><span class="cat">Free tool</span><strong>UK launch checklist</strong><span>Every set-up job for a UK business in order: tick them off as you go.</span><span class="go">Open the tool →</span></a>
+<a class="tool-card" href="../toolkit/idea-scorecard"><span class="cat">Free tool</span><strong>Idea scorecard</strong><span>Score your business idea on ten questions in five minutes, and see where it&#x27;s weak.</span><span class="go">Open the tool →</span></a>
+<a class="tool-card" href="../toolkit/break-even"><span class="cat">Free tool</span><strong>Pricing and break-even calculator</strong><span>Work out what to charge and how many sales you need to cover your costs.</span><span class="go">Open the tool →</span></a>
+<a class="tool-card" href="../toolkit/one-page-plan"><span class="cat">Free tool</span><strong>One-page business plan</strong><span>Fill in a plan that fits on one page. Save it, print it or share it.</span><span class="go">Open the tool →</span></a>
+<a class="tool-card" href="../toolkit/launch-checklist"><span class="cat">Free tool</span><strong>UK launch checklist</strong><span>Every set-up job for a UK business in order: tick them off as you go.</span><span class="go">Open the tool →</span></a>
     </div>
   </div>
 </section>
@@ -196,7 +221,7 @@ gtag('config', 'G-BXKBD9HYJM');
     <div class="ask-band">
       <div><span class="eyebrow">Ask Tim</span><h2 class="h-lg">Stuck on something?</h2>
       <p>Send Tim your business question. The best ones get answered in a guide or on the podcast, without your name unless you want it.</p></div>
-      <div class="btn-row"><a class="btn flame" href="../ask.html">Ask a question</a></div>
+      <div class="btn-row"><a class="btn flame" href="../ask">Ask a question</a></div>
     </div>
   </div>
 </section>
@@ -206,7 +231,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <footer class="site-footer">
   <div class="wrap">
     <div>
-      <a class="brand" href="../index.html">
+      <a class="brand" href="../">
         <img src="../logo-mark.png" alt="" width="44" height="44">
         <span>Just Start<small>PODCAST</small></span>
       </a>
@@ -219,21 +244,21 @@ gtag('config', 'G-BXKBD9HYJM');
         <li><a href="../for/">Who it's for</a></li>
         <li><a href="../guides/">All founder guides</a></li>
         <li><a href="../toolkit/">Free tools</a></li>
-        <li><a href="../ask.html">Ask Tim</a></li>
-        <li><a href="../stories.html">Founder stories</a></li>
+        <li><a href="../ask">Ask Tim</a></li>
+        <li><a href="../stories">Founder stories</a></li>
       </ul>
     </div>
     <div>
       <h4>Explore</h4>
       <ul>
-        <li><a href="../episode-guide.html">Episodes</a></li>
-        <li><a href="../articles.html">Articles</a></li>
+        <li><a href="../episode-guide">Episodes</a></li>
+        <li><a href="../articles">Articles</a></li>
         <li><a href="../guests/">Guests</a></li>
         <li><a href="../newsletter/">The Fan Line newsletter</a></li>
-        <li><a href="../about.html">About Tim and Eleanor</a></li>
-        <li><a href="../partners.html">Our partners</a></li>
-        <li><a href="../partner.html">Partner with us</a></li>
-        <li><a href="../editorial-standards.html">Editorial standards</a></li>
+        <li><a href="../about">About Tim and Eleanor</a></li>
+        <li><a href="../partners">Our partners</a></li>
+        <li><a href="../partner">Partner with us</a></li>
+        <li><a href="../editorial-standards">Editorial standards</a></li>
       </ul>
     </div>
     <div>
@@ -254,8 +279,8 @@ gtag('config', 'G-BXKBD9HYJM');
       </ul>
     </div>
     <div class="legal">
-      <span>© Tim Chase and Eleanor Hall · Just Start Podcast · <a href="../privacy.html">Privacy</a></span>
-      <span>Proudly partnered by <a href="../partners.html">Alloy Collectors</a></span>
+      <span>© Tim Chase and Eleanor Hall · Just Start Podcast · <a href="../privacy">Privacy</a></span>
+      <span>Proudly partnered by <a href="../partners">Alloy Collectors</a></span>
     </div>
   </div>
 </footer>
@@ -269,7 +294,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <!-- /SITE:FOOTER -->
 <!-- SITE:CONSENT -->
 <div class="consent" id="consent" hidden>
-  <p>We use analytics cookies to see which articles and episodes people read, so we can make more of what you like. <a href="../privacy.html">Privacy</a></p>
+  <p>We use analytics cookies to see which articles and episodes people read, so we can make more of what you like. <a href="../privacy">Privacy</a></p>
   <div><button type="button" class="btn cream" data-c="yes">Accept</button><button type="button" class="btn ghost" data-c="no">Decline</button></div>
 </div>
 <script>

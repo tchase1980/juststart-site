@@ -147,6 +147,31 @@ gtag('js', new Date());
 gtag('config', 'G-BXKBD9HYJM');
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BXKBD9HYJM"></script>
+
+<script>
+/* Named results in Google Analytics (see TRACKING.md). Nothing typed into a form is ever sent. */
+(function () {
+  var send = function (name, data) { data.page = location.pathname; gtag('event', name, data); };
+  document.addEventListener('submit', function (e) {
+    var name = e.target.getAttribute && e.target.getAttribute('name');
+    var ev = { newsletter: 'newsletter_signup', ask: 'ask_tim_question', partner: 'partner_enquiry' }[name];
+    if (ev) send(ev, { form: name });
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href], [data-net], [data-copy], [data-native]');
+    if (!a) return;
+    if (a.closest('[data-share]')) {
+      send('share_article', { method: a.getAttribute('data-net') || (a.hasAttribute('data-copy') ? 'copy_link' : 'phone_share') });
+      return;
+    }
+    var h = a.href || '';
+    var listen = /open\.spotify\.com/.test(h) ? 'spotify' : /youtube\.com|youtu\.be/.test(h) ? 'youtube' : /audible\./.test(h) ? 'audible' : /podcasts\.apple\.com/.test(h) ? 'apple' : '';
+    var social = /tiktok\.com/.test(h) ? 'tiktok' : /instagram\.com/.test(h) ? 'instagram' : /linkedin\.com/.test(h) ? 'linkedin' : '';
+    if (listen) send('listen_click', { platform: listen });
+    else if (social) send('social_click', { platform: social });
+  });
+})();
+</script>
 <!-- /SITE:ANALYTICS -->
 </head>
 <body class="read">
@@ -154,7 +179,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="../index.html">
+    <a class="brand" href="../">
       <img src="../logo-mark.png" alt="Just Start Podcast logo" width="44" height="44">
       <span>Just Start<small>PODCAST</small></span>
     </a>
@@ -162,11 +187,11 @@ gtag('config', 'G-BXKBD9HYJM');
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <a href="../start/" aria-current="page">Start here</a>
       <a href="../toolkit/">Free tools</a>
-      <a href="../ask.html">Ask Tim</a>
-      <a href="../stories.html">Founder stories</a>
-      <a href="../episode-guide.html">Podcast</a>
-      <a href="../partner.html">Partner with us</a>
-      <a class="btn flame" href="../index.html#listen">Listen</a>
+      <a href="../ask">Ask Tim</a>
+      <a href="../stories">Founder stories</a>
+      <a href="../episode-guide">Podcast</a>
+      <a href="../partner">Partner with us</a>
+      <a class="btn flame" href="../#listen">Listen</a>
     </nav>
   </div>
 </header>
@@ -174,12 +199,12 @@ gtag('config', 'G-BXKBD9HYJM');
 
 <section class="story-hero">
   <div class="story-hero-inner">
-    <div class="crumbs"><a href="../index.html">Just Start</a><span>/</span><a href="../start/">Start here</a><span>/</span><a href="../start/idea.html">Stage 1: Got an idea</a></div>
+    <div class="crumbs"><a href="../">Just Start</a><span>/</span><a href="../start/">Start here</a><span>/</span><a href="../start/idea">Stage 1: Got an idea</a></div>
     <h1>How to find a business idea that suits you</h1>
     <p class="dek">The best idea isn&#x27;t the cleverest one. It&#x27;s the one you can actually start, keep going with and get paid for. Here&#x27;s how to find it, starting from what you already have.</p>
     <div class="byline">
       <img src="../logo.jpg" alt="" width="40" height="40">
-      <span>By <a href="../editorial-standards.html" style="color:inherit"><strong>the Just Start team</strong></a></span>
+      <span>By <a href="../editorial-standards" style="color:inherit"><strong>the Just Start team</strong></a></span>
       <time class="dot" datetime="2026-12-26">26 December 2026</time>
       <span class="dot">7 min read</span>
     </div>
@@ -230,14 +255,14 @@ gtag('config', 'G-BXKBD9HYJM');
     <h2>Look at what you already have</h2>
     <p>Your unfair advantage is often hiding in plain sight. Take a sheet of paper and write four lists.</p>
     <p><strong>What people ask you for help with.</strong> If friends keep asking you to fix their CV, plan their training or set up their website, that&#x27;s a skill people value.</p>
-    <p><strong>What you know from work.</strong> Years inside a trade show you problems outsiders never see. Check your contract before you build anything close to your employer&#x27;s business; our guide to <a href="start-a-business-while-working-full-time.html">starting a business while working full time</a> covers what to look for.</p>
+    <p><strong>What you know from work.</strong> Years inside a trade show you problems outsiders never see. Check your contract before you build anything close to your employer&#x27;s business; our guide to <a href="start-a-business-while-working-full-time">starting a business while working full time</a> covers what to look for.</p>
     <p><strong>Who you know.</strong> A network in a sport, a hobby, a community or an industry is a ready-made group of potential first customers.</p>
     <p><strong>What you&#x27;ve been through.</strong> Problems you&#x27;ve solved for yourself are often problems other people still have.</p>
-    <p>On Just Start, Daniel Gainsford described how The Way of the Viking grew out of his own work. Coaching men one to one, he kept hearing the same story from men in midlife who had lost their sense of purpose and belonging, and he started with just four or five of them. He also shared his dad&#x27;s advice: &ldquo;Always pick things that you enjoy doing.&rdquo; <a href="../episodes/daniel-gainsford.html">Read Dan&#x27;s story</a>.</p>
+    <p>On Just Start, Daniel Gainsford described how The Way of the Viking grew out of his own work. Coaching men one to one, he kept hearing the same story from men in midlife who had lost their sense of purpose and belonging, and he started with just four or five of them. He also shared his dad&#x27;s advice: &ldquo;Always pick things that you enjoy doing.&rdquo; <a href="../episodes/daniel-gainsford">Read Dan&#x27;s story</a>.</p>
 
     <h2>If you&#x27;re an athlete or a creator</h2>
     <p>Athletes and creators often have two things most new founders don&#x27;t: an audience and a reputation in a niche. The natural ideas sit close to what people already trust you for, such as coaching, training plans, content, events, or a product linked to your sport or subject.</p>
-    <p>Showing your work in public can also bring the opportunity to you. On Just Start, football agent Samu Mura explained that one of the first people to help him in football found him through his videos. &ldquo;I literally got into the industry because of YouTube,&rdquo; he said. <a href="../episodes/samu-mura-youtube-social-media-football-agent.html">Read Samu&#x27;s story</a>.</p>
+    <p>Showing your work in public can also bring the opportunity to you. On Just Start, football agent Samu Mura explained that one of the first people to help him in football found him through his videos. &ldquo;I literally got into the industry because of YouTube,&rdquo; he said. <a href="../episodes/samu-mura-youtube-social-media-football-agent">Read Samu&#x27;s story</a>.</p>
     <p>An audience is a head start, not proof of demand. Followers who like your posts are not yet customers, so test before you build.</p>
 
     <h2>Make a shortlist and compare it honestly</h2>
@@ -253,7 +278,7 @@ gtag('config', 'G-BXKBD9HYJM');
         <tr><td>Would you still enjoy it in a year?</td><td>You&#x27;d work on it on a wet Tuesday with no one watching.</td></tr>
       </tbody>
     </table>
-    <p>Our free <a href="../toolkit/idea-scorecard.html">idea scorecard</a> walks you through a fuller version. When one idea is clearly ahead, run it through <a href="is-my-business-idea-worth-it.html">seven honest questions to ask first</a>.</p>
+    <p>Our free <a href="../toolkit/idea-scorecard">idea scorecard</a> walks you through a fuller version. When one idea is clearly ahead, run it through <a href="is-my-business-idea-worth-it">seven honest questions to ask first</a>.</p>
 
     <h2>Check the basics before you get attached</h2>
     <p>Some ideas come with rules from day one.</p>
@@ -269,7 +294,7 @@ gtag('config', 'G-BXKBD9HYJM');
     <p>There isn&#x27;t one. Most founders change their idea as they learn what customers want. Pick your best-scoring idea, write one sentence on who it&#x27;s for and what problem it solves, and go and talk to those people this week.</p>
 
     <h2>What to do next</h2>
-    <p>Score your shortlist with the <a href="../toolkit/idea-scorecard.html">idea scorecard</a>, then sketch the winner in the <a href="../toolkit/one-page-plan.html">one-page business plan</a>. When you&#x27;re ready, move on to <a href="../start/validate.html">Stage 2: Test it</a> and read how to <a href="test-business-idea-before-spending-money.html">test a business idea before spending money</a>.</p>
+    <p>Score your shortlist with the <a href="../toolkit/idea-scorecard">idea scorecard</a>, then sketch the winner in the <a href="../toolkit/one-page-plan">one-page business plan</a>. When you&#x27;re ready, move on to <a href="../start/validate">Stage 2: Test it</a> and read how to <a href="test-business-idea-before-spending-money">test a business idea before spending money</a>.</p>
 
     <h2>Frequently asked questions</h2>
     <div class="faq">
@@ -324,26 +349,26 @@ gtag('config', 'G-BXKBD9HYJM');
     <h2>Got a question this guide didn't answer?</h2>
     <p>Send it to Tim. The best questions get answered in a new guide or on the Just Start Podcast, without your name unless you want it.</p>
     <div class="hero-actions">
-      <a class="btn flame" href="../ask.html">Ask Tim</a>
+      <a class="btn flame" href="../ask">Ask Tim</a>
       <a class="btn light" href="../start/">See all six stages</a>
     </div>
   </div>
 <!-- GUIDE:NEXT -->
   <div class="related">
     <h2>Free tools</h2>
-    <a href="../toolkit/idea-scorecard.html"><span>Free tool</span><strong>Idea scorecard: score your business idea on ten questions in five minutes, and see where it&#x27;s weak.</strong></a>
-    <a href="../toolkit/one-page-plan.html"><span>Free tool</span><strong>One-page business plan: fill in a plan that fits on one page. Save it, print it or share it.</strong></a>
+    <a href="../toolkit/idea-scorecard"><span>Free tool</span><strong>Idea scorecard: score your business idea on ten questions in five minutes, and see where it&#x27;s weak.</strong></a>
+    <a href="../toolkit/one-page-plan"><span>Free tool</span><strong>One-page business plan: fill in a plan that fits on one page. Save it, print it or share it.</strong></a>
     <h2>From the podcast</h2>
-    <a href="../episodes/daniel-gainsford.html"><span>Founder story · Daniel Gainsford</span><strong>Daniel Gainsford: why men need “prehab” for their minds</strong></a>
-    <a href="../episodes/samu-mura-youtube-social-media-football-agent.html"><span>Founder story · Samu Mura</span><strong>Samu Mura: “I literally got into the industry because of YouTube”</strong></a>
+    <a href="../episodes/daniel-gainsford"><span>Founder story · Daniel Gainsford</span><strong>Daniel Gainsford: why men need “prehab” for their minds</strong></a>
+    <a href="../episodes/samu-mura-youtube-social-media-football-agent"><span>Founder story · Samu Mura</span><strong>Samu Mura: “I literally got into the industry because of YouTube”</strong></a>
     <h2>More on got an idea</h2>
-    <a href="when-to-quit-your-job-to-start-a-business.html"><span>Guide · Got an idea</span><strong>When to quit your job and go full time on your business</strong></a>
-    <a href="start-a-business-while-working-full-time.html"><span>Guide · Got an idea</span><strong>How to start a business while working full time</strong></a>
-    <a href="is-my-business-idea-worth-it.html"><span>Guide · Got an idea</span><strong>Is my business idea any good? Seven honest questions to ask first</strong></a>
+    <a href="when-to-quit-your-job-to-start-a-business"><span>Guide · Got an idea</span><strong>When to quit your job and go full time on your business</strong></a>
+    <a href="start-a-business-while-working-full-time"><span>Guide · Got an idea</span><strong>How to start a business while working full time</strong></a>
+    <a href="is-my-business-idea-worth-it"><span>Guide · Got an idea</span><strong>Is my business idea any good? Seven honest questions to ask first</strong></a>
     <h2>Where next</h2>
-    <a href="../start/idea.html"><span>Stage 1 of 6</span><strong>Everything for “Got an idea”</strong></a>
-    <a href="../start/validate.html"><span>Next stage</span><strong>Stage 2: Test it</strong></a>
-    <a href="../ask.html"><span>Ask Tim</span><strong>Still stuck? Send Tim your question</strong></a>
+    <a href="../start/idea"><span>Stage 1 of 6</span><strong>Everything for “Got an idea”</strong></a>
+    <a href="../start/validate"><span>Next stage</span><strong>Stage 2: Test it</strong></a>
+    <a href="../ask"><span>Ask Tim</span><strong>Still stuck? Send Tim your question</strong></a>
   </div>
 <!-- /GUIDE:NEXT -->
 </section>
@@ -385,7 +410,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <footer class="site-footer">
   <div class="wrap">
     <div>
-      <a class="brand" href="../index.html">
+      <a class="brand" href="../">
         <img src="../logo-mark.png" alt="" width="44" height="44">
         <span>Just Start<small>PODCAST</small></span>
       </a>
@@ -398,21 +423,21 @@ gtag('config', 'G-BXKBD9HYJM');
         <li><a href="../for/">Who it's for</a></li>
         <li><a href="../guides/">All founder guides</a></li>
         <li><a href="../toolkit/">Free tools</a></li>
-        <li><a href="../ask.html">Ask Tim</a></li>
-        <li><a href="../stories.html">Founder stories</a></li>
+        <li><a href="../ask">Ask Tim</a></li>
+        <li><a href="../stories">Founder stories</a></li>
       </ul>
     </div>
     <div>
       <h4>Explore</h4>
       <ul>
-        <li><a href="../episode-guide.html">Episodes</a></li>
-        <li><a href="../articles.html">Articles</a></li>
+        <li><a href="../episode-guide">Episodes</a></li>
+        <li><a href="../articles">Articles</a></li>
         <li><a href="../guests/">Guests</a></li>
         <li><a href="../newsletter/">The Fan Line newsletter</a></li>
-        <li><a href="../about.html">About Tim and Eleanor</a></li>
-        <li><a href="../partners.html">Our partners</a></li>
-        <li><a href="../partner.html">Partner with us</a></li>
-        <li><a href="../editorial-standards.html">Editorial standards</a></li>
+        <li><a href="../about">About Tim and Eleanor</a></li>
+        <li><a href="../partners">Our partners</a></li>
+        <li><a href="../partner">Partner with us</a></li>
+        <li><a href="../editorial-standards">Editorial standards</a></li>
       </ul>
     </div>
     <div>
@@ -433,8 +458,8 @@ gtag('config', 'G-BXKBD9HYJM');
       </ul>
     </div>
     <div class="legal">
-      <span>© Tim Chase and Eleanor Hall · Just Start Podcast · <a href="../privacy.html">Privacy</a></span>
-      <span>Proudly partnered by <a href="../partners.html">Alloy Collectors</a></span>
+      <span>© Tim Chase and Eleanor Hall · Just Start Podcast · <a href="../privacy">Privacy</a></span>
+      <span>Proudly partnered by <a href="../partners">Alloy Collectors</a></span>
     </div>
   </div>
 </footer>
@@ -448,7 +473,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <!-- /SITE:FOOTER -->
 <!-- SITE:CONSENT -->
 <div class="consent" id="consent" hidden>
-  <p>We use analytics cookies to see which articles and episodes people read, so we can make more of what you like. <a href="../privacy.html">Privacy</a></p>
+  <p>We use analytics cookies to see which articles and episodes people read, so we can make more of what you like. <a href="../privacy">Privacy</a></p>
   <div><button type="button" class="btn cream" data-c="yes">Accept</button><button type="button" class="btn ghost" data-c="no">Decline</button></div>
 </div>
 <script>

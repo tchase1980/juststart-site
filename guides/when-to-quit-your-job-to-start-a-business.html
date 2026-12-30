@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>When to quit your job and go full time on your business (UK) | Just Start</title>
+<title>When to quit your job and go full time on your business (UK)</title>
 <meta name="description" content="How to know when to quit your job for your business: the signals, your runway, notice periods, restrictive covenants and how your tax changes in the UK.">
 <meta name="keywords" content="when to quit your job to start a business, go full time on your business, quit job start business UK, notice period, restrictive covenants, payments on account">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -149,6 +149,31 @@ gtag('js', new Date());
 gtag('config', 'G-BXKBD9HYJM');
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BXKBD9HYJM"></script>
+
+<script>
+/* Named results in Google Analytics (see TRACKING.md). Nothing typed into a form is ever sent. */
+(function () {
+  var send = function (name, data) { data.page = location.pathname; gtag('event', name, data); };
+  document.addEventListener('submit', function (e) {
+    var name = e.target.getAttribute && e.target.getAttribute('name');
+    var ev = { newsletter: 'newsletter_signup', ask: 'ask_tim_question', partner: 'partner_enquiry' }[name];
+    if (ev) send(ev, { form: name });
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href], [data-net], [data-copy], [data-native]');
+    if (!a) return;
+    if (a.closest('[data-share]')) {
+      send('share_article', { method: a.getAttribute('data-net') || (a.hasAttribute('data-copy') ? 'copy_link' : 'phone_share') });
+      return;
+    }
+    var h = a.href || '';
+    var listen = /open\.spotify\.com/.test(h) ? 'spotify' : /youtube\.com|youtu\.be/.test(h) ? 'youtube' : /audible\./.test(h) ? 'audible' : /podcasts\.apple\.com/.test(h) ? 'apple' : '';
+    var social = /tiktok\.com/.test(h) ? 'tiktok' : /instagram\.com/.test(h) ? 'instagram' : /linkedin\.com/.test(h) ? 'linkedin' : '';
+    if (listen) send('listen_click', { platform: listen });
+    else if (social) send('social_click', { platform: social });
+  });
+})();
+</script>
 <!-- /SITE:ANALYTICS -->
 </head>
 <body class="read">
@@ -156,7 +181,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="../index.html">
+    <a class="brand" href="../">
       <img src="../logo-mark.png" alt="Just Start Podcast logo" width="44" height="44">
       <span>Just Start<small>PODCAST</small></span>
     </a>
@@ -164,11 +189,11 @@ gtag('config', 'G-BXKBD9HYJM');
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <a href="../start/" aria-current="page">Start here</a>
       <a href="../toolkit/">Free tools</a>
-      <a href="../ask.html">Ask Tim</a>
-      <a href="../stories.html">Founder stories</a>
-      <a href="../episode-guide.html">Podcast</a>
-      <a href="../partner.html">Partner with us</a>
-      <a class="btn flame" href="../index.html#listen">Listen</a>
+      <a href="../ask">Ask Tim</a>
+      <a href="../stories">Founder stories</a>
+      <a href="../episode-guide">Podcast</a>
+      <a href="../partner">Partner with us</a>
+      <a class="btn flame" href="../#listen">Listen</a>
     </nav>
   </div>
 </header>
@@ -176,12 +201,12 @@ gtag('config', 'G-BXKBD9HYJM');
 
 <section class="story-hero">
   <div class="story-hero-inner">
-    <div class="crumbs"><a href="../index.html">Just Start</a><span>/</span><a href="../start/">Start here</a><span>/</span><a href="../start/idea.html">Stage 1: Got an idea</a></div>
+    <div class="crumbs"><a href="../">Just Start</a><span>/</span><a href="../start/">Start here</a><span>/</span><a href="../start/idea">Stage 1: Got an idea</a></div>
     <h1>When to quit your job and go full time on your business</h1>
     <p class="dek">There&#x27;s no perfect moment, but there are good signals. Here&#x27;s how to decide on evidence, work out your runway, and leave your job without tripping over your contract or your first tax bill.</p>
     <div class="byline">
       <img src="../logo.jpg" alt="" width="40" height="40">
-      <span>By <a href="../editorial-standards.html" style="color:inherit"><strong>the Just Start team</strong></a></span>
+      <span>By <a href="../editorial-standards" style="color:inherit"><strong>the Just Start team</strong></a></span>
       <time class="dot" datetime="2026-12-20">20 December 2026</time>
       <span class="dot">8 min read</span>
     </div>
@@ -217,7 +242,7 @@ gtag('config', 'G-BXKBD9HYJM');
 
     <p class="disclaimer">This guide is general information for people starting a business in the UK, checked against GOV.UK and Acas on 20 December 2026. It isn&#x27;t financial, tax, legal or employment advice. Rules change and everyone&#x27;s situation is different, so check GOV.UK or speak to an accountant or adviser about yours.</p>
 
-    <p>Customers are paying, the evenings are full and you&#x27;re wondering what the business could do with your whole week. Nobody can give you a date to quit. But you can decide on evidence rather than mood, and leave your job in a way that protects your money and your options. If you haven&#x27;t started yet, begin with our guide to <a href="start-a-business-while-working-full-time.html">starting a business while working full time</a>.</p>
+    <p>Customers are paying, the evenings are full and you&#x27;re wondering what the business could do with your whole week. Nobody can give you a date to quit. But you can decide on evidence rather than mood, and leave your job in a way that protects your money and your options. If you haven&#x27;t started yet, begin with our guide to <a href="start-a-business-while-working-full-time">starting a business while working full time</a>.</p>
 
     <h2>The signals that you might be ready</h2>
     <p>Every business is different, but founders who go full time with confidence can usually point to most of these:</p>
@@ -225,7 +250,7 @@ gtag('config', 'G-BXKBD9HYJM');
       <li><strong>Income that repeats.</strong> One big month is exciting. Several months in a row, from returning or steady new customers, is evidence.</li>
       <li><strong>Demand you&#x27;re turning away.</strong> If you&#x27;re saying no to work or letting enquiries go cold for lack of hours, time is now the bottleneck.</li>
       <li><strong>A pipeline.</strong> Can you see where the next three months of income will come from? Booked work, subscriptions and pre-orders count.</li>
-      <li><strong>Profit you understand.</strong> Know what you make after costs, not just what comes in. Our free <a href="../toolkit/break-even.html">pricing and break-even calculator</a> helps you work out how many sales you need to cover your costs.</li>
+      <li><strong>Profit you understand.</strong> Know what you make after costs, not just what comes in. Our free <a href="../toolkit/break-even">pricing and break-even calculator</a> helps you work out how many sales you need to cover your costs.</li>
       <li><strong>A cushion.</strong> Enough money set aside to cover the gap while income catches up.</li>
       <li><strong>The people you live with are on board.</strong> It changes household income and routine, so make it a shared decision.</li>
     </ul>
@@ -243,8 +268,8 @@ gtag('config', 'G-BXKBD9HYJM');
       <li>a number of months of runway in the bank; or</li>
       <li>a date, with a clear plan for what you&#x27;ll do if the other signals aren&#x27;t there by then.</li>
     </ul>
-    <p>Put it in your <a href="../toolkit/one-page-plan.html">one-page business plan</a> and review it monthly.</p>
-    <p>There are middle routes too, such as part-time hours or a sabbatical. On Just Start, LevelledUp founder Ryan Sparrowhawk described exactly that kind of plan. After a health scare made him want to commit to his business, he still worked another 12 months, then took a year&#x27;s sabbatical with a job to return to if it went wrong. “I didn&#x27;t just jump ship,” he said. <a href="../episodes/ryan-sparrowhawk-cancer-scare-start-business.html">Read Ryan&#x27;s story</a>.</p>
+    <p>Put it in your <a href="../toolkit/one-page-plan">one-page business plan</a> and review it monthly.</p>
+    <p>There are middle routes too, such as part-time hours or a sabbatical. On Just Start, LevelledUp founder Ryan Sparrowhawk described exactly that kind of plan. After a health scare made him want to commit to his business, he still worked another 12 months, then took a year&#x27;s sabbatical with a job to return to if it went wrong. “I didn&#x27;t just jump ship,” he said. <a href="../episodes/ryan-sparrowhawk-cancer-scare-start-business">Read Ryan&#x27;s story</a>.</p>
 
     <h2>Before you resign: check your contract</h2>
     <p>Read your contract and staff handbook before you hand anything in. Look for three things.</p>
@@ -260,11 +285,11 @@ gtag('config', 'G-BXKBD9HYJM');
     <p>While employed, most of your tax went through PAYE. Once the business is your main income you pay through Self Assessment, and the timing catches many new founders out.</p>
     <p><strong>National Insurance.</strong> For 2026/27, self-employed people pay Class 4 National Insurance of 6% on profits between £12,570 and £50,270, and 2% on profits above that. If your profits are £7,105 or more, Class 2 contributions are treated as paid to protect your National Insurance record. Below that, you can choose to pay voluntary Class 2 contributions, which are £3.65 a week for 2026/27.</p>
     <p><strong>Payments on account.</strong> These are advance payments towards next year&#x27;s tax bill, made in two instalments by 31 January and 31 July, each usually half of last year&#x27;s bill. You don&#x27;t have to make them if last year&#x27;s bill was less than £1,000, or if more than 80% of the tax you owed was paid outside Self Assessment, for example through your tax code. That second rule is why many side-hustlers never see them. Once you&#x27;re full time they&#x27;re more likely to apply, so one January can bring last year&#x27;s balance and the first payment towards the next. If you expect a lower bill, you can ask HMRC to reduce them, but you&#x27;ll be charged interest if you reduce them too far.</p>
-    <p>Keep a separate pot for tax and top it up every time you&#x27;re paid. Going full time is also a good moment to revisit your structure: our guide to <a href="sole-trader-or-limited-company-uk.html">sole trader or limited company</a> compares both options.</p>
+    <p>Keep a separate pot for tax and top it up every time you&#x27;re paid. Going full time is also a good moment to revisit your structure: our guide to <a href="sole-trader-or-limited-company-uk">sole trader or limited company</a> compares both options.</p>
 
 
     <h2>What to do next</h2>
-    <p>Run your numbers through the <a href="../toolkit/break-even.html">break-even calculator</a>, then write your leaving signal into the <a href="../toolkit/one-page-plan.html">one-page business plan</a>. If the evidence isn&#x27;t there yet, go back to <a href="../start/validate.html">Stage 2: Test it</a> and keep proving demand while the salary pays the bills. If you&#x27;ll need money to bridge the gap, our guide to <a href="how-to-fund-a-startup-uk.html">funding a startup in the UK</a> explains the main options.</p>
+    <p>Run your numbers through the <a href="../toolkit/break-even">break-even calculator</a>, then write your leaving signal into the <a href="../toolkit/one-page-plan">one-page business plan</a>. If the evidence isn&#x27;t there yet, go back to <a href="../start/validate">Stage 2: Test it</a> and keep proving demand while the salary pays the bills. If you&#x27;ll need money to bridge the gap, our guide to <a href="how-to-fund-a-startup-uk">funding a startup in the UK</a> explains the main options.</p>
 
     <h2>Frequently asked questions</h2>
     <div class="faq">
@@ -321,25 +346,25 @@ gtag('config', 'G-BXKBD9HYJM');
     <h2>Got a question this guide didn't answer?</h2>
     <p>Send it to Tim. The best questions get answered in a new guide or on the Just Start Podcast, without your name unless you want it.</p>
     <div class="hero-actions">
-      <a class="btn flame" href="../ask.html">Ask Tim</a>
+      <a class="btn flame" href="../ask">Ask Tim</a>
       <a class="btn light" href="../start/">See all six stages</a>
     </div>
   </div>
 <!-- GUIDE:NEXT -->
   <div class="related">
     <h2>Free tools</h2>
-    <a href="../toolkit/break-even.html"><span>Free tool</span><strong>Pricing and break-even calculator: work out what to charge and how many sales you need to cover your costs.</strong></a>
-    <a href="../toolkit/one-page-plan.html"><span>Free tool</span><strong>One-page business plan: fill in a plan that fits on one page. Save it, print it or share it.</strong></a>
+    <a href="../toolkit/break-even"><span>Free tool</span><strong>Pricing and break-even calculator: work out what to charge and how many sales you need to cover your costs.</strong></a>
+    <a href="../toolkit/one-page-plan"><span>Free tool</span><strong>One-page business plan: fill in a plan that fits on one page. Save it, print it or share it.</strong></a>
     <h2>From the podcast</h2>
-    <a href="../episodes/ryan-sparrowhawk-cancer-scare-start-business.html"><span>Founder story · Ryan Sparrowhawk</span><strong>Ryan Sparrowhawk: “If I don&#x27;t change anything now, I never will”</strong></a>
+    <a href="../episodes/ryan-sparrowhawk-cancer-scare-start-business"><span>Founder story · Ryan Sparrowhawk</span><strong>Ryan Sparrowhawk: “If I don&#x27;t change anything now, I never will”</strong></a>
     <h2>More on got an idea</h2>
-    <a href="how-to-find-a-business-idea.html"><span>Guide · Got an idea</span><strong>How to find a business idea that suits you</strong></a>
-    <a href="start-a-business-while-working-full-time.html"><span>Guide · Got an idea</span><strong>How to start a business while working full time</strong></a>
-    <a href="is-my-business-idea-worth-it.html"><span>Guide · Got an idea</span><strong>Is my business idea any good? Seven honest questions to ask first</strong></a>
+    <a href="how-to-find-a-business-idea"><span>Guide · Got an idea</span><strong>How to find a business idea that suits you</strong></a>
+    <a href="start-a-business-while-working-full-time"><span>Guide · Got an idea</span><strong>How to start a business while working full time</strong></a>
+    <a href="is-my-business-idea-worth-it"><span>Guide · Got an idea</span><strong>Is my business idea any good? Seven honest questions to ask first</strong></a>
     <h2>Where next</h2>
-    <a href="../start/idea.html"><span>Stage 1 of 6</span><strong>Everything for “Got an idea”</strong></a>
-    <a href="../start/validate.html"><span>Next stage</span><strong>Stage 2: Test it</strong></a>
-    <a href="../ask.html"><span>Ask Tim</span><strong>Still stuck? Send Tim your question</strong></a>
+    <a href="../start/idea"><span>Stage 1 of 6</span><strong>Everything for “Got an idea”</strong></a>
+    <a href="../start/validate"><span>Next stage</span><strong>Stage 2: Test it</strong></a>
+    <a href="../ask"><span>Ask Tim</span><strong>Still stuck? Send Tim your question</strong></a>
   </div>
 <!-- /GUIDE:NEXT -->
 </section>
@@ -381,7 +406,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <footer class="site-footer">
   <div class="wrap">
     <div>
-      <a class="brand" href="../index.html">
+      <a class="brand" href="../">
         <img src="../logo-mark.png" alt="" width="44" height="44">
         <span>Just Start<small>PODCAST</small></span>
       </a>
@@ -394,21 +419,21 @@ gtag('config', 'G-BXKBD9HYJM');
         <li><a href="../for/">Who it's for</a></li>
         <li><a href="../guides/">All founder guides</a></li>
         <li><a href="../toolkit/">Free tools</a></li>
-        <li><a href="../ask.html">Ask Tim</a></li>
-        <li><a href="../stories.html">Founder stories</a></li>
+        <li><a href="../ask">Ask Tim</a></li>
+        <li><a href="../stories">Founder stories</a></li>
       </ul>
     </div>
     <div>
       <h4>Explore</h4>
       <ul>
-        <li><a href="../episode-guide.html">Episodes</a></li>
-        <li><a href="../articles.html">Articles</a></li>
+        <li><a href="../episode-guide">Episodes</a></li>
+        <li><a href="../articles">Articles</a></li>
         <li><a href="../guests/">Guests</a></li>
         <li><a href="../newsletter/">The Fan Line newsletter</a></li>
-        <li><a href="../about.html">About Tim and Eleanor</a></li>
-        <li><a href="../partners.html">Our partners</a></li>
-        <li><a href="../partner.html">Partner with us</a></li>
-        <li><a href="../editorial-standards.html">Editorial standards</a></li>
+        <li><a href="../about">About Tim and Eleanor</a></li>
+        <li><a href="../partners">Our partners</a></li>
+        <li><a href="../partner">Partner with us</a></li>
+        <li><a href="../editorial-standards">Editorial standards</a></li>
       </ul>
     </div>
     <div>
@@ -429,8 +454,8 @@ gtag('config', 'G-BXKBD9HYJM');
       </ul>
     </div>
     <div class="legal">
-      <span>© Tim Chase and Eleanor Hall · Just Start Podcast · <a href="../privacy.html">Privacy</a></span>
-      <span>Proudly partnered by <a href="../partners.html">Alloy Collectors</a></span>
+      <span>© Tim Chase and Eleanor Hall · Just Start Podcast · <a href="../privacy">Privacy</a></span>
+      <span>Proudly partnered by <a href="../partners">Alloy Collectors</a></span>
     </div>
   </div>
 </footer>
@@ -444,7 +469,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <!-- /SITE:FOOTER -->
 <!-- SITE:CONSENT -->
 <div class="consent" id="consent" hidden>
-  <p>We use analytics cookies to see which articles and episodes people read, so we can make more of what you like. <a href="../privacy.html">Privacy</a></p>
+  <p>We use analytics cookies to see which articles and episodes people read, so we can make more of what you like. <a href="../privacy">Privacy</a></p>
   <div><button type="button" class="btn cream" data-c="yes">Accept</button><button type="button" class="btn ghost" data-c="no">Decline</button></div>
 </div>
 <script>

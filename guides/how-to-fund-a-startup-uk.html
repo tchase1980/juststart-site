@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How to fund a startup in the UK: loans, grants, SEIS and investors (2026) | Just Start</title>
+<title>How to fund a startup in the UK: loans, grants and investors</title>
 <meta name="description" content="UK startup funding options for 2026/27 explained: bootstrapping, Start Up Loans (£500 to £25,000 at 7.5%), grants, friends and family, angel investors and SEIS tax relief.">
 <meta name="keywords" content="startup funding UK, Start Up Loans, SEIS, angel investors UK, how to fund a small business, bootstrapping">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -145,6 +145,31 @@ gtag('js', new Date());
 gtag('config', 'G-BXKBD9HYJM');
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BXKBD9HYJM"></script>
+
+<script>
+/* Named results in Google Analytics (see TRACKING.md). Nothing typed into a form is ever sent. */
+(function () {
+  var send = function (name, data) { data.page = location.pathname; gtag('event', name, data); };
+  document.addEventListener('submit', function (e) {
+    var name = e.target.getAttribute && e.target.getAttribute('name');
+    var ev = { newsletter: 'newsletter_signup', ask: 'ask_tim_question', partner: 'partner_enquiry' }[name];
+    if (ev) send(ev, { form: name });
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href], [data-net], [data-copy], [data-native]');
+    if (!a) return;
+    if (a.closest('[data-share]')) {
+      send('share_article', { method: a.getAttribute('data-net') || (a.hasAttribute('data-copy') ? 'copy_link' : 'phone_share') });
+      return;
+    }
+    var h = a.href || '';
+    var listen = /open\.spotify\.com/.test(h) ? 'spotify' : /youtube\.com|youtu\.be/.test(h) ? 'youtube' : /audible\./.test(h) ? 'audible' : /podcasts\.apple\.com/.test(h) ? 'apple' : '';
+    var social = /tiktok\.com/.test(h) ? 'tiktok' : /instagram\.com/.test(h) ? 'instagram' : /linkedin\.com/.test(h) ? 'linkedin' : '';
+    if (listen) send('listen_click', { platform: listen });
+    else if (social) send('social_click', { platform: social });
+  });
+})();
+</script>
 <!-- /SITE:ANALYTICS -->
 </head>
 <body class="read">
@@ -152,7 +177,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="../index.html">
+    <a class="brand" href="../">
       <img src="../logo-mark.png" alt="Just Start Podcast logo" width="44" height="44">
       <span>Just Start<small>PODCAST</small></span>
     </a>
@@ -160,11 +185,11 @@ gtag('config', 'G-BXKBD9HYJM');
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <a href="../start/" aria-current="page">Start here</a>
       <a href="../toolkit/">Free tools</a>
-      <a href="../ask.html">Ask Tim</a>
-      <a href="../stories.html">Founder stories</a>
-      <a href="../episode-guide.html">Podcast</a>
-      <a href="../partner.html">Partner with us</a>
-      <a class="btn flame" href="../index.html#listen">Listen</a>
+      <a href="../ask">Ask Tim</a>
+      <a href="../stories">Founder stories</a>
+      <a href="../episode-guide">Podcast</a>
+      <a href="../partner">Partner with us</a>
+      <a class="btn flame" href="../#listen">Listen</a>
     </nav>
   </div>
 </header>
@@ -172,12 +197,12 @@ gtag('config', 'G-BXKBD9HYJM');
 
 <section class="story-hero">
   <div class="story-hero-inner">
-    <div class="crumbs"><a href="../index.html">Just Start</a><span>/</span><a href="../start/">Start here</a><span>/</span><a href="../start/funding.html">Stage 5: Fund it</a></div>
+    <div class="crumbs"><a href="../">Just Start</a><span>/</span><a href="../start/">Start here</a><span>/</span><a href="../start/funding">Stage 5: Fund it</a></div>
     <h1>How to fund a startup in the UK: every option explained</h1>
     <p class="dek">Most UK businesses start on savings and sales, not investment. Here&#x27;s how each funding route works, what it really costs you, and how to choose the right one for where you are.</p>
     <div class="byline">
       <img src="../logo.jpg" alt="" width="40" height="40">
-      <span>By <a href="../editorial-standards.html" style="color:inherit"><strong>the Just Start team</strong></a></span>
+      <span>By <a href="../editorial-standards" style="color:inherit"><strong>the Just Start team</strong></a></span>
       <time class="dot" datetime="2026-12-13">13 December 2026</time>
       <span class="dot">9 min read</span>
     </div>
@@ -218,7 +243,7 @@ gtag('config', 'G-BXKBD9HYJM');
 
     <h2>1. Bootstrapping: your savings and your sales</h2>
     <p>Funding the business yourself, from savings, a part-time job or early revenue, is how most businesses start. You keep full control and every pound of profit. The trade-off is speed: you can only grow as fast as your income allows.</p>
-    <p>Time is a form of funding too. Ryan Sparrowhawk didn't quit his bank job to start LevelledUp. He worked another 12 months, then took a year's sabbatical, giving himself a runway with a job to return to. <a href="../episodes/ryan-sparrowhawk-cancer-scare-start-business.html">Read Ryan's story</a>. Working out how many months you can cover is the first funding decision every founder makes.</p>
+    <p>Time is a form of funding too. Ryan Sparrowhawk didn't quit his bank job to start LevelledUp. He worked another 12 months, then took a year's sabbatical, giving himself a runway with a job to return to. <a href="../episodes/ryan-sparrowhawk-cancer-scare-start-business">Read Ryan's story</a>. Working out how many months you can cover is the first funding decision every founder makes.</p>
 
     <h2>2. Start Up Loans</h2>
     <p>Start Up Loans are government-backed loans from the British Business Bank for new and early-stage businesses. You can borrow from £500 to £25,000, repaid over one to five years. The fixed interest rate changed from 6% to 7.5% on 6 April 2026. There's no application fee and no early repayment fee, and successful applicants get up to 12 months of free mentoring. If there are several owners, each can apply, up to £100,000 per business.</p>
@@ -242,12 +267,12 @@ gtag('config', 'G-BXKBD9HYJM');
 
     <h2>How to choose</h2>
     <ul>
-      <li><strong>Know the number.</strong> Work out exactly what the money is for and how many months it buys. Our <a href="../toolkit/break-even.html">break-even calculator</a> helps you see when sales will cover costs.</li>
+      <li><strong>Know the number.</strong> Work out exactly what the money is for and how many months it buys. Our <a href="../toolkit/break-even">break-even calculator</a> helps you see when sales will cover costs.</li>
       <li><strong>Borrow for things that pay back.</strong> Stock you'll sell, equipment that earns. Not to cover losses with no end in sight.</li>
       <li><strong>Sell shares for speed.</strong> Equity makes sense when money will help you grow much faster than sales alone, and you're happy to share the upside and the decisions.</li>
-      <li><strong>Start small.</strong> Daniel Gainsford launched The Way of the Viking with four or five men and grew it to around 30 without a big launch budget. <a href="../episodes/daniel-gainsford.html">Read Daniel's story</a>.</li>
+      <li><strong>Start small.</strong> Daniel Gainsford launched The Way of the Viking with four or five men and grew it to around 30 without a big launch budget. <a href="../episodes/daniel-gainsford">Read Daniel's story</a>.</li>
     </ul>
-    <p>Whatever route you take, a clear <a href="../toolkit/one-page-plan.html">one-page plan</a> is the first thing a lender or investor will want to see.</p>
+    <p>Whatever route you take, a clear <a href="../toolkit/one-page-plan">one-page plan</a> is the first thing a lender or investor will want to see.</p>
 
     <h2>Frequently asked questions</h2>
     <div class="faq">
@@ -300,26 +325,26 @@ gtag('config', 'G-BXKBD9HYJM');
     <h2>Got a question this guide didn't answer?</h2>
     <p>Send it to Tim. The best questions get answered in a new guide or on the Just Start Podcast, without your name unless you want it.</p>
     <div class="hero-actions">
-      <a class="btn flame" href="../ask.html">Ask Tim</a>
+      <a class="btn flame" href="../ask">Ask Tim</a>
       <a class="btn light" href="../start/">See all six stages</a>
     </div>
   </div>
 <!-- GUIDE:NEXT -->
   <div class="related">
     <h2>Free tools</h2>
-    <a href="../toolkit/break-even.html"><span>Free tool</span><strong>Pricing and break-even calculator: work out what to charge and how many sales you need to cover your costs.</strong></a>
-    <a href="../toolkit/one-page-plan.html"><span>Free tool</span><strong>One-page business plan: fill in a plan that fits on one page. Save it, print it or share it.</strong></a>
+    <a href="../toolkit/break-even"><span>Free tool</span><strong>Pricing and break-even calculator: work out what to charge and how many sales you need to cover your costs.</strong></a>
+    <a href="../toolkit/one-page-plan"><span>Free tool</span><strong>One-page business plan: fill in a plan that fits on one page. Save it, print it or share it.</strong></a>
     <h2>From the podcast</h2>
-    <a href="../episodes/ryan-sparrowhawk-cancer-scare-start-business.html"><span>Founder story · Ryan Sparrowhawk</span><strong>Ryan Sparrowhawk: “If I don&#x27;t change anything now, I never will”</strong></a>
-    <a href="../episodes/daniel-gainsford.html"><span>Founder story · Daniel Gainsford</span><strong>Daniel Gainsford: why men need “prehab” for their minds</strong></a>
+    <a href="../episodes/ryan-sparrowhawk-cancer-scare-start-business"><span>Founder story · Ryan Sparrowhawk</span><strong>Ryan Sparrowhawk: “If I don&#x27;t change anything now, I never will”</strong></a>
+    <a href="../episodes/daniel-gainsford"><span>Founder story · Daniel Gainsford</span><strong>Daniel Gainsford: why men need “prehab” for their minds</strong></a>
     <h2>More on fund it</h2>
-    <a href="how-to-pitch-to-angel-investors.html"><span>Guide · Fund it</span><strong>How to pitch to angel investors: a guide for UK founders</strong></a>
-    <a href="seis-advance-assurance-explained.html"><span>Guide · Fund it</span><strong>SEIS advance assurance explained: what it is and how to apply</strong></a>
-    <a href="how-to-apply-for-a-start-up-loan.html"><span>Guide · Fund it</span><strong>How to apply for a Start Up Loan in the UK, step by step</strong></a>
+    <a href="how-to-pitch-to-angel-investors"><span>Guide · Fund it</span><strong>How to pitch to angel investors: a guide for UK founders</strong></a>
+    <a href="seis-advance-assurance-explained"><span>Guide · Fund it</span><strong>SEIS advance assurance explained: what it is and how to apply</strong></a>
+    <a href="how-to-apply-for-a-start-up-loan"><span>Guide · Fund it</span><strong>How to apply for a Start Up Loan in the UK, step by step</strong></a>
     <h2>Where next</h2>
-    <a href="../start/funding.html"><span>Stage 5 of 6</span><strong>Everything for “Fund it”</strong></a>
-    <a href="../start/grow.html"><span>Next stage</span><strong>Stage 6: Grow it</strong></a>
-    <a href="../ask.html"><span>Ask Tim</span><strong>Still stuck? Send Tim your question</strong></a>
+    <a href="../start/funding"><span>Stage 5 of 6</span><strong>Everything for “Fund it”</strong></a>
+    <a href="../start/grow"><span>Next stage</span><strong>Stage 6: Grow it</strong></a>
+    <a href="../ask"><span>Ask Tim</span><strong>Still stuck? Send Tim your question</strong></a>
   </div>
 <!-- /GUIDE:NEXT -->
 </section>
@@ -361,7 +386,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <footer class="site-footer">
   <div class="wrap">
     <div>
-      <a class="brand" href="../index.html">
+      <a class="brand" href="../">
         <img src="../logo-mark.png" alt="" width="44" height="44">
         <span>Just Start<small>PODCAST</small></span>
       </a>
@@ -374,21 +399,21 @@ gtag('config', 'G-BXKBD9HYJM');
         <li><a href="../for/">Who it's for</a></li>
         <li><a href="../guides/">All founder guides</a></li>
         <li><a href="../toolkit/">Free tools</a></li>
-        <li><a href="../ask.html">Ask Tim</a></li>
-        <li><a href="../stories.html">Founder stories</a></li>
+        <li><a href="../ask">Ask Tim</a></li>
+        <li><a href="../stories">Founder stories</a></li>
       </ul>
     </div>
     <div>
       <h4>Explore</h4>
       <ul>
-        <li><a href="../episode-guide.html">Episodes</a></li>
-        <li><a href="../articles.html">Articles</a></li>
+        <li><a href="../episode-guide">Episodes</a></li>
+        <li><a href="../articles">Articles</a></li>
         <li><a href="../guests/">Guests</a></li>
         <li><a href="../newsletter/">The Fan Line newsletter</a></li>
-        <li><a href="../about.html">About Tim and Eleanor</a></li>
-        <li><a href="../partners.html">Our partners</a></li>
-        <li><a href="../partner.html">Partner with us</a></li>
-        <li><a href="../editorial-standards.html">Editorial standards</a></li>
+        <li><a href="../about">About Tim and Eleanor</a></li>
+        <li><a href="../partners">Our partners</a></li>
+        <li><a href="../partner">Partner with us</a></li>
+        <li><a href="../editorial-standards">Editorial standards</a></li>
       </ul>
     </div>
     <div>
@@ -409,8 +434,8 @@ gtag('config', 'G-BXKBD9HYJM');
       </ul>
     </div>
     <div class="legal">
-      <span>© Tim Chase and Eleanor Hall · Just Start Podcast · <a href="../privacy.html">Privacy</a></span>
-      <span>Proudly partnered by <a href="../partners.html">Alloy Collectors</a></span>
+      <span>© Tim Chase and Eleanor Hall · Just Start Podcast · <a href="../privacy">Privacy</a></span>
+      <span>Proudly partnered by <a href="../partners">Alloy Collectors</a></span>
     </div>
   </div>
 </footer>
@@ -424,7 +449,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <!-- /SITE:FOOTER -->
 <!-- SITE:CONSENT -->
 <div class="consent" id="consent" hidden>
-  <p>We use analytics cookies to see which articles and episodes people read, so we can make more of what you like. <a href="../privacy.html">Privacy</a></p>
+  <p>We use analytics cookies to see which articles and episodes people read, so we can make more of what you like. <a href="../privacy">Privacy</a></p>
   <div><button type="button" class="btn cream" data-c="yes">Accept</button><button type="button" class="btn ghost" data-c="no">Decline</button></div>
 </div>
 <script>

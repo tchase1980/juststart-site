@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How to write a sales message that gets replies (with example) | Just Start</title>
+<title>How to write a sales message that gets replies (with example)</title>
 <meta name="description" content="How to write a sales email or DM that people answer: the five parts of a good message, an example you can adapt, follow-ups and how to track what works.">
 <meta name="keywords" content="how to write a sales message, sales email that gets replies, cold message example, sales DM, outreach message small business, first customers">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -143,6 +143,31 @@ gtag('js', new Date());
 gtag('config', 'G-BXKBD9HYJM');
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BXKBD9HYJM"></script>
+
+<script>
+/* Named results in Google Analytics (see TRACKING.md). Nothing typed into a form is ever sent. */
+(function () {
+  var send = function (name, data) { data.page = location.pathname; gtag('event', name, data); };
+  document.addEventListener('submit', function (e) {
+    var name = e.target.getAttribute && e.target.getAttribute('name');
+    var ev = { newsletter: 'newsletter_signup', ask: 'ask_tim_question', partner: 'partner_enquiry' }[name];
+    if (ev) send(ev, { form: name });
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href], [data-net], [data-copy], [data-native]');
+    if (!a) return;
+    if (a.closest('[data-share]')) {
+      send('share_article', { method: a.getAttribute('data-net') || (a.hasAttribute('data-copy') ? 'copy_link' : 'phone_share') });
+      return;
+    }
+    var h = a.href || '';
+    var listen = /open\.spotify\.com/.test(h) ? 'spotify' : /youtube\.com|youtu\.be/.test(h) ? 'youtube' : /audible\./.test(h) ? 'audible' : /podcasts\.apple\.com/.test(h) ? 'apple' : '';
+    var social = /tiktok\.com/.test(h) ? 'tiktok' : /instagram\.com/.test(h) ? 'instagram' : /linkedin\.com/.test(h) ? 'linkedin' : '';
+    if (listen) send('listen_click', { platform: listen });
+    else if (social) send('social_click', { platform: social });
+  });
+})();
+</script>
 <!-- /SITE:ANALYTICS -->
 </head>
 <body class="read">
@@ -150,7 +175,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="../index.html">
+    <a class="brand" href="../">
       <img src="../logo-mark.png" alt="Just Start Podcast logo" width="44" height="44">
       <span>Just Start<small>PODCAST</small></span>
     </a>
@@ -158,11 +183,11 @@ gtag('config', 'G-BXKBD9HYJM');
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <a href="../start/" aria-current="page">Start here</a>
       <a href="../toolkit/">Free tools</a>
-      <a href="../ask.html">Ask Tim</a>
-      <a href="../stories.html">Founder stories</a>
-      <a href="../episode-guide.html">Podcast</a>
-      <a href="../partner.html">Partner with us</a>
-      <a class="btn flame" href="../index.html#listen">Listen</a>
+      <a href="../ask">Ask Tim</a>
+      <a href="../stories">Founder stories</a>
+      <a href="../episode-guide">Podcast</a>
+      <a href="../partner">Partner with us</a>
+      <a class="btn flame" href="../#listen">Listen</a>
     </nav>
   </div>
 </header>
@@ -170,12 +195,12 @@ gtag('config', 'G-BXKBD9HYJM');
 
 <section class="story-hero">
   <div class="story-hero-inner">
-    <div class="crumbs"><a href="../index.html">Just Start</a><span>/</span><a href="../start/">Start here</a><span>/</span><a href="../start/first-customers.html">Stage 4: First customers</a></div>
+    <div class="crumbs"><a href="../">Just Start</a><span>/</span><a href="../start/">Start here</a><span>/</span><a href="../start/first-customers">Stage 4: First customers</a></div>
     <h1>How to write a sales message that gets replies</h1>
     <p class="dek">Most sales messages get ignored because they&#x27;re about the sender. Here&#x27;s how to write one that&#x27;s about the reader, with an example you can adapt today.</p>
     <div class="byline">
       <img src="../logo.jpg" alt="" width="40" height="40">
-      <span>By <a href="../editorial-standards.html" style="color:inherit"><strong>the Just Start team</strong></a></span>
+      <span>By <a href="../editorial-standards" style="color:inherit"><strong>the Just Start team</strong></a></span>
       <time class="dot" datetime="2026-12-28">28 December 2026</time>
       <span class="dot">6 min read</span>
     </div>
@@ -210,7 +235,7 @@ gtag('config', 'G-BXKBD9HYJM');
       </ul>
     </aside>
 
-    <p class="disclaimer">This guide is general information about writing sales messages. If you send marketing by email, text or direct message, UK rules affect who you can contact and how. Our <a href="how-to-use-linkedin-to-win-customers.html">LinkedIn guide</a> sets out what the ICO's guidance says, so read that before you start messaging people you don't know.</p>
+    <p class="disclaimer">This guide is general information about writing sales messages. If you send marketing by email, text or direct message, UK rules affect who you can contact and how. Our <a href="how-to-use-linkedin-to-win-customers">LinkedIn guide</a> sets out what the ICO's guidance says, so read that before you start messaging people you don't know.</p>
 
     <p>You've worked out who might buy from you. Now you have to message them, and the first few attempts usually meet silence. Usually that's because the message was written for the sender, not the reader. The good news: a reply-worthy message is a skill you can learn in an afternoon, and it doesn't need a marketing budget.</p>
 
@@ -226,7 +251,7 @@ gtag('config', 'G-BXKBD9HYJM');
 
     <h2>Start with their reason to reply</h2>
     <p>Before you write a word, answer the question every reader asks silently: why would I bother? If you can't answer it in one sentence, no amount of clever wording will help.</p>
-    <p>Tim, who founded Striver, learned this the hard way. On Just Start, he described pitching the app to what he calls the world's biggest sports team. The price was 10 grand a video, and the reply was simple: why pay that, when they could put videos on YouTube for free and earn from them? Tim had no answer. He calls it his "favourite and most important failure", and it made him rethink Striver's sales strategy. <a href="../episodes/ryan-sparrowhawk-favourite-failure-sacked.html">Read the full conversation</a>.</p>
+    <p>Tim, who founded Striver, learned this the hard way. On Just Start, he described pitching the app to what he calls the world's biggest sports team. The price was 10 grand a video, and the reply was simple: why pay that, when they could put videos on YouTube for free and earn from them? Tim had no answer. He calls it his "favourite and most important failure", and it made him rethink Striver's sales strategy. <a href="../episodes/ryan-sparrowhawk-favourite-failure-sacked">Read the full conversation</a>.</p>
     <p>The lesson for any sales message: answer "why would we do that?" before the reader has to ask it.</p>
 
     <h2>The five parts of a message that gets replies</h2>
@@ -253,18 +278,18 @@ gtag('config', 'G-BXKBD9HYJM');
 
     <h2>Warm beats cold</h2>
     <p>The easiest sales message to write is a reply to someone who already knows who you are. That's why sharing your work in public matters so much for small businesses.</p>
-    <p>On Just Start, football agent Samu Mura described how, once he went back to sharing his journey online, sporting directors, players and families started contacting him, and he signed a player whose family had found him through YouTube. <a href="../episodes/samu-mura-youtube-social-media-football-agent.html">Read Samu's story</a>.</p>
-    <p>You don't need a big following for this. Posting regularly about the problem you solve means that when you do message someone, there's a chance they've seen your name. Our guides to <a href="how-to-use-linkedin-to-win-customers.html">LinkedIn</a> and <a href="short-form-video-for-small-businesses.html">short-form video</a> show how to start.</p>
+    <p>On Just Start, football agent Samu Mura described how, once he went back to sharing his journey online, sporting directors, players and families started contacting him, and he signed a player whose family had found him through YouTube. <a href="../episodes/samu-mura-youtube-social-media-football-agent">Read Samu's story</a>.</p>
+    <p>You don't need a big following for this. Posting regularly about the problem you solve means that when you do message someone, there's a chance they've seen your name. Our guides to <a href="how-to-use-linkedin-to-win-customers">LinkedIn</a> and <a href="short-form-video-for-small-businesses">short-form video</a> show how to start.</p>
 
     <h2>Follow up once, then let it go</h2>
     <p>Plenty of people mean to reply and forget. One polite follow-up, around a week later, is reasonable: a line or two that adds something new, such as a short video or an answer to a likely question. Don't guilt-trip ("Just bumping this to the top of your inbox!") and don't keep chasing. If someone asks you to stop, stop straight away and make a note so you never contact them again.</p>
 
     <h2>Track it and rewrite what isn't working</h2>
     <p>Treat your messages as an experiment. A simple spreadsheet is enough: who you messaged, the date, which version you sent, whether they replied and what happened next. After 20 or 30 messages you'll start to see which opening lines and asks get responses.</p>
-    <p>It also tells you how much outreach you need. A hypothetical example: if you need 10 new customers a month and roughly one conversation in five turns into a sale, you need about 50 conversations a month, and more messages than that, because not everyone replies. Our <a href="../toolkit/break-even.html">break-even calculator</a> helps you work out how many sales you actually need.</p>
+    <p>It also tells you how much outreach you need. A hypothetical example: if you need 10 new customers a month and roughly one conversation in five turns into a sale, you need about 50 conversations a month, and more messages than that, because not everyone replies. Our <a href="../toolkit/break-even">break-even calculator</a> helps you work out how many sales you actually need.</p>
 
     <h2>What to do next</h2>
-    <p>Get clear on exactly who you're writing to and what you're offering with our free <a href="../toolkit/one-page-plan.html">one-page plan</a>. Then write three versions of your message, send each to ten people, and keep the one that gets the most replies. For more ways to find the people worth messaging, read <a href="get-your-first-10-customers.html">how to get your first 10 customers</a>, or see everything for <a href="../start/first-customers.html">Stage 4: First customers</a>.</p>
+    <p>Get clear on exactly who you're writing to and what you're offering with our free <a href="../toolkit/one-page-plan">one-page plan</a>. Then write three versions of your message, send each to ten people, and keep the one that gets the most replies. For more ways to find the people worth messaging, read <a href="get-your-first-10-customers">how to get your first 10 customers</a>, or see everything for <a href="../start/first-customers">Stage 4: First customers</a>.</p>
 
     <h2>Frequently asked questions</h2>
     <div class="faq">
@@ -288,8 +313,8 @@ gtag('config', 'G-BXKBD9HYJM');
 
     <h2>Sources</h2>
     <ul>
-      <li><a href="../episodes/ryan-sparrowhawk-favourite-failure-sacked.html">Ryan Sparrowhawk: "The world doesn't owe you a favour" (Just Start)</a></li>
-      <li><a href="../episodes/samu-mura-youtube-social-media-football-agent.html">Samu Mura: "I literally got into the industry because of YouTube" (Just Start)</a></li>
+      <li><a href="../episodes/ryan-sparrowhawk-favourite-failure-sacked">Ryan Sparrowhawk: "The world doesn't owe you a favour" (Just Start)</a></li>
+      <li><a href="../episodes/samu-mura-youtube-social-media-football-agent">Samu Mura: "I literally got into the industry because of YouTube" (Just Start)</a></li>
     </ul>
   </article>
 </main>
@@ -315,26 +340,26 @@ gtag('config', 'G-BXKBD9HYJM');
     <h2>Got a question this guide didn't answer?</h2>
     <p>Send it to Tim. The best questions get answered in a new guide or on the Just Start Podcast, without your name unless you want it.</p>
     <div class="hero-actions">
-      <a class="btn flame" href="../ask.html">Ask Tim</a>
+      <a class="btn flame" href="../ask">Ask Tim</a>
       <a class="btn light" href="../start/">See all six stages</a>
     </div>
   </div>
 <!-- GUIDE:NEXT -->
   <div class="related">
     <h2>Free tools</h2>
-    <a href="../toolkit/one-page-plan.html"><span>Free tool</span><strong>One-page business plan: fill in a plan that fits on one page. Save it, print it or share it.</strong></a>
-    <a href="../toolkit/break-even.html"><span>Free tool</span><strong>Pricing and break-even calculator: work out what to charge and how many sales you need to cover your costs.</strong></a>
+    <a href="../toolkit/one-page-plan"><span>Free tool</span><strong>One-page business plan: fill in a plan that fits on one page. Save it, print it or share it.</strong></a>
+    <a href="../toolkit/break-even"><span>Free tool</span><strong>Pricing and break-even calculator: work out what to charge and how many sales you need to cover your costs.</strong></a>
     <h2>From the podcast</h2>
-    <a href="../episodes/ryan-sparrowhawk-favourite-failure-sacked.html"><span>Founder story · Ryan Sparrowhawk</span><strong>Ryan Sparrowhawk: “The world doesn&#x27;t owe you a favour”</strong></a>
-    <a href="../episodes/samu-mura-youtube-social-media-football-agent.html"><span>Founder story · Samu Mura</span><strong>Samu Mura: “I literally got into the industry because of YouTube”</strong></a>
+    <a href="../episodes/ryan-sparrowhawk-favourite-failure-sacked"><span>Founder story · Ryan Sparrowhawk</span><strong>Ryan Sparrowhawk: “The world doesn&#x27;t owe you a favour”</strong></a>
+    <a href="../episodes/samu-mura-youtube-social-media-football-agent"><span>Founder story · Samu Mura</span><strong>Samu Mura: “I literally got into the industry because of YouTube”</strong></a>
     <h2>More on first customers</h2>
-    <a href="short-form-video-for-small-businesses.html"><span>Guide · First customers</span><strong>Short-form video for small businesses: how to use TikTok, Reels and Shorts</strong></a>
-    <a href="how-to-use-linkedin-to-win-customers.html"><span>Guide · First customers</span><strong>How to use LinkedIn to win customers for your business</strong></a>
-    <a href="get-your-first-10-customers.html"><span>Guide · First customers</span><strong>How to get your first 10 customers (without an ad budget)</strong></a>
+    <a href="short-form-video-for-small-businesses"><span>Guide · First customers</span><strong>Short-form video for small businesses: how to use TikTok, Reels and Shorts</strong></a>
+    <a href="how-to-use-linkedin-to-win-customers"><span>Guide · First customers</span><strong>How to use LinkedIn to win customers for your business</strong></a>
+    <a href="get-your-first-10-customers"><span>Guide · First customers</span><strong>How to get your first 10 customers (without an ad budget)</strong></a>
     <h2>Where next</h2>
-    <a href="../start/first-customers.html"><span>Stage 4 of 6</span><strong>Everything for “First customers”</strong></a>
-    <a href="../start/funding.html"><span>Next stage</span><strong>Stage 5: Fund it</strong></a>
-    <a href="../ask.html"><span>Ask Tim</span><strong>Still stuck? Send Tim your question</strong></a>
+    <a href="../start/first-customers"><span>Stage 4 of 6</span><strong>Everything for “First customers”</strong></a>
+    <a href="../start/funding"><span>Next stage</span><strong>Stage 5: Fund it</strong></a>
+    <a href="../ask"><span>Ask Tim</span><strong>Still stuck? Send Tim your question</strong></a>
   </div>
 <!-- /GUIDE:NEXT -->
 </section>
@@ -376,7 +401,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <footer class="site-footer">
   <div class="wrap">
     <div>
-      <a class="brand" href="../index.html">
+      <a class="brand" href="../">
         <img src="../logo-mark.png" alt="" width="44" height="44">
         <span>Just Start<small>PODCAST</small></span>
       </a>
@@ -389,21 +414,21 @@ gtag('config', 'G-BXKBD9HYJM');
         <li><a href="../for/">Who it's for</a></li>
         <li><a href="../guides/">All founder guides</a></li>
         <li><a href="../toolkit/">Free tools</a></li>
-        <li><a href="../ask.html">Ask Tim</a></li>
-        <li><a href="../stories.html">Founder stories</a></li>
+        <li><a href="../ask">Ask Tim</a></li>
+        <li><a href="../stories">Founder stories</a></li>
       </ul>
     </div>
     <div>
       <h4>Explore</h4>
       <ul>
-        <li><a href="../episode-guide.html">Episodes</a></li>
-        <li><a href="../articles.html">Articles</a></li>
+        <li><a href="../episode-guide">Episodes</a></li>
+        <li><a href="../articles">Articles</a></li>
         <li><a href="../guests/">Guests</a></li>
         <li><a href="../newsletter/">The Fan Line newsletter</a></li>
-        <li><a href="../about.html">About Tim and Eleanor</a></li>
-        <li><a href="../partners.html">Our partners</a></li>
-        <li><a href="../partner.html">Partner with us</a></li>
-        <li><a href="../editorial-standards.html">Editorial standards</a></li>
+        <li><a href="../about">About Tim and Eleanor</a></li>
+        <li><a href="../partners">Our partners</a></li>
+        <li><a href="../partner">Partner with us</a></li>
+        <li><a href="../editorial-standards">Editorial standards</a></li>
       </ul>
     </div>
     <div>
@@ -424,8 +449,8 @@ gtag('config', 'G-BXKBD9HYJM');
       </ul>
     </div>
     <div class="legal">
-      <span>© Tim Chase and Eleanor Hall · Just Start Podcast · <a href="../privacy.html">Privacy</a></span>
-      <span>Proudly partnered by <a href="../partners.html">Alloy Collectors</a></span>
+      <span>© Tim Chase and Eleanor Hall · Just Start Podcast · <a href="../privacy">Privacy</a></span>
+      <span>Proudly partnered by <a href="../partners">Alloy Collectors</a></span>
     </div>
   </div>
 </footer>
@@ -439,7 +464,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <!-- /SITE:FOOTER -->
 <!-- SITE:CONSENT -->
 <div class="consent" id="consent" hidden>
-  <p>We use analytics cookies to see which articles and episodes people read, so we can make more of what you like. <a href="../privacy.html">Privacy</a></p>
+  <p>We use analytics cookies to see which articles and episodes people read, so we can make more of what you like. <a href="../privacy">Privacy</a></p>
   <div><button type="button" class="btn cream" data-c="yes">Accept</button><button type="button" class="btn ghost" data-c="no">Decline</button></div>
 </div>
 <script>

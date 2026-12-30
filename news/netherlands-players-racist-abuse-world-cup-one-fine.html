@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Netherlands players racist abuse: one €350 fine after World Cup exit | Just Start Podcast</title>
+<title>Netherlands players racist abuse: one €350 fine after World Cup exit</title>
 <meta name="description" content="Dutch prosecutors fined one person €350 over racist abuse of Kluivert, Timber and Summerville after the World Cup; platforms did not hand over data on others.">
 <meta name="keywords" content="Netherlands, Oranje, Justin Kluivert, Quinten Timber, Crysencio Summerville, racist abuse, online abuse, Openbaar Ministerie, KNVB, World Cup 2026, Instagram, Facebook">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -153,6 +153,31 @@ gtag('js', new Date());
 gtag('config', 'G-BXKBD9HYJM');
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BXKBD9HYJM"></script>
+
+<script>
+/* Named results in Google Analytics (see TRACKING.md). Nothing typed into a form is ever sent. */
+(function () {
+  var send = function (name, data) { data.page = location.pathname; gtag('event', name, data); };
+  document.addEventListener('submit', function (e) {
+    var name = e.target.getAttribute && e.target.getAttribute('name');
+    var ev = { newsletter: 'newsletter_signup', ask: 'ask_tim_question', partner: 'partner_enquiry' }[name];
+    if (ev) send(ev, { form: name });
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href], [data-net], [data-copy], [data-native]');
+    if (!a) return;
+    if (a.closest('[data-share]')) {
+      send('share_article', { method: a.getAttribute('data-net') || (a.hasAttribute('data-copy') ? 'copy_link' : 'phone_share') });
+      return;
+    }
+    var h = a.href || '';
+    var listen = /open\.spotify\.com/.test(h) ? 'spotify' : /youtube\.com|youtu\.be/.test(h) ? 'youtube' : /audible\./.test(h) ? 'audible' : /podcasts\.apple\.com/.test(h) ? 'apple' : '';
+    var social = /tiktok\.com/.test(h) ? 'tiktok' : /instagram\.com/.test(h) ? 'instagram' : /linkedin\.com/.test(h) ? 'linkedin' : '';
+    if (listen) send('listen_click', { platform: listen });
+    else if (social) send('social_click', { platform: social });
+  });
+})();
+</script>
 <!-- /SITE:ANALYTICS -->
 </head>
 <body class="read">
@@ -161,7 +186,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="../index.html">
+    <a class="brand" href="../">
       <img src="../logo-mark.png" alt="Just Start Podcast logo" width="44" height="44">
       <span>Just Start<small>PODCAST</small></span>
     </a>
@@ -169,11 +194,11 @@ gtag('config', 'G-BXKBD9HYJM');
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <a href="../start/">Start here</a>
       <a href="../toolkit/">Free tools</a>
-      <a href="../ask.html">Ask Tim</a>
-      <a href="../stories.html">Founder stories</a>
-      <a href="../episode-guide.html">Podcast</a>
-      <a href="../partner.html">Partner with us</a>
-      <a class="btn flame" href="../index.html#listen">Listen</a>
+      <a href="../ask">Ask Tim</a>
+      <a href="../stories">Founder stories</a>
+      <a href="../episode-guide">Podcast</a>
+      <a href="../partner">Partner with us</a>
+      <a class="btn flame" href="../#listen">Listen</a>
     </nav>
   </div>
 </header>
@@ -181,12 +206,12 @@ gtag('config', 'G-BXKBD9HYJM');
 
 <section class="story-hero">
   <div class="story-hero-inner">
-    <div class="crumbs"><a href="../index.html">Just Start</a><span>/</span><a href="../articles.html">In the news</a><span>/</span><span>11 December 2026</span></div>
+    <div class="crumbs"><a href="../">Just Start</a><span>/</span><a href="../articles">In the news</a><span>/</span><span>11 December 2026</span></div>
     <h1>Netherlands players racist abuse: one €350 fine after World Cup exit</h1>
     <p class="dek">Prosecutors say social media platforms did not hand over the account data needed to trace other suspects in the abuse of Justin Kluivert, Quinten Timber and Crysencio Summerville.</p>
     <div class="byline">
       <img src="../logo.jpg" alt="" width="40" height="40">
-      <span>By the <a href="../editorial-standards.html">Just Start newsdesk</a> · Edited by <a href="../about.html#hosts"><strong>Tim Chase</strong></a></span>
+      <span>By the <a href="../editorial-standards">Just Start newsdesk</a> · Edited by <a href="../about#hosts"><strong>Tim Chase</strong></a></span>
       <time class="dot" datetime="2026-12-11T16:30:00+00:00">11 December 2026</time>
       <span class="dot">4 min read</span>
     </div>
@@ -221,16 +246,16 @@ gtag('config', 'G-BXKBD9HYJM');
 
     <h2>The wider picture</h2>
     <p>NL Times compared the outcome with England after Euro 2020, when police investigated more than 600 racist messages sent to players after the final and arrested 11 suspects. NL Times also reported that, after parliamentary questions in August, the Dutch government acknowledged how hard it is to identify anonymous abusers through foreign tech companies, while noting that platforms do act on removal requests under the EU's Digital Services Act.</p>
-    <p>In the UK, anti-discrimination charity Kick It Out received 1,398 reports of discriminatory abuse across football in the 2024-25 season, up from 1,332 the season before, <a href="https://www.malaymail.com/news/sports/2025/08/07/kick-it-out-transphobia-sexism-rise-in-uk-football-fans-demand-red-card-for-hate/186785">Reuters reported</a>. This week, a Wigan man was given a <a href="wycombe-wanderers-racist-abuse-football-banning-order-wigan-fan.html">three-year football banning order</a> after admitting racially abusing a Wycombe Wanderers player in the ground, a reminder that abuse in stadiums can be traced in ways that abuse online often cannot.</p>
+    <p>In the UK, anti-discrimination charity Kick It Out received 1,398 reports of discriminatory abuse across football in the 2024-25 season, up from 1,332 the season before, <a href="https://www.malaymail.com/news/sports/2025/08/07/kick-it-out-transphobia-sexism-rise-in-uk-football-fans-demand-red-card-for-hate/186785">Reuters reported</a>. This week, a Wigan man was given a <a href="wycombe-wanderers-racist-abuse-football-banning-order-wigan-fan">three-year football banning order</a> after admitting racially abusing a Wycombe Wanderers player in the ground, a reminder that abuse in stadiums can be traced in ways that abuse online often cannot.</p>
 
     <h2>Why it matters</h2>
     <p>Missing a penalty at a World Cup is one of the hardest moments a player can have. What followed for these three players was abuse from accounts that, in most cases, could not be identified. When hundreds of posts end in one €350 fine, the cost of abusing a player online stays close to zero. For players, clubs and anyone building a community around sport, the lesson is that reporting tools and removal are only half the answer: the people behind anonymous accounts also need to be identifiable, and that depends on platforms working with investigators across borders.</p>
 
     <h2>From the Just Start archive</h2>
     <ul>
-      <li><a href="wycombe-wanderers-racist-abuse-football-banning-order-wigan-fan.html">Wycombe Wanderers racist abuse: Wigan man gets football banning order</a>, on a case that went from the stands to the courts.</li>
-      <li><a href="wycombe-wanderers-misogynistic-abuse-referee-luton-fa-cup.html">Wycombe condemn misogynistic abuse of referee at Luton FA Cup tie</a>, on a club's response to abuse of a match official.</li>
-      <li><a href="kettering-town-racism-investigation-redditch-united.html">Kettering Town racism probe: club says claim cannot be proven</a>, on how hard abuse allegations can be to prove.</li>
+      <li><a href="wycombe-wanderers-racist-abuse-football-banning-order-wigan-fan">Wycombe Wanderers racist abuse: Wigan man gets football banning order</a>, on a case that went from the stands to the courts.</li>
+      <li><a href="wycombe-wanderers-misogynistic-abuse-referee-luton-fa-cup">Wycombe condemn misogynistic abuse of referee at Luton FA Cup tie</a>, on a club's response to abuse of a match official.</li>
+      <li><a href="kettering-town-racism-investigation-redditch-united">Kettering Town racism probe: club says claim cannot be proven</a>, on how hard abuse allegations can be to prove.</li>
       <li><a href="../newsletter/">The Fan Line newsletter</a>: our weekly round-up of fan engagement and the stories shaping supporter culture.</li>
     </ul>
 
@@ -268,7 +293,7 @@ gtag('config', 'G-BXKBD9HYJM');
     <p>The stories shaping players, fans and the communities around them, rounded up every Friday.</p>
     <div class="hero-actions">
       <a class="btn flame" href="../newsletter/">Read the newsletter</a>
-      <a class="btn light" href="../articles.html">More articles</a>
+      <a class="btn light" href="../articles">More articles</a>
     </div>
   </div>
 </section>
@@ -310,7 +335,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <footer class="site-footer">
   <div class="wrap">
     <div>
-      <a class="brand" href="../index.html">
+      <a class="brand" href="../">
         <img src="../logo-mark.png" alt="" width="44" height="44">
         <span>Just Start<small>PODCAST</small></span>
       </a>
@@ -323,21 +348,21 @@ gtag('config', 'G-BXKBD9HYJM');
         <li><a href="../for/">Who it's for</a></li>
         <li><a href="../guides/">All founder guides</a></li>
         <li><a href="../toolkit/">Free tools</a></li>
-        <li><a href="../ask.html">Ask Tim</a></li>
-        <li><a href="../stories.html">Founder stories</a></li>
+        <li><a href="../ask">Ask Tim</a></li>
+        <li><a href="../stories">Founder stories</a></li>
       </ul>
     </div>
     <div>
       <h4>Explore</h4>
       <ul>
-        <li><a href="../episode-guide.html">Episodes</a></li>
-        <li><a href="../articles.html">Articles</a></li>
+        <li><a href="../episode-guide">Episodes</a></li>
+        <li><a href="../articles">Articles</a></li>
         <li><a href="../guests/">Guests</a></li>
         <li><a href="../newsletter/">The Fan Line newsletter</a></li>
-        <li><a href="../about.html">About Tim and Eleanor</a></li>
-        <li><a href="../partners.html">Our partners</a></li>
-        <li><a href="../partner.html">Partner with us</a></li>
-        <li><a href="../editorial-standards.html">Editorial standards</a></li>
+        <li><a href="../about">About Tim and Eleanor</a></li>
+        <li><a href="../partners">Our partners</a></li>
+        <li><a href="../partner">Partner with us</a></li>
+        <li><a href="../editorial-standards">Editorial standards</a></li>
       </ul>
     </div>
     <div>
@@ -358,8 +383,8 @@ gtag('config', 'G-BXKBD9HYJM');
       </ul>
     </div>
     <div class="legal">
-      <span>© Tim Chase and Eleanor Hall · Just Start Podcast · <a href="../privacy.html">Privacy</a></span>
-      <span>Proudly partnered by <a href="../partners.html">Alloy Collectors</a></span>
+      <span>© Tim Chase and Eleanor Hall · Just Start Podcast · <a href="../privacy">Privacy</a></span>
+      <span>Proudly partnered by <a href="../partners">Alloy Collectors</a></span>
     </div>
   </div>
 </footer>
@@ -373,7 +398,7 @@ gtag('config', 'G-BXKBD9HYJM');
 <!-- /SITE:FOOTER -->
 <!-- SITE:CONSENT -->
 <div class="consent" id="consent" hidden>
-  <p>We use analytics cookies to see which articles and episodes people read, so we can make more of what you like. <a href="../privacy.html">Privacy</a></p>
+  <p>We use analytics cookies to see which articles and episodes people read, so we can make more of what you like. <a href="../privacy">Privacy</a></p>
   <div><button type="button" class="btn cream" data-c="yes">Accept</button><button type="button" class="btn ghost" data-c="no">Decline</button></div>
 </div>
 <script>
