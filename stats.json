@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "note": "Total views across Tim Chase's and Eleanor Hall's channels. Updated daily by the 'Just Start reach' scheduled task.",
   "accounts": [
     {
@@ -7,70 +7,70 @@
       "platform": "TikTok",
       "handle": "@timchasestriver",
       "videos": 139,
-      "views": 998872
+      "views": 999360
     },
     {
       "owner": "Tim",
       "platform": "TikTok",
       "handle": "@juststartpodcastc",
-      "videos": 154,
-      "views": 92327
+      "videos": 155,
+      "views": 92996
     },
     {
       "owner": "Tim",
       "platform": "TikTok",
       "handle": "@foundermotivation",
-      "videos": 143,
-      "views": 66981
+      "videos": 145,
+      "views": 67581
     },
     {
       "owner": "Tim",
       "platform": "TikTok",
       "handle": "@striveaid.official",
-      "videos": 56,
-      "views": 61326
+      "videos": 57,
+      "views": 62861
     },
     {
       "owner": "Tim",
       "platform": "TikTok",
       "handle": "@timchaseclips",
-      "videos": 111,
-      "views": 49464
+      "videos": 114,
+      "views": 51119
     },
     {
       "owner": "Tim",
       "platform": "YouTube",
       "handle": "@TCChase",
-      "videos": 211,
-      "views": 96128
+      "videos": 213,
+      "views": 96771
     },
     {
       "owner": "Tim",
       "platform": "Instagram",
       "handle": "@timchasetc",
-      "videos": 167,
-      "views": 365603
+      "videos": 168,
+      "views": 366492
     },
     {
       "owner": "Eleanor",
       "platform": "Instagram",
       "handle": "@itseleanorhall",
-      "videos": 26,
-      "views": 239744
+      "videos": 27,
+      "views": 268984
     },
     {
       "owner": "Eleanor",
       "platform": "TikTok",
       "handle": "@itseleanorhall",
-      "videos": 34,
-      "views": 10496
+      "videos": 35,
+      "views": 10715
     },
     {
       "owner": "Tim",
       "platform": "Instagram",
       "handle": "@just.startpod",
-      "videos": 23,
-      "views": 37938
+      "videos": 24,
+      "views": 38358
     }
   ]
 }
