@@ -210,7 +210,9 @@
       "category": "Football",
       "summary": "A FIFA agent on fax machines, Sky Sports scoops and a signing tweeted before the ink was dry: why transfers are simpler and more human than fans think.",
       "read_minutes": 6,
-      "winner": true
+      "winner": true,
+      "updated": "2026-12-31",
+      "in_the_news": "January transfer window opens"
     },
     {
       "date": "2026-12-10",
