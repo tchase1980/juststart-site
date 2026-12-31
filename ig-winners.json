@@ -1,93 +1,104 @@
 {
- "_note": "Daily Instagram winner: the best-performing TikTok from the day before, posted to @timchasetc and @just.startpod. See WINNERS.md step 4.",
- "winners": [
-  {
-   "date": "2026-12-19",
-   "account": "@brightonentrepren",
-   "tiktok_url": "https://www.tiktok.com/@brightonentrepren/video/7720619091773377831",
-   "views": 752,
-   "typical_views": 148,
-   "ratio": 5.08,
-   "project_id": "P3091617KPhp",
-   "clip_id": "FvAsNx7kDq",
-   "guest": "Daniel Gainsford"
-  },
-  {
-   "date": "2026-12-20",
-   "account": "@foundermotivation",
-   "tiktok_url": "https://www.tiktok.com/@foundermotivation/video/7721129073870753057",
-   "views": 669,
-   "typical_views": 222.5,
-   "ratio": 3.01,
-   "project_id": "P3091617Cx3a",
-   "clip_id": "cnbGsYKBGS",
-   "guest": "Sam Thomas"
-  },
-  {
-   "date": "2026-12-21",
-   "account": "@foundermotivation",
-   "tiktok_url": "https://www.tiktok.com/@foundermotivation/video/7721386756335095079",
-   "views": 671,
-   "typical_views": 369,
-   "ratio": 1.82,
-   "project_id": "P3091617IRZg",
-   "clip_id": "BhKChqquHE",
-   "guest": "Samu Mura"
-  },
-  {
-   "date": "2026-12-23",
-   "account": "@timchaseclips",
-   "tiktok_url": "https://www.tiktok.com/@timchaseclips/video/7722128186938543399",
-   "views": 640,
-   "typical_views": 266.5,
-   "ratio": 2.4,
-   "project_id": "P3091617Bt0O",
-   "clip_id": "wgcfXLBQc6",
-   "guest": "Talia Lazarus"
-  },
-  {
-   "date": "2026-12-24",
-   "account": "@timchaseclips",
-   "tiktok_url": "https://www.tiktok.com/@timchaseclips/video/7722438221879119137",
-   "views": 583,
-   "typical_views": 301.5,
-   "ratio": 1.93,
-   "project_id": "P3091617IRZg",
-   "clip_id": "HvKmCAfMla",
-   "guest": "Samu Mura"
-  },
-  {
-   "date": "2026-12-27",
-   "account": "@brightonentrepren",
-   "tiktok_url": "https://www.tiktok.com/@brightonentrepren/video/7723589076288408865",
-   "views": 644,
-   "typical_views": 435,
-   "ratio": 1.48,
-   "project_id": "P3091617J3A8",
-   "clip_id": "h5qRDwM01M",
-   "guest": "Ryan Sparrowhawk"
-  },
-  {
-   "date": "2026-12-29",
-   "account": "@timchaseclips",
-   "tiktok_url": "https://www.tiktok.com/@timchaseclips/video/7724355195186023713",
-   "views": 671,
-   "typical_views": 648.5,
-   "ratio": 1.03,
-   "project_id": "P3091617Cx3a",
-   "clip_id": "4fqoeQBCnV",
-   "guest": "Sam Thomas"
-  },
-  {
-   "date": "2026-12-30",
-   "account": "@timchaseclips",
-   "tiktok_url": "https://www.tiktok.com/@timchaseclips/video/7724726027846438177",
-   "views": 660,
-   "typical_views": 650.5,
-   "ratio": 1.01,
-   "project_id": "P3091617Bt0O",
-   "clip_id": "SeOMYSTXsJ",
-   "guest": "Talia Lazarus"
-  }
- ]
+  "_note": "Daily Instagram winner: the best-performing TikTok from the day before, posted to @timchasetc and @just.startpod. See WINNERS.md step 4.",
+  "winners": [
+    {
+      "date": "2026-12-19",
+      "account": "@brightonentrepren",
+      "tiktok_url": "https://www.tiktok.com/@brightonentrepren/video/7720619091773377831",
+      "views": 752,
+      "typical_views": 148,
+      "ratio": 5.08,
+      "project_id": "P3091617KPhp",
+      "clip_id": "FvAsNx7kDq",
+      "guest": "Daniel Gainsford"
+    },
+    {
+      "date": "2026-12-20",
+      "account": "@foundermotivation",
+      "tiktok_url": "https://www.tiktok.com/@foundermotivation/video/7721129073870753057",
+      "views": 669,
+      "typical_views": 222.5,
+      "ratio": 3.01,
+      "project_id": "P3091617Cx3a",
+      "clip_id": "cnbGsYKBGS",
+      "guest": "Sam Thomas"
+    },
+    {
+      "date": "2026-12-21",
+      "account": "@foundermotivation",
+      "tiktok_url": "https://www.tiktok.com/@foundermotivation/video/7721386756335095079",
+      "views": 671,
+      "typical_views": 369,
+      "ratio": 1.82,
+      "project_id": "P3091617IRZg",
+      "clip_id": "BhKChqquHE",
+      "guest": "Samu Mura"
+    },
+    {
+      "date": "2026-12-23",
+      "account": "@timchaseclips",
+      "tiktok_url": "https://www.tiktok.com/@timchaseclips/video/7722128186938543399",
+      "views": 640,
+      "typical_views": 266.5,
+      "ratio": 2.4,
+      "project_id": "P3091617Bt0O",
+      "clip_id": "wgcfXLBQc6",
+      "guest": "Talia Lazarus"
+    },
+    {
+      "date": "2026-12-24",
+      "account": "@timchaseclips",
+      "tiktok_url": "https://www.tiktok.com/@timchaseclips/video/7722438221879119137",
+      "views": 583,
+      "typical_views": 301.5,
+      "ratio": 1.93,
+      "project_id": "P3091617IRZg",
+      "clip_id": "HvKmCAfMla",
+      "guest": "Samu Mura"
+    },
+    {
+      "date": "2026-12-27",
+      "account": "@brightonentrepren",
+      "tiktok_url": "https://www.tiktok.com/@brightonentrepren/video/7723589076288408865",
+      "views": 644,
+      "typical_views": 435,
+      "ratio": 1.48,
+      "project_id": "P3091617J3A8",
+      "clip_id": "h5qRDwM01M",
+      "guest": "Ryan Sparrowhawk"
+    },
+    {
+      "date": "2026-12-29",
+      "account": "@timchaseclips",
+      "tiktok_url": "https://www.tiktok.com/@timchaseclips/video/7724355195186023713",
+      "views": 671,
+      "typical_views": 648.5,
+      "ratio": 1.03,
+      "project_id": "P3091617Cx3a",
+      "clip_id": "4fqoeQBCnV",
+      "guest": "Sam Thomas"
+    },
+    {
+      "date": "2026-12-30",
+      "account": "@timchaseclips",
+      "tiktok_url": "https://www.tiktok.com/@timchaseclips/video/7724726027846438177",
+      "views": 660,
+      "typical_views": 650.5,
+      "ratio": 1.01,
+      "project_id": "P3091617Bt0O",
+      "clip_id": "SeOMYSTXsJ",
+      "guest": "Talia Lazarus"
+    },
+    {
+      "date": "2026-12-31",
+      "account": "@brightonentrepren",
+      "tiktok_url": "https://www.tiktok.com/@brightonentrepren/video/7725165176273505569",
+      "views": 263,
+      "typical_views": 359.5,
+      "ratio": 0.73,
+      "project_id": "P3091617Cx3a",
+      "clip_id": "to2xsUARE3",
+      "guest": "Sam Thomas"
+    }
+  ]
 }
