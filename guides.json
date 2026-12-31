@@ -524,6 +524,33 @@
         "https://www.legislation.gov.uk/uksi/2024/301/pdfs/uksiem_20240301_en_001.pdf"
       ],
       "checked": "2026-12-30"
+    },
+    {
+      "date": "2026-12-31",
+      "slug": "how-to-pay-a-freelancer-or-contractor",
+      "stage": "grow",
+      "title": "Paying your first freelancer or contractor: a UK guide",
+      "summary": "Check status, agree the job in writing, own the work, get a proper invoice, handle CIS if it applies, pay on time and keep records.",
+      "read_minutes": 7,
+      "stories": [],
+      "tools": [
+        "break-even",
+        "one-page-plan"
+      ],
+      "sources": [
+        "https://www.gov.uk/guidance/ownership-of-copyright-works",
+        "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/accountability-and-governance/contracts-and-liabilities-between-controllers-and-processors-multi/when-is-a-contract-needed-and-why-is-it-important/",
+        "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/accountability-and-governance/contracts-and-liabilities-between-controllers-and-processors-multi/what-needs-to-be-included-in-the-contract",
+        "https://www.gov.uk/invoicing-and-taking-payment-from-customers/invoices-what-they-must-include",
+        "https://www.gov.uk/charge-reclaim-record-vat/reclaim-vat-business-expenses",
+        "https://www.gov.uk/charge-reclaim-record-vat/keeping-vat-records",
+        "https://www.gov.uk/what-you-must-do-as-a-cis-contractor/make-deductions-and-pay-subcontractors",
+        "https://www.gov.uk/late-commercial-payments-interest-debt-recovery/charging-interest-commercial-debt",
+        "https://www.gov.uk/late-commercial-payments-interest-debt-recovery/claim-debt-recovery-costs",
+        "https://www.gov.uk/government/news/largest-crackdown-on-late-payments-in-over-25-years-as-landmark-bill-enters-parliament",
+        "https://www.gov.uk/expenses-if-youre-self-employed/staff"
+      ],
+      "checked": "2026-12-31"
     }
   ]
 }
