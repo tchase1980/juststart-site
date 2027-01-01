@@ -1,0 +1,77 @@
+{
+  "date": "2027-01-01",
+  "number": 4,
+  "title": "SomebodyMakeIt's 'too early' answer, and Arena's 80% deal for athletes",
+  "subject": "The Fan Line #4: Told 'too early', Vocals' phone-first AI, Arena's 80% split",
+  "preview": "An Oslo team that raised from angels after VCs said wait, an AI that answers the phone, and two sports platforms built around creators.",
+  "intro": [
+    "Happy New Year from Eleanor and me. If you've spent this week promising yourself that 2027 is the year you finally start the thing, this issue is for you. It was the quietest week of the year for news, but a few founders still announced rounds between Christmas and New Year, and they're worth a look.",
+    "We've got an Oslo start-up that was told it was too early and raised anyway, a Barcelona team whose AI picks up the phone, and two sports platforms that grow by paying the people who create the content. Two of this week's stories are from the run-up to Christmas rather than the last seven days, and we've said which."
+  ],
+  "sections": [
+    {
+      "heading": "Just started",
+      "items": [
+        {
+          "title": "SomebodyMakeIt raises from angels after VCs said 'too early'",
+          "body": [
+            "Oslo-based SomebodyMakeIt, founded by chief executive Tonje Brattås and Weronika Budnik, has raised €570k in total funding, EU-Startups reported on 28 December, citing the company. Backers include Innovation Norway, Random Ventures and Angry Birds founder Peter Vesterbacka, alongside angels in Norway, Finland and Sweden.",
+            "Its software links brand and IP owners with licensees, producers and shops, so a brand can get products made and sold near its customers without building its own supply chain. The company said 63 projects started between March 2025 and November 2026, with 435 units delivered across Norway, France and the US. In an interview with Shifter, Brattås said large local VC firms had called the start-up too early, with too little recurring revenue. So it raised from angels and a public innovation agency instead."
+          ],
+          "takeaway": "A 'not yet' from big investors isn't a verdict on the idea: find the backers who fund your stage, and keep shipping until the bigger ones come back.",
+          "takeaway_label": "The lesson",
+          "source_name": "EU-Startups",
+          "source_url": "https://www.eu-startups.com/2026/12/oslo-based-somebodymakeit-raises-e570k-in-total-funding-backed-by-angry-birds-peter-vesterbacka/"
+        },
+        {
+          "title": "Vocals raises €1.3m for an AI that answers the engineer's call",
+          "body": [
+            "Barcelona start-up Vocals has raised a €1.3m pre-seed round led by Abac Nest Ventures, with 4Founders Capital and Athos Capital, EU-Startups reported on 31 December. Its voice AI helps maintenance technicians diagnose and log equipment faults over the phone, drawing on each customer's manuals and service records, and hands the call to a person when a safety device is involved.",
+            "Chief executive Cai Felip is a three-time founder, and co-founder Michael Distel previously led product and engineering at FoodRazor. According to the report, Vocals has handled more than one million calls and won paying customers in lifts, industrial machinery and vending within eight months. Felip's explanation of why it works: technicians \"need someone who knows the equipment and picks up the phone.\""
+          ],
+          "takeaway": "Meet your customers in the tool they already use: a technician with dirty hands has a phone, not time for a new app.",
+          "takeaway_label": "The lesson",
+          "source_name": "EU-Startups",
+          "source_url": "https://www.eu-startups.com/2026/12/barcelona-based-vocals-raises-e1-3-million-to-bring-its-voice-ai-copilot-to-more-maintenance-technicians/"
+        }
+      ]
+    },
+    {
+      "heading": "Sports tech watch",
+      "items": [
+        {
+          "title": "PropsMadness raises €1.5m and grows through 100 creators",
+          "body": [
+            "From just before Christmas: Zagreb's PropsMadness, founded in 2024, has raised a €1.5m seed round co-led by South Central Ventures and Fil Rouge Capital, The Recursive reported on 22 December. It is the company's first institutional funding, according to Trending Topics.",
+            "The platform gathers player statistics, injury news and odds from more than 40 sources into one dashboard for fantasy players, content creators and analysts across the NBA, WNBA, MLB and NFL. It doesn't take bets itself. Most of its subscribers are in the US, and nearly 100 sports analytics creators on YouTube, X and Discord work with it, according to both reports. The money is for adding the NHL, football, college sports and tennis, and for more creator partnerships."
+          ],
+          "takeaway": "If your customers already follow certain creators, partner with those creators early: they become your distribution before you can afford a marketing team.",
+          "takeaway_label": "The lesson",
+          "source_name": "The Recursive",
+          "source_url": "https://www.therecursive.com/croatian-sports-analytics-startup-propsmadness-raises-eur1-5m-to-expand-beyond-us-sports/"
+        },
+        {
+          "title": "Arena launches a sports-only app that pays out 80% of ad revenue",
+          "body": [
+            "A slightly older one, from earlier in December. Arena, founded in Melbourne by Deke Smith, has launched a sports-only app where athletes, teams and leagues earn from fan engagement, Sports Video Group reported. The company says it returns 80% of all advertising revenue to athletes and rights holders, and only makes money when they do. Former NBA champion Andrew Bogut is a founding investor, according to the report.",
+            "Fans get scores, highlights, live streams and posts from athletes and teams, while athletes can also sell subscriptions, pay-per-view moments and digital naming rights. Chief executive Mike Davis is moving to San Francisco to lead its push into the US. A note on this one: I (Tim) founded Striver, which also builds channels for players, so Arena works in the same space as us."
+          ],
+          "takeaway": "Make your model's promise simple enough to fit in a headline: 'we only earn when you do' is a pitch every athlete understands straight away.",
+          "takeaway_label": "The lesson",
+          "source_name": "Sports Video Group",
+          "source_url": "https://www.sportsvideo.org/2026/12/08/sports-only-platform-arena-launches-app-will-return-80-of-ad-revenue-to-sports/"
+        }
+      ]
+    }
+  ],
+  "action": {
+    "heading": "One thing to steal this week",
+    "text": "Write down the single place your first customers already spend their time: a phone call, a Discord server, a creator's channel, a shop counter. Then plan your first month of 2027 around showing up there, rather than asking them to come to you. Vocals went to the phone, PropsMadness went to the creators, and both grew without asking people to change their habits."
+  },
+  "from_the_show": {
+    "title": "Ryan Sparrowhawk: \u201cIf you help good people and they grow, they'll help you back\u201d",
+    "url": "https://juststartpodcast.com/episodes/ryan-sparrowhawk-levelledup-hobby-to-business",
+    "text": "If you're starting the year with a side project you want to turn into a business, Ryan explains how LevelledUp grew from a hobby by backing the right people early."
+  },
+  "linkedin": "Told you're too early? Good. That's usually when the real work starts.\n\nThis week Oslo's SomebodyMakeIt said it had raised €570k from angels and Innovation Norway, after big local VCs told the founders they were too early. It kept shipping anyway: 63 projects started, the company said.\n\nIn sport, Zagreb's PropsMadness raised a €1.5m seed round, The Recursive reported, and it grew by working with nearly 100 sports analytics creators before it had a marketing team.\n\nEleanor and I pulled one lesson from each into the first Fan Line of 2027, our free Friday email on people just starting things.\n\nRead it and sign up free: https://juststartpodcast.com/newsletter/2027-01-01?utm_source=linkedin&utm_medium=social&utm_campaign=newsletter\n\n#Startups #SportsTech #Founders"
+}
