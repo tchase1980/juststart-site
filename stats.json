@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "note": "Total views across Tim Chase's and Eleanor Hall's channels. Updated daily by the 'Just Start reach' scheduled task.",
   "accounts": [
     {
@@ -7,70 +7,70 @@
       "platform": "TikTok",
       "handle": "@timchasestriver",
       "videos": 139,
-      "views": 999700
+      "views": 999937
     },
     {
       "owner": "Tim",
       "platform": "TikTok",
       "handle": "@juststartpodcastc",
-      "videos": 158,
-      "views": 94889
+      "videos": 162,
+      "views": 97272
     },
     {
       "owner": "Tim",
       "platform": "TikTok",
       "handle": "@foundermotivation",
-      "videos": 148,
-      "views": 68633
+      "videos": 152,
+      "views": 69545
     },
     {
       "owner": "Tim",
       "platform": "TikTok",
       "handle": "@striveaid.official",
-      "videos": 58,
-      "views": 70290
+      "videos": 59,
+      "views": 73105
     },
     {
       "owner": "Tim",
       "platform": "TikTok",
       "handle": "@timchaseclips",
-      "videos": 117,
-      "views": 52869
+      "videos": 121,
+      "views": 54663
     },
     {
       "owner": "Tim",
       "platform": "YouTube",
       "handle": "@TCChase",
-      "videos": 215,
-      "views": 97323
+      "videos": 217,
+      "views": 97790
     },
     {
       "owner": "Tim",
       "platform": "Instagram",
       "handle": "@timchasetc",
       "videos": 168,
-      "views": 366522
+      "views": 330353
     },
     {
       "owner": "Eleanor",
       "platform": "Instagram",
       "handle": "@itseleanorhall",
       "videos": 27,
-      "views": 281985
+      "views": 295135
     },
     {
       "owner": "Eleanor",
       "platform": "TikTok",
       "handle": "@itseleanorhall",
       "videos": 36,
-      "views": 11001
+      "views": 11047
     },
     {
       "owner": "Tim",
       "platform": "Instagram",
       "handle": "@just.startpod",
-      "videos": 24,
-      "views": 38570
+      "videos": 25,
+      "views": 38706
     }
   ]
 }

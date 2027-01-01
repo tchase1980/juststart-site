@@ -3490,7 +3490,13 @@
      "followers": 2914,
      "likes": 21600,
      "posts": 260,
-     "views": 430241
+     "views": 430259,
+     "read": {
+      "followers": "2027-01-01",
+      "likes": "2027-01-01",
+      "posts": "2027-01-01",
+      "views": "2027-01-01"
+     }
     },
     {
      "key": "ig-striver_app",
@@ -3498,10 +3504,14 @@
      "platform": "Instagram",
      "handle": "@striver_app",
      "url": "https://www.instagram.com/striver_app/",
-     "followers": 7341,
-     "posts": 1640,
+     "followers": 7343,
+     "posts": 1641,
      "views": 10608557,
-     "views_since": "2026-12-31"
+     "views_since": "2026-12-31",
+     "read": {
+      "followers": "2027-01-01",
+      "posts": "2027-01-01"
+     }
     },
     {
      "key": "ig-striver.football",
@@ -3523,7 +3533,10 @@
      "platform": "LinkedIn",
      "handle": "Striver (page)",
      "url": "https://www.linkedin.com/company/strivermadeforfans/",
-     "followers": 512
+     "followers": 512,
+     "read": {
+      "followers": "2027-01-01"
+     }
     },
     {
      "key": "yt-strivertv",
@@ -3533,7 +3546,12 @@
      "url": "https://www.youtube.com/@strivertv",
      "followers": 570,
      "posts": 105,
-     "views": 143733
+     "views": 143736,
+     "read": {
+      "followers": "2027-01-01",
+      "posts": "2027-01-01",
+      "views": "2027-01-01"
+     }
     },
     {
      "key": "tt-striveaid.official",
@@ -3544,7 +3562,13 @@
      "followers": 47,
      "likes": 3176,
      "posts": 59,
-     "views": 70290
+     "views": 73105,
+     "read": {
+      "followers": "2027-01-01",
+      "likes": "2027-01-01",
+      "posts": "2027-01-01",
+      "views": "2027-01-01"
+     }
     },
     {
      "key": "tt-timchasestriver",
@@ -3555,7 +3579,13 @@
      "followers": 1123,
      "likes": 14500,
      "posts": 139,
-     "views": 999700
+     "views": 999937,
+     "read": {
+      "followers": "2027-01-01",
+      "likes": "2027-01-01",
+      "posts": "2027-01-01",
+      "views": "2027-01-01"
+     }
     },
     {
      "key": "tt-foundermotivation",
@@ -3565,8 +3595,14 @@
      "url": "https://www.tiktok.com/@foundermotivation",
      "followers": 23,
      "likes": 716,
-     "posts": 151,
-     "views": 68633
+     "posts": 152,
+     "views": 69545,
+     "read": {
+      "followers": "2027-01-01",
+      "likes": "2027-01-01",
+      "posts": "2027-01-01",
+      "views": "2027-01-01"
+     }
     },
     {
      "key": "tt-timchaseclips",
@@ -3576,8 +3612,14 @@
      "url": "https://www.tiktok.com/@timchaseclips",
      "followers": 23,
      "likes": 651,
-     "posts": 120,
-     "views": 52869
+     "posts": 121,
+     "views": 54663,
+     "read": {
+      "followers": "2027-01-01",
+      "likes": "2027-01-01",
+      "posts": "2027-01-01",
+      "views": "2027-01-01"
+     }
     },
     {
      "key": "tt-brightonentrepren",
@@ -3593,9 +3635,13 @@
      "handle": "@timchasetc",
      "url": "https://www.instagram.com/timchasetc/",
      "followers": 1237,
-     "posts": 293,
+     "posts": 295,
      "views": 366522,
-     "views_since": "2026-12-09"
+     "views_since": "2026-12-09",
+     "read": {
+      "followers": "2027-01-01",
+      "posts": "2027-01-01"
+     }
     },
     {
      "key": "li-timchase",
@@ -3603,7 +3649,10 @@
      "platform": "LinkedIn",
      "handle": "Tim Chase",
      "url": "https://www.linkedin.com/in/timchase/",
-     "followers": 5359
+     "followers": 5362,
+     "read": {
+      "followers": "2027-01-01"
+     }
     },
     {
      "key": "yt-tcchase",
@@ -3612,8 +3661,13 @@
      "handle": "@TCChase",
      "url": "https://www.youtube.com/@TCChase",
      "followers": 39,
-     "posts": 215,
-     "views": 97323
+     "posts": 217,
+     "views": 97790,
+     "read": {
+      "followers": "2027-01-01",
+      "posts": "2027-01-01",
+      "views": "2027-01-01"
+     }
     },
     {
      "key": "ig-itseleanorhall",
@@ -3621,9 +3675,14 @@
      "platform": "Instagram",
      "handle": "@itseleanorhall",
      "url": "https://www.instagram.com/itseleanorhall/",
-     "followers": 2807,
-     "posts": 36,
-     "views": 281985
+     "followers": 3178,
+     "posts": 37,
+     "views": 295135,
+     "read": {
+      "followers": "2027-01-01",
+      "posts": "2027-01-01",
+      "views": "2027-01-01"
+     }
     },
     {
      "key": "tt-itseleanorhall",
@@ -3634,7 +3693,13 @@
      "followers": 61,
      "likes": 334,
      "posts": 36,
-     "views": 11001
+     "views": 11047,
+     "read": {
+      "followers": "2027-01-01",
+      "likes": "2027-01-01",
+      "posts": "2027-01-01",
+      "views": "2027-01-01"
+     }
     },
     {
      "key": "tt-juststartpodcastc",
@@ -3643,9 +3708,15 @@
      "handle": "@juststartpodcastc",
      "url": "https://www.tiktok.com/@juststartpodcastc",
      "followers": 23,
-     "likes": 859,
-     "posts": 161,
-     "views": 94889
+     "likes": 865,
+     "posts": 162,
+     "views": 97272,
+     "read": {
+      "followers": "2027-01-01",
+      "likes": "2027-01-01",
+      "posts": "2027-01-01",
+      "views": "2027-01-01"
+     }
     },
     {
      "key": "sp-juststart",
@@ -3661,9 +3732,14 @@
      "platform": "Instagram",
      "handle": "@just.startpod",
      "url": "https://www.instagram.com/just.startpod/",
-     "followers": 123,
-     "posts": 24,
-     "views": 38570
+     "followers": 122,
+     "posts": 25,
+     "views": 38706,
+     "read": {
+      "followers": "2027-01-01",
+      "posts": "2027-01-01",
+      "views": "2027-01-01"
+     }
     },
     {
      "key": "yt-juststartpodclips",
@@ -3672,8 +3748,13 @@
      "handle": "@JustStartPodClips",
      "url": "https://www.youtube.com/@JustStartPodClips",
      "followers": 4,
-     "posts": 26,
-     "views": 14263
+     "posts": 29,
+     "views": 15118,
+     "read": {
+      "followers": "2027-01-01",
+      "posts": "2027-01-01",
+      "views": "2027-01-01"
+     }
     }
    ]
   }
