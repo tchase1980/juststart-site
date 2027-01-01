@@ -25,7 +25,7 @@ To add an account, add it to the latest snapshot in history.json with a new key,
 Views lead the page (total views, views gained since yesterday/week/month/year, and the "Total views over time" chart); followers, posts and likes sit underneath.
 Views gained are like-for-like: an account marked `"views_since": "<date>"` in a snapshot had its views re-based that day (the earlier read was incomplete), so that day's jump is not counted as growth. `update_dashboard.py` marks this automatically for jumps over 1.5x, except when followers rose 10%+ (and 10+) since the last reading with no more than 10 new posts: that is a post going viral, so the jump counts as growth.
 
-Daily growth (Tim, 1 Jan 2027): views and followers gained by every channel on each of the last 7 reading days. `update_dashboard.py` records in `"read"` the day each field was last really read, so a channel that wasn't read shows a dash, not 0, and its next gain says how many days it covers. TikTok `tt-brightonentrepren` was added the same day.
+Daily growth (Tim, 1 Jan 2027): views and followers gained by every channel on each of the last 7 reading days. `update_dashboard.py` records in `"read"` the day each field was last really read, so a channel that wasn't read shows a dash, not 0, and its next gain says how many days it covers. The top figures, brand cards and Day columns use the latest day on which at least half the channels were read, so a failed morning never shows as 0. TikTok `tt-brightonentrepren` was added the same day.
 
 ## Growth experiments (unlisted)
 https://juststartpodcast.com/dashboard/experiments — the weekly experiment log from the growth playbook. Edit `dashboard/experiments.json`

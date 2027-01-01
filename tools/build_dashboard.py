@@ -167,12 +167,35 @@ def daily_table(snaps, field, n=7):
     rows.append('<tr class="tot"><td>All channels</td>' + "".join(td(sum(grand[i]) if grand[i] else None, 1 if grand[i] else "not read") for i in idx) + "</tr>")
     return f'<div class="tw daily"><table><thead><tr><th>Channel</th>{head}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
 
-def daily_section(snaps):
+def latest_day(snaps):
+    """Latest day on which at least half the channels have a daily views figure, so a failed morning never shows as 0."""
+    for i in range(len(snaps) - 1, 0, -1):
+        keys = [a["key"] for a in snaps[i]["accounts"] if a.get("views") is not None]
+        if sum(day_gain(snaps, i, k, "views")[0] is not None for k in keys) * 2 >= len(keys) > 0: return i
+    return None
+
+def group_day(snaps, i, group=None):
+    vals = [day_gain(snaps, i, a["key"], "views")[0] for a in snaps[i]["accounts"] if group is None or a["group"] == group]
+    vals = [v for v in vals if v is not None]
+    return sum(vals) if vals else None
+
+def last_day_cell(snaps, key):
+    """Day column: the channel's latest real daily gain, dated when it isn't from the newest snapshot."""
+    for i in range(len(snaps) - 1, 0, -1):
+        g, note = day_gain(snaps, i, key, "views")
+        if g is None: continue
+        cls = "up" if g > 0 else ("down" if g < 0 else "flat")
+        sub = [f'{datetime.date.fromisoformat(snaps[i]["date"]):%-d %b}'] if i < len(snaps) - 1 else []
+        if note > 1: sub.append(f"over {note} days")
+        return f'<td class="n"><span class="d {cls}">{"+" if g > 0 else ""}{fmt(g)}</span>' + (f'<span class="span">{", ".join(sub)}</span>' if sub else "") + "</td>"
+    return '<td class="n na">–</td>'
+
+def daily_section(snaps, field):
     if len(snaps) < 2: return ""
-    return ('<h2 class="sec">Daily growth</h2><h3>Views gained each day</h3>' + daily_table(snaps, "views")
-            + '<h3>Followers gained each day</h3>' + daily_table(snaps, "followers")
+    if field == "followers": return '<h2 class="sec">Daily followers</h2>' + daily_table(snaps, "followers")
+    return ('<h2 class="sec">Daily views</h2><p class="muted">Views gained by every channel each day, newest first.</p>' + daily_table(snaps, "views")
             + '<p class="foot" style="margin-top:10px">A dash means the channel was not read that day, was recounted, or had no earlier reading to compare with. '
-              '"Over 3 days" means the gain built up since the last reading, 3 days before; brand totals include those longer gains. LinkedIn does not show view totals, so it appears under followers only.</p>')
+              '"Over 3 days" means the gain built up since the last reading, 3 days before; brand totals include those longer gains. LinkedIn does not show view totals.</p>')
 
 def build():
     data = json.load(open("dashboard/history.json", encoding="utf-8"))
@@ -209,10 +232,18 @@ def build():
 
     def row_cells(getter, key):
         f = getter(cur, key, "followers"); v = getter(cur, key, "views"); l = getter(cur, key, "likes"); po = getter(cur, key, "posts")
-        out = cell(v) + "".join(cell(vg(prevp[n], key), True) for _, n in tavail)
+        def day():
+            if key is None or key.startswith("group:"):
+                c = cell(group_day(snaps, di, (key or "")[6:] or None) if di else None, True)
+                return c.replace("</td>", f'<span class="span">{dlabel[4:]}</span></td>') if di and di < len(snaps) - 1 else c
+            return last_day_cell(snaps, key)
+        out = cell(v) + "".join(day() if n == 1 else cell(vg(prevp[n], key), True) for _, n in tavail)
         out += cell(f) + (cell(gained(f, getter(prev[7], key, "followers")), True) if has7 else "")
         out += cell(po) + cell(l) + (cell(gained(l, getter(prev[7], key, "likes")), True) if has7 else "")
         return out
+
+    di = latest_day(snaps)                                               # the day shown in the top figures and brand cards
+    dlabel = "" if di is None else f'{datetime.date.fromisoformat(snaps[di]["date"]):%a %-d %b}'
 
     simple = not tavail and not has7
     vcols = 1 + len(tavail); fcols = 2 if has7 else 1; lcols = 2 if has7 else 1
@@ -224,7 +255,7 @@ def build():
 
     allv = gtot(cur, None, "views")
     # Views lead: total views, then views gained (since yesterday, week, month, year); followers, posts and likes sit underneath, smaller
-    vgains = [("Since yesterday", views_gain(snaps, prev[1]))] + [(f"Last {nm.lower()}", views_gain(snaps, prevp[n])) for nm, n in avail]
+    vgains = ([(dlabel, group_day(snaps, di))] if di else []) + [(f"Last {nm.lower()}", views_gain(snaps, prevp[n])) for nm, n in avail]
     vgains = [(k, v) for k, v in vgains if v and v > 0]
     hero = ('<div class="hero viewhero"><div class="main"><span>Total views</span><b>' + fmt(allv) + '</b></div>'
             + "".join(f'<div><span>Views gained · {esc(k)}</span><b class="up2">+{fmt(v)}</b></div>' for k, v in vgains) + '</div>')
@@ -237,7 +268,7 @@ def build():
         label = "All accounts" if g is None else GROUP_LABEL[g]
         color = "#5a6478" if g is None else COLORS[g]
         fol, vw = gtot(cur, g, "followers"), gtot(cur, g, "views")
-        per = "".join(f'<span>{nm} {gdelta(vw, views_gain(snaps, o, group=g))}</span>' for nm, o in ([("Since yesterday", prev[1])] if prev[1] else []) + [(nm, prevp[n]) for nm, n in avail])
+        per = (f'<span>{dlabel} {gdelta(vw, group_day(snaps, di, g))}</span>' if di else "") + "".join(f'<span>{nm} {gdelta(vw, views_gain(snaps, o, group=g))}</span>' for nm, o in [(nm, prevp[n]) for nm, n in avail])
         per = f'<div class="chg"><span class="muted">Views gained</span>{per}</div>' if per else ""
         posts = gtot(cur, g, "posts")
         cards.append(f'''<div class="card" style="border-top-color:{color}"><span class="k">{esc(label)}</span>
@@ -280,7 +311,7 @@ h1{{font-family:Newsreader,Georgia,serif;font-size:34px;margin:0}} h2{{font-fami
 th,td{{padding:10px 12px;border-bottom:1px solid #eee8d8;text-align:left;vertical-align:top}} th{{font-size:13px;color:var(--muted);font-weight:600}}
 td.n,th.n{{text-align:right;white-space:nowrap}} td.x{{color:var(--muted);font-size:14px}} a{{color:var(--navy)}}
 .pf{{display:inline-block;font-size:12px;font-weight:600;background:var(--paper);border-radius:999px;padding:1px 8px;margin-right:4px}}
-.hero{{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:#e6e0cf;border-radius:10px;overflow:hidden}} .hero div{{background:var(--navy);color:#f5f2e9;padding:16px 18px;display:grid;gap:2px}} .hero span{{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:#f7b24b;font-weight:600}} .hero b{{font-size:44px;line-height:1.05}} .hero div{{padding:22px 22px}} .muted{{color:var(--muted)}} .viewhero{{grid-template-columns:2fr repeat(auto-fit,minmax(170px,1fr))}} .viewhero .main b{{font-size:64px}} .viewhero .main{{background:#e8345e}} .viewhero .main span{{color:#fff}} .up2{{color:#9be3b5}}
+.hero{{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:#e6e0cf;border-radius:10px;overflow:hidden}} .hero div{{background:var(--navy);color:#f5f2e9;padding:16px 18px;display:grid;gap:2px}} .hero span{{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:#f7b24b;font-weight:600}} .hero b{{font-size:44px;line-height:1.05}} .hero div{{padding:22px 22px}} .muted{{color:var(--muted)}} .viewhero{{grid-template-columns:2fr repeat(auto-fit,minmax(170px,1fr))}} .viewhero .main b{{font-size:clamp(40px,7vw,64px)}} .viewhero .main{{background:#e8345e}} .viewhero .main span{{color:#fff}} .up2{{color:#9be3b5}}
 h3{{font-size:17px;margin:18px 0 8px}} .span{{display:block;font-size:11px;color:var(--muted)}} .daily td:first-child,.daily th:first-child{{position:sticky;left:0;background:#fff}} .daily tr.tot td:first-child{{background:#faf8f2}}
 .minor{{display:flex;flex-wrap:wrap;gap:22px;margin:12px 2px 0;color:var(--muted);font-size:14px}} .minor div{{display:flex;gap:6px;align-items:baseline}} .minor b{{color:var(--navy);font-size:18px}} .sub.small{{font-size:13px}} tr.tot td{{font-weight:600;background:#faf8f2}} th.grp{{text-align:center;border-bottom:1px solid #eee8d8}} td.na{{color:#b6b0a0}} .foot{{margin-top:30px;font-size:13px;color:var(--muted)}}
 </style></head>
@@ -289,13 +320,14 @@ h3{{font-size:17px;margin:18px 0 8px}} .span{{display:block;font-size:11px;color
 <h1>The Just Start and Striver audience</h1>
 <p class="lead">Combined reach across the Just Start Podcast, hosts Tim Chase and Eleanor Hall, and Striver, the football fan app, on TikTok, Instagram, YouTube and LinkedIn.</p>
 {hero}
+{daily_section(snaps, "views")}
 <h2 class="sec">By brand</h2>
 <div class="cards">{"".join(cards)}</div>
 {('<div class="panel"><strong>Views gained since ' + datetime.date.fromisoformat(snaps[0]["date"]).strftime("%-d %b") + '</strong>' + chart(snaps, "views") + '</div>') if len(snaps) > 1 else ''}
-{daily_section(snaps)}
+{daily_section(snaps, "followers")}
 <h2 class="sec">By channel</h2>
 {"".join(sections)}
-<p class="foot">Views gained only count like-for-like reads: when an account's view count is re-based (an earlier read was incomplete), that day's jump is not counted as growth. Figures are taken each morning from each platform's public profile (TikTok likes and views, Instagram reel views and YouTube channel views where shown). Totals are all-time. Day, Week, Month and Year columns show views gained since yesterday and over the last 7, 30 and 365 days and appear once there is enough history. Likes are shown where platforms publish them (TikTok). For partnership enquiries: <a href="https://juststartpodcast.com/partner.html#contact">juststartpodcast.com/partner</a>.</p>
+<p class="foot">Views gained only count like-for-like reads: when an account's view count is re-based (an earlier read was incomplete), that day's jump is not counted as growth. Figures are taken each morning from each platform's public profile (TikTok likes and views, Instagram reel views and YouTube channel views where shown). Totals are all-time. Day shows the latest daily reading for each channel (dated if it is not today). Week, Month and Year columns show views gained over the last 7, 30 and 365 days and appear once there is enough history. Likes are shown where platforms publish them (TikTok). For partnership enquiries: <a href="https://juststartpodcast.com/partner.html#contact">juststartpodcast.com/partner</a>.</p>
 </div></body></html>'''
     open("dashboard/index.html", "w", encoding="utf-8").write(page)
     return cur
