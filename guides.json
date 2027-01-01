@@ -551,6 +551,30 @@
         "https://www.gov.uk/expenses-if-youre-self-employed/staff"
       ],
       "checked": "2026-12-31"
+    },
+    {
+      "date": "2027-01-01",
+      "slug": "start-a-business-as-an-athlete-or-creator",
+      "stage": "idea",
+      "title": "Starting a business as an athlete or creator",
+      "summary": "Turn your audience into a business: pick an idea close to what people trust you for, count gifted products as income, label ads and protect your name.",
+      "read_minutes": 6,
+      "stories": [
+        "ryan-sparrowhawk-levelledup-hobby-to-business",
+        "jeremie-aliadiere-life-after-football"
+      ],
+      "tools": [
+        "idea-scorecard",
+        "one-page-plan"
+      ],
+      "sources": [
+        "https://taxhelpforhustles.campaign.gov.uk/tax-rules-content-creators/",
+        "https://www.gov.uk/guidance/check-if-you-need-to-tell-hmrc-about-your-income-from-online-platforms",
+        "https://www.gov.uk/government/publications/social-media-endorsements-guidance-for-content-creators/social-media-endorsements-being-transparent-with-your-followers",
+        "https://www.gov.uk/how-to-register-a-trade-mark",
+        "https://www.gov.uk/how-to-register-a-trade-mark/start-your-application"
+      ],
+      "checked": "2027-01-01"
     }
   ]
 }
