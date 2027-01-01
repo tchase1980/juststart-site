@@ -122,6 +122,58 @@ def chart(snaps, field="views"):
     out.append("</svg>")
     return "".join(out)
 
+def was_read(snaps, i, key, field):
+    """Was this field really read on day i? update_dashboard.py records it in "read"; older days are judged by whether the numbers moved."""
+    a = _acc(snaps[i], key)
+    if not a or a.get(field) is None: return False
+    if field in (a.get("read") or {}): return a["read"][field] == snaps[i]["date"]
+    b = _acc(snaps[i - 1], key) if i else None
+    if not b or b.get(field) is None: return True
+    if field == "views": return a["views"] != b["views"]
+    return any(a.get(k) != b.get(k) for k in ("followers", "posts", "likes", "views"))
+
+def day_gain(snaps, i, key, field):
+    """(gain, days covered) for one channel on day i, or (None, reason) when there is no like-for-like figure."""
+    if not was_read(snaps, i, key, field): return None, "not read"
+    a = _acc(snaps[i], key)
+    if field == "views" and a.get("views_since") == snaps[i]["date"]: return None, "recounted"
+    j = next((j for j in range(i - 1, -1, -1) if was_read(snaps, j, key, field)), None)
+    if j is None: return None, "first reading"
+    days = (datetime.date.fromisoformat(snaps[i]["date"]) - datetime.date.fromisoformat(snaps[j]["date"])).days
+    return a[field] - _acc(snaps[j], key)[field], days
+
+def daily_table(snaps, field, n=7):
+    """Every channel's gain on each of the last n reading days, newest first."""
+    idx = list(range(max(1, len(snaps) - n), len(snaps)))[::-1]
+    def td(g, note):
+        if g is None: return f'<td class="n na" title="{esc(note)}">–</td>'
+        cls = "up" if g > 0 else ("down" if g < 0 else "flat")
+        sm = f'<span class="span">over {note} days</span>' if note > 1 else ""
+        return f'<td class="n"><span class="d {cls}">{"+" if g > 0 else ""}{fmt(g)}</span>{sm}</td>'
+    head = "".join(f'<th class="n">{datetime.date.fromisoformat(snaps[i]["date"]):%a %-d %b}</th>' for i in idx)
+    rows, grand = [], {i: [] for i in idx}
+    for g in GROUPS:
+        body, tot = [], {i: [] for i in idx}
+        for a in snaps[-1]["accounts"]:
+            if a["group"] != g or a["platform"] == "Spotify" or a.get(field) is None: continue
+            cells = ""
+            for i in idx:
+                v, note = day_gain(snaps, i, a["key"], field)
+                if v is not None: tot[i].append(v); grand[i].append(v)
+                cells += td(v, note)
+            body.append(f'<tr><td><span class="pf">{esc(a["platform"])}</span> <a href="{esc(a["url"])}" rel="noopener">{esc(a["handle"])}</a></td>{cells}</tr>')
+        if not body: continue
+        rows.append(f'<tr class="tot"><td style="color:{COLORS[g]}">{esc(GROUP_LABEL[g])}</td>' + "".join(td(sum(tot[i]) if tot[i] else None, 1 if tot[i] else "not read") for i in idx) + "</tr>" + "".join(body))
+    rows.append('<tr class="tot"><td>All channels</td>' + "".join(td(sum(grand[i]) if grand[i] else None, 1 if grand[i] else "not read") for i in idx) + "</tr>")
+    return f'<div class="tw daily"><table><thead><tr><th>Channel</th>{head}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
+
+def daily_section(snaps):
+    if len(snaps) < 2: return ""
+    return ('<h2 class="sec">Daily growth</h2><h3>Views gained each day</h3>' + daily_table(snaps, "views")
+            + '<h3>Followers gained each day</h3>' + daily_table(snaps, "followers")
+            + '<p class="foot" style="margin-top:10px">A dash means the channel was not read that day, was recounted, or had no earlier reading to compare with. '
+              '"Over 3 days" means the gain built up since the last reading, 3 days before; brand totals include those longer gains. LinkedIn does not show view totals, so it appears under followers only.</p>')
+
 def build():
     data = json.load(open("dashboard/history.json", encoding="utf-8"))
     snaps = sorted(data["snapshots"], key=lambda s: s["date"])
@@ -229,6 +281,7 @@ th,td{{padding:10px 12px;border-bottom:1px solid #eee8d8;text-align:left;vertica
 td.n,th.n{{text-align:right;white-space:nowrap}} td.x{{color:var(--muted);font-size:14px}} a{{color:var(--navy)}}
 .pf{{display:inline-block;font-size:12px;font-weight:600;background:var(--paper);border-radius:999px;padding:1px 8px;margin-right:4px}}
 .hero{{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:#e6e0cf;border-radius:10px;overflow:hidden}} .hero div{{background:var(--navy);color:#f5f2e9;padding:16px 18px;display:grid;gap:2px}} .hero span{{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:#f7b24b;font-weight:600}} .hero b{{font-size:44px;line-height:1.05}} .hero div{{padding:22px 22px}} .muted{{color:var(--muted)}} .viewhero{{grid-template-columns:2fr repeat(auto-fit,minmax(170px,1fr))}} .viewhero .main b{{font-size:64px}} .viewhero .main{{background:#e8345e}} .viewhero .main span{{color:#fff}} .up2{{color:#9be3b5}}
+h3{{font-size:17px;margin:18px 0 8px}} .span{{display:block;font-size:11px;color:var(--muted)}} .daily td:first-child,.daily th:first-child{{position:sticky;left:0;background:#fff}} .daily tr.tot td:first-child{{background:#faf8f2}}
 .minor{{display:flex;flex-wrap:wrap;gap:22px;margin:12px 2px 0;color:var(--muted);font-size:14px}} .minor div{{display:flex;gap:6px;align-items:baseline}} .minor b{{color:var(--navy);font-size:18px}} .sub.small{{font-size:13px}} tr.tot td{{font-weight:600;background:#faf8f2}} th.grp{{text-align:center;border-bottom:1px solid #eee8d8}} td.na{{color:#b6b0a0}} .foot{{margin-top:30px;font-size:13px;color:var(--muted)}}
 </style></head>
 <body><div class="wrap">
@@ -239,6 +292,7 @@ td.n,th.n{{text-align:right;white-space:nowrap}} td.x{{color:var(--muted);font-s
 <h2 class="sec">By brand</h2>
 <div class="cards">{"".join(cards)}</div>
 {('<div class="panel"><strong>Views gained since ' + datetime.date.fromisoformat(snaps[0]["date"]).strftime("%-d %b") + '</strong>' + chart(snaps, "views") + '</div>') if len(snaps) > 1 else ''}
+{daily_section(snaps)}
 <h2 class="sec">By channel</h2>
 {"".join(sections)}
 <p class="foot">Views gained only count like-for-like reads: when an account's view count is re-based (an earlier read was incomplete), that day's jump is not counted as growth. Figures are taken each morning from each platform's public profile (TikTok likes and views, Instagram reel views and YouTube channel views where shown). Totals are all-time. Day, Week, Month and Year columns show views gained since yesterday and over the last 7, 30 and 365 days and appear once there is enough history. Likes are shown where platforms publish them (TikTok). For partnership enquiries: <a href="https://juststartpodcast.com/partner.html#contact">juststartpodcast.com/partner</a>.</p>

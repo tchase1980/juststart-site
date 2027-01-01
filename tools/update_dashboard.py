@@ -40,6 +40,7 @@ for a in snap["accounts"]:
             a["views_since"] = today   # jump too big to be one day's growth: the earlier read was incomplete
             rebased.append(f'{a["key"]}: {old} -> {val}')
         a[field] = val
+        a["read"] = {**(a.get("read") or {}), field: today}   # the day this field was last really read (daily growth table)
 if last["date"] == today: snaps[-1] = snap
 else: snaps.append(snap)
 json.dump(data, open("dashboard/history.json", "w", encoding="utf-8"), indent=1)
