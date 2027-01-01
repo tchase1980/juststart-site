@@ -99,6 +99,20 @@
       "project_id": "P3091617Cx3a",
       "clip_id": "to2xsUARE3",
       "guest": "Sam Thomas"
+    },
+    {
+      "date": "2027-01-01",
+      "account": "@juststartpodcastc",
+      "tiktok_url": "https://www.tiktok.com/@juststartpodcastc/video/7725559968484576551",
+      "views": 652,
+      "typical_views": 640.0,
+      "ratio": 1.02,
+      "project_id": "P3091617J3A8",
+      "clip_id": "jS5tmegf6r",
+      "guest": "Ryan Sparrowhawk",
+      "approval_url": "https://clip.opus.pro/agent-approvals#v2.uN9duJUATc9ScKX8O5A_tA",
+      "status": "awaiting approval",
+      "note": "Partial data: only @juststartpodcastc was read (Chrome disconnected before the other three accounts)."
     }
   ]
 }
