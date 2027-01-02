@@ -575,6 +575,30 @@
         "https://www.gov.uk/how-to-register-a-trade-mark/start-your-application"
       ],
       "checked": "2027-01-01"
+    },
+    {
+      "date": "2027-01-02",
+      "slug": "how-to-run-a-paid-pilot",
+      "stage": "validate",
+      "title": "How to run a paid pilot that proves people will pay",
+      "summary": "Set up a short, paid trial with a real customer: agree scope and success measures, price it, invoice properly and decide what comes next.",
+      "read_minutes": 8,
+      "stories": [
+        "daniel-gainsford"
+      ],
+      "tools": [
+        "break-even",
+        "one-page-plan"
+      ],
+      "sources": [
+        "https://www.gov.uk/invoicing-and-taking-payment-from-customers/invoices-what-they-must-include",
+        "https://www.gov.uk/invoicing-and-taking-payment-from-customers/payment-obligations",
+        "https://www.gov.uk/late-commercial-payments-interest-debt-recovery",
+        "https://www.gov.uk/late-commercial-payments-interest-debt-recovery/charging-interest-commercial-debt",
+        "https://www.gov.uk/late-commercial-payments-interest-debt-recovery/claim-debt-recovery-costs",
+        "https://www.gov.uk/guidance/tax-free-allowances-on-property-and-trading-income"
+      ],
+      "checked": "2027-01-02"
     }
   ]
 }
